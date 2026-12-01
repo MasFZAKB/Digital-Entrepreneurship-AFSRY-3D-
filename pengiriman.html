@@ -1,55 +1,65 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pengiriman - Jasa 3D Printing & Modeling</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AFSRY 3D</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="assets/css/mpa-tambahan.css" rel="stylesheet" />
   </head>
+
   <body>
-    <!-- NAVBAR -->
     <header class="navbar">
       <div class="nav-container">
-        <a href="index.html" class="brand"> AFSRY 3D</a>
-
+        <a class="brand" href="index.html"> AFSRY 3D</a>
         <nav class="nav-links" id="navLinks">
           <a
             class="nav-link"
-            href="index.html"
-            data-id="Produk"
             data-en="Products"
-            >Produk</a
+            data-id="Produk"
+            href="index.html"
+            ><span data-en="Products" data-id="Produk">Produk</span></a
           >
           <a
             class="nav-link"
-            href="galeri.html"
-            data-id="Galeri"
             data-en="Gallery"
-            >Galeri</a
+            data-id="Galeri"
+            href="galeri.html"
+            ><span data-en="Gallery" data-id="Galeri">Galeri</span></a
           >
           <a
             class="nav-link active"
-            href="pengiriman.html"
-            data-id="Pengiriman"
             data-en="Shipping"
-            >Pengiriman</a
+            data-id="Pengiriman"
+            href="pengiriman.html"
+            ><span data-en="Shipping" data-id="Pengiriman">Pengiriman</span></a
           >
           <a
             class="nav-link"
-            href="hubungi.html"
-            data-id="Hubungi Kami"
             data-en="Contact Us"
-            >Hubungi Kami</a
+            data-id="Hubungi Kami"
+            href="hubungi.html"
+            ><span data-en="Contact Us" data-id="Hubungi Kami"
+              >Hubungi Kami</span
+            ></a
           >
         </nav>
-
         <div class="nav-actions">
+          <button
+            aria-label="Switch to dark mode"
+            class="theme-toggle"
+            id="themeToggle"
+            title="Switch theme"
+            type="button"
+          >
+            ☾
+          </button>
           <div class="lang-switch" id="langSwitch">
             <span class="lang-opt active" data-lang="id">ID</span>
             <span class="sep">/</span>
@@ -57,24 +67,30 @@
           </div>
           <button
             class="btn-primary open-upload-modal"
-            data-id="Upload Model"
             data-en="Upload Model"
+            data-id="Upload Model"
           >
-            Upload Model
+            <span data-en="Upload Model" data-id="Upload Model"
+              >Upload Model</span
+            >
           </button>
         </div>
       </div>
     </header>
-
-    <!-- MAIN CONTENT -->
     <main class="main-wrapper">
-      <section id="tab-pengiriman" class="tab-section active">
+      <section class="tab-section active" id="tab-pengiriman">
         <div class="container">
           <div class="shipping-top-grid">
             <!-- Kolom Kiri -->
             <div class="shipping-left">
               <div class="white-box courier-box">
-                <p class="box-eyebrow">MITRA EKSPEDISI &amp; KURIR RESMI</p>
+                <p class="box-eyebrow">
+                  <span
+                    data-en="OFFICIAL SHIPPING &amp; COURIER PARTNERS"
+                    data-id="MITRA EKSPEDISI &amp; KURIR RESMI"
+                    >MITRA EKSPEDISI &amp; KURIR RESMI</span
+                  >
+                </p>
                 <div class="courier-logos">
                   <span class="logo-jne"
                     ><strong>JNE</strong> <span>EXPRESS</span></span
@@ -89,192 +105,394 @@
                   <span class="logo-aramex">aramex</span>
                 </div>
               </div>
-
               <div class="shipping-zones">
-                <!-- Dalam Negeri -->
                 <div class="white-box zone-card">
                   <div class="zone-header">
                     <div>
-                      <h3>Dalam Negeri</h3>
-                      <p class="zone-sub">Seluruh Indonesia</p>
+                      <h3>
+                        <span data-en="Domestic" data-id="Dalam Negeri"
+                          >Dalam Negeri</span
+                        >
+                      </h3>
+                      <p class="zone-sub">
+                        <span
+                          data-en="Throughout Indonesia"
+                          data-id="Seluruh Indonesia"
+                          >Seluruh Indonesia</span
+                        >
+                      </p>
                     </div>
                     <span class="zone-icon">📍</span>
                   </div>
                   <div class="rate-list">
                     <div class="rate-item">
                       <div>
-                        <strong>Same Day / Instant</strong>
+                        <strong
+                          ><span
+                            data-en="Same Day / Instant"
+                            data-id="Same Day / Instant"
+                            >Same Day / Instant</span
+                          ></strong
+                        >
                         <small
-                          >Khusus Jabodetabek (Gojek / Grab / Lalamove)</small
+                          ><span
+                            data-en="For Greater Jakarta only (Gojek / Grab / Lalamove)"
+                            data-id="Khusus Jabodetabek (Gojek / Grab / Lalamove)"
+                            >Khusus Jabodetabek (Gojek / Grab / Lalamove)</span
+                          ></small
                         >
                       </div>
-                      <span class="rate-time">3–5 jam</span>
+                      <span class="rate-time"
+                        ><span data-en="3–5 hours" data-id="3–5 jam"
+                          >3–5 jam</span
+                        ></span
+                      >
                     </div>
                     <div class="rate-item">
                       <div>
-                        <strong>Reguler</strong>
-                        <small>JNE OKE/REG, J&amp;T EZ, SiCepat Gokil</small>
+                        <strong
+                          ><span data-en="Regular" data-id="Reguler"
+                            >Reguler</span
+                          ></strong
+                        >
+                        <small
+                          ><span
+                            data-en="JNE OKE/REG, J&amp;T EZ, SiCepat Gokil"
+                            data-id="JNE OKE/REG, J&amp;T EZ, SiCepat Gokil"
+                            >JNE OKE/REG, J&amp;T EZ, SiCepat Gokil</span
+                          ></small
+                        >
                       </div>
-                      <span class="rate-time">2–4 hari</span>
+                      <span class="rate-time"
+                        ><span data-en="2–4 days" data-id="2–4 hari"
+                          >2–4 hari</span
+                        ></span
+                      >
                     </div>
                     <div class="rate-item">
                       <div>
-                        <strong>Express / NEXT DAY</strong>
-                        <small>JNE YES, J&amp;T Super, SiCepat BEST</small>
+                        <strong
+                          ><span
+                            data-en="Express / NEXT DAY"
+                            data-id="Express / NEXT DAY"
+                            >Express / NEXT DAY</span
+                          ></strong
+                        >
+                        <small
+                          ><span
+                            data-en="JNE YES, J&amp;T Super, SiCepat BEST"
+                            data-id="JNE YES, J&amp;T Super, SiCepat BEST"
+                            >JNE YES, J&amp;T Super, SiCepat BEST</span
+                          ></small
+                        >
                       </div>
-                      <span class="rate-time">1 Hari (Besok)</span>
+                      <span class="rate-time"
+                        ><span
+                          data-en="1 Day (Next Day)"
+                          data-id="1 Hari (Besok)"
+                          >1 Hari (Besok)</span
+                        ></span
+                      >
                     </div>
                   </div>
                 </div>
-
-                <!-- Luar Negeri -->
                 <div class="white-box zone-card">
                   <div class="zone-header">
                     <div>
-                      <h3>Luar Negeri (Export)</h3>
-                      <p class="zone-sub">Kirim ke berbagai Negara</p>
+                      <h3>
+                        <span
+                          data-en="International (Export)"
+                          data-id="Luar Negeri (Export)"
+                          >Luar Negeri (Export)</span
+                        >
+                      </h3>
+                      <p class="zone-sub">
+                        <span
+                          data-en="Ship to various countries"
+                          data-id="Kirim ke berbagai Negara"
+                          >Kirim ke berbagai Negara</span
+                        >
+                      </p>
                     </div>
                     <span class="zone-icon">🌐</span>
                   </div>
                   <div class="rate-list">
                     <div class="rate-item">
                       <div>
-                        <strong>Express (Priority)</strong>
-                        <small>FedEx International Priority</small>
+                        <strong
+                          ><span
+                            data-en="Express (Priority)"
+                            data-id="Express (Priority)"
+                            >Express (Priority)</span
+                          ></strong
+                        >
+                        <small
+                          ><span
+                            data-en="FedEx International Priority"
+                            data-id="FedEx International Priority"
+                            >FedEx International Priority</span
+                          ></small
+                        >
                       </div>
-                      <span class="rate-time">2–5 hari</span>
+                      <span class="rate-time"
+                        ><span data-en="2–5 days" data-id="2–5 hari"
+                          >2–5 hari</span
+                        ></span
+                      >
                     </div>
                     <div class="rate-item">
                       <div>
-                        <strong>Economy</strong>
-                        <small>Pos Indonesia EMS / Aramex Economy</small>
+                        <strong
+                          ><span data-en="Economy" data-id="Economy"
+                            >Economy</span
+                          ></strong
+                        >
+                        <small
+                          ><span
+                            data-en="Pos Indonesia EMS / Aramex Economy"
+                            data-id="Pos Indonesia EMS / Aramex Economy"
+                            >Pos Indonesia EMS / Aramex Economy</span
+                          ></small
+                        >
                       </div>
-                      <span class="rate-time">5–10 hari</span>
+                      <span class="rate-time"
+                        ><span data-en="5–10 days" data-id="5–10 hari"
+                          >5–10 hari</span
+                        ></span
+                      >
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-
-            <!-- Kolom Kanan -->
             <div class="shipping-right">
               <div class="info-alert yellow-alert">
                 <div class="alert-badge yellow-badge">i</div>
-                <h3>Catatan Bea Cukai (Customs &amp; Import Tax)</h3>
+                <h3>
+                  <span
+                    data-en="Customs &amp; Import Tax Notes"
+                    data-id="Catatan Bea Cukai (Customs &amp; Import Tax)"
+                    >Catatan Bea Cukai (Customs &amp; Import Tax)</span
+                  >
+                </h3>
                 <p>
-                  Pengiriman antarnegara (ekspor) dapat dikenakan bea masuk dan
-                  pajak impor sesuai regulasi negara tujuan. Kami menyediakan
-                  sertifikasi kode HS resmi untuk mempermudah clearance bea
-                  cukai tanpa tambahan.
+                  <span
+                    data-en="International shipments (exports) may be subject to import duties and taxes according to the destination country regulations. We provide official HS code certification to help simplify customs clearance at no additional cost."
+                    data-id="Pengiriman antarnegara (ekspor) dapat dikenakan bea masuk dan pajak impor sesuai regulasi negara tujuan. Kami menyediakan sertifikasi kode HS resmi untuk mempermudah clearance bea cukai tanpa tambahan."
+                    >Pengiriman antarnegara (ekspor) dapat dikenakan bea masuk
+                    dan pajak impor sesuai regulasi negara tujuan. Kami
+                    menyediakan sertifikasi kode HS resmi untuk mempermudah
+                    clearance bea cukai tanpa tambahan.</span
+                  >
                 </p>
               </div>
-
               <div class="info-alert blue-alert">
                 <div class="alert-badge blue-badge">🛡️</div>
-                <h3>Garansi &amp; Asuransi Pengiriman 100%</h3>
+                <h3>
+                  <span
+                    data-en="100% Shipping Guarantee &amp; Insurance"
+                    data-id="Garansi &amp; Asuransi Pengiriman 100%"
+                    >Garansi &amp; Asuransi Pengiriman 100%</span
+                  >
+                </h3>
                 <p>
-                  Semua barang berharga atau model 3D yang rentan rusak dijamin
-                  asuransi penuh. Jika barang patah/rusak dalam perjalanan
-                  karena kesalahan kurir, kami cetak ulang secara
-                  <strong>GRATIS</strong>.
+                  <span
+                    data-en="All valuable items or fragile 3D models are fully insured. If an item breaks or is damaged in transit due to courier error, we will reprint it"
+                    data-id="Semua barang berharga atau model 3D yang rentan rusak dijamin asuransi penuh. Jika barang patah/rusak dalam perjalanan karena kesalahan kurir, kami cetak ulang secara"
+                    >Semua barang berharga atau model 3D yang rentan rusak
+                    dijamin asuransi penuh. Jika barang patah/rusak dalam
+                    perjalanan karena kesalahan kurir, kami cetak ulang
+                    secara</span
+                  >
+                  <strong
+                    ><span data-en="FREE" data-id="GRATIS">GRATIS</span></strong
+                  >.
                 </p>
               </div>
             </div>
           </div>
-
-          <!-- Alur Pengiriman -->
           <div class="white-box flow-box">
-            <p class="eyebrow">ALUR PENGIRIMAN</p>
+            <p class="eyebrow">
+              <span data-en="SHIPPING PROCESS" data-id="ALUR PENGIRIMAN"
+                >ALUR PENGIRIMAN</span
+              >
+            </p>
             <div class="flow-grid">
               <div class="flow-step">
                 <span class="step-circle">1</span>
-                <h4>Upload dan Konfirmasi</h4>
+                <h4>
+                  <span
+                    data-en="Upload &amp; Confirmation"
+                    data-id="Upload dan Konfirmasi"
+                    >Upload dan Konfirmasi</span
+                  >
+                </h4>
                 <p>
-                  Kirim file STL/OBJ. Kami mengonfirmasi berat, material &amp;
-                  pilihan ongkir.
+                  <span
+                    data-en="Send your STL/OBJ file. We will confirm the weight, material, and shipping options."
+                    data-id="Kirim file STL/OBJ. Kami mengonfirmasi berat, material &amp; pilihan ongkir."
+                    >Kirim file STL/OBJ. Kami mengonfirmasi berat, material
+                    &amp; pilihan ongkir.</span
+                  >
                 </p>
               </div>
               <div class="flow-step">
                 <span class="step-circle">2</span>
-                <h4>Cetak dan Kontrol Mutu</h4>
+                <h4>
+                  <span
+                    data-en="Printing &amp; Quality Control"
+                    data-id="Cetak dan Kontrol Mutu"
+                    >Cetak dan Kontrol Mutu</span
+                  >
+                </h4>
                 <p>
-                  Model 3D dicetak, dipost-processing, dan diuji kekuatan
-                  sebelum dikemas.
+                  <span
+                    data-en="The 3D model is printed, post-processed, and strength-tested before packaging."
+                    data-id="Model 3D dicetak, dipost-processing, dan diuji kekuatan sebelum dikemas."
+                    >Model 3D dicetak, dipost-processing, dan diuji kekuatan
+                    sebelum dikemas.</span
+                  >
                 </p>
               </div>
               <div class="flow-step">
                 <span class="step-circle">3</span>
-                <h4>Kemas Safe-3D Box</h4>
+                <h4>
+                  <span
+                    data-en="Pack in a Safe-3D Box"
+                    data-id="Kemas Safe-3D Box"
+                    >Kemas Safe-3D Box</span
+                  >
+                </h4>
                 <p>
-                  Dilapisi bubble wrap berlapis &amp; kotak rigid tebal
-                  anti-guncang.
+                  <span
+                    data-en="Wrapped in multiple layers of bubble wrap and a thick, shock-resistant rigid box."
+                    data-id="Dilapisi bubble wrap berlapis &amp; kotak rigid tebal anti-guncang."
+                    >Dilapisi bubble wrap berlapis &amp; kotak rigid tebal
+                    anti-guncang.</span
+                  >
                 </p>
               </div>
               <div class="flow-step">
                 <span class="step-circle">4</span>
-                <h4>Kirim dan Lacak</h4>
+                <h4>
+                  <span data-en="Ship &amp; Track" data-id="Kirim dan Lacak"
+                    >Kirim dan Lacak</span
+                  >
+                </h4>
                 <p>
-                  Nomor resi otomatis dikirim via WhatsApp/Email untuk dipantau
-                  24/7.
+                  <span
+                    data-en="The tracking number is sent automatically via WhatsApp/email for 24/7 tracking."
+                    data-id="Nomor resi otomatis dikirim via WhatsApp/Email untuk dipantau 24/7."
+                    >Nomor resi otomatis dikirim via WhatsApp/Email untuk
+                    dipantau 24/7.</span
+                  >
                 </p>
               </div>
             </div>
           </div>
-
           <p class="footer-note">
-            <strong>Catatan bea cukai:</strong> Pengiriman antarnegara dapat
-            dikenakan bea dan pajak sesuai aturan negara tujuan.
+            <strong
+              ><span data-en="Customs note:" data-id="Catatan bea cukai:"
+                >Catatan bea cukai:</span
+              ></strong
+            >
+            <span
+              data-en="International shipments may be subject to duties and taxes according to the destination country regulations."
+              data-id="Pengiriman antarnegara dapat dikenakan bea dan pajak sesuai aturan negara tujuan."
+              >Pengiriman antarnegara dapat dikenakan bea dan pajak sesuai
+              aturan negara tujuan.</span
+            >
           </p>
         </div>
       </section>
     </main>
-
-    <!-- MODAL UPLOAD MODEL 3D -->
     <div class="modal-backdrop" id="uploadModal">
       <div class="modal-box">
         <div class="modal-header">
           <h3>Upload Model 3D</h3>
-          <button class="close-modal" id="closeModal">&times;</button>
+          <button class="close-modal" id="closeModal">×</button>
         </div>
-
         <form id="uploadForm">
           <div class="form-group">
-            <label>File Model (.STL / .OBJ / .STEP)</label>
+            <label
+              ><span
+                data-en="Model File (.STL / .OBJ / .STEP)"
+                data-id="File Model (.STL / .OBJ / .STEP)"
+                >File Model (.STL / .OBJ / .STEP)</span
+              ></label
+            >
             <input
-              type="file"
-              id="modelFile"
               accept=".stl,.obj,.step,.stp"
-              required
+              id="modelFile"
+              required=""
+              type="file"
             />
           </div>
-
           <div class="form-group">
-            <label>Pilih Material Cetak</label>
+            <label
+              ><span
+                data-en="Choose Printing Material"
+                data-id="Pilih Material Cetak"
+                >Pilih Material Cetak</span
+              ></label
+            >
             <select id="materialSelect">
-              <option value="PLA">PLA — Berbasis tanaman, mudah dicetak</option>
-              <option value="PETG">PETG — Tahan air dan cukup lentur</option>
-              <option value="ABS">ABS — Tahan panas dan kuat</option>
-              <option value="Resin">Resin — Detail sangat halus</option>
+              <option value="PLA">
+                <span
+                  data-en="PLA — Plant-based, easy to print"
+                  data-id="PLA — Berbasis tanaman, mudah dicetak"
+                  >PLA — Berbasis tanaman, mudah dicetak</span
+                >
+              </option>
+              <option value="PETG">
+                <span
+                  data-en="PETG — Water-resistant and flexible"
+                  data-id="PETG — Tahan air dan cukup lentur"
+                  >PETG — Tahan air dan cukup lentur</span
+                >
+              </option>
+              <option value="ABS">
+                <span
+                  data-en="ABS — Heat-resistant and strong"
+                  data-id="ABS — Tahan panas dan kuat"
+                  >ABS — Tahan panas dan kuat</span
+                >
+              </option>
+              <option value="Resin">
+                <span
+                  data-en="Resin — Very fine details"
+                  data-id="Resin — Detail sangat halus"
+                  >Resin — Detail sangat halus</span
+                >
+              </option>
             </select>
           </div>
-
           <div class="form-group">
-            <label>Catatan Tambahan / Nomor WhatsApp</label>
+            <label
+              ><span
+                data-en="Additional Notes / WhatsApp Number"
+                data-id="Catatan Tambahan / Nomor WhatsApp"
+                >Catatan Tambahan / Nomor WhatsApp</span
+              ></label
+            >
             <input
-              type="text"
+              data-placeholder-id="Contoh: Warna hitam, 0812xxxx"
               id="customerNote"
               placeholder="Contoh: Warna hitam, 0812xxxx"
-              required
+              required=""
+              type="text"
             />
           </div>
-
-          <button type="submit" class="btn-primary full-btn">
-            Kirim &amp; Hitung Estimasi
+          <button class="btn-primary full-btn" type="submit">
+            <span
+              data-en="Send &amp; Calculate Estimate"
+              data-id="Kirim &amp; Hitung Estimasi"
+              >Kirim &amp; Hitung Estimasi</span
+            >
           </button>
         </form>
       </div>
     </div>
-
-    <script src="script.js"></script>
+    <script src="assets/js/script.js"></script>
   </body>
 </html>

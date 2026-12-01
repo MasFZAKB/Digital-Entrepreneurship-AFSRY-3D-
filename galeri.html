@@ -1,55 +1,65 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Galeri - Jasa 3D Printing & Modeling</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AFSRY 3D</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="assets/css/mpa-tambahan.css" rel="stylesheet" />
   </head>
   <body>
     <!-- NAVBAR -->
     <header class="navbar">
       <div class="nav-container">
-        <a href="index.html" class="brand"> AFSRY 3D</a>
-
+        <a class="brand" href="index.html"> AFSRY 3D</a>
         <nav class="nav-links" id="navLinks">
           <a
             class="nav-link"
-            href="index.html"
-            data-id="Produk"
             data-en="Products"
-            >Produk</a
+            data-id="Produk"
+            href="index.html"
+            ><span data-en="Products" data-id="Produk">Produk</span></a
           >
           <a
             class="nav-link active"
-            href="galeri.html"
-            data-id="Galeri"
             data-en="Gallery"
-            >Galeri</a
+            data-id="Galeri"
+            href="galeri.html"
+            ><span data-en="Gallery" data-id="Galeri">Galeri</span></a
           >
           <a
             class="nav-link"
-            href="pengiriman.html"
-            data-id="Pengiriman"
             data-en="Shipping"
-            >Pengiriman</a
+            data-id="Pengiriman"
+            href="pengiriman.html"
+            ><span data-en="Shipping" data-id="Pengiriman">Pengiriman</span></a
           >
           <a
             class="nav-link"
-            href="hubungi.html"
-            data-id="Hubungi Kami"
             data-en="Contact Us"
-            >Hubungi Kami</a
+            data-id="Hubungi Kami"
+            href="hubungi.html"
+            ><span data-en="Contact Us" data-id="Hubungi Kami"
+              >Hubungi Kami</span
+            ></a
           >
         </nav>
-
         <div class="nav-actions">
+          <button
+            aria-label="Switch to dark mode"
+            class="theme-toggle"
+            id="themeToggle"
+            title="Switch theme"
+            type="button"
+          >
+            ☾
+          </button>
           <div class="lang-switch" id="langSwitch">
             <span class="lang-opt active" data-lang="id">ID</span>
             <span class="sep">/</span>
@@ -57,198 +67,330 @@
           </div>
           <button
             class="btn-primary open-upload-modal"
-            data-id="Upload Model"
             data-en="Upload Model"
+            data-id="Upload Model"
           >
-            Upload Model
+            <span data-en="Upload Model" data-id="Upload Model"
+              >Upload Model</span
+            >
           </button>
         </div>
       </div>
     </header>
-
     <!-- MAIN CONTENT -->
     <main class="main-wrapper">
-      <section id="tab-galeri" class="tab-section active">
+      <section class="tab-section active" id="tab-galeri">
         <div class="container">
           <!-- Filter Pills -->
           <div class="filter-bar">
-            <button class="filter-btn active" data-filter="all">Semua</button>
-            <button class="filter-btn" data-filter="Miniatur">Miniatur</button>
+            <button class="filter-btn active" data-filter="all">
+              <span data-en="All" data-id="Semua">Semua</span>
+            </button>
+            <button class="filter-btn" data-filter="Miniatur">
+              <span data-en="Miniatures" data-id="Miniatur">Miniatur</span>
+            </button>
             <button class="filter-btn" data-filter="Prototipe">
-              Prototipe
+              <span data-en="Prototypes" data-id="Prototipe">Prototipe</span>
             </button>
             <button class="filter-btn" data-filter="Suku Cadang">
-              Suku Cadang
+              <span data-en="Spare Parts" data-id="Suku Cadang"
+                >Suku Cadang</span
+              >
             </button>
-            <button class="filter-btn" data-filter="Dekorasi">Dekorasi</button>
+            <button class="filter-btn" data-filter="Dekorasi">
+              <span data-en="Decorations" data-id="Dekorasi">Dekorasi</span>
+            </button>
           </div>
-
           <!-- Gallery Grid -->
           <div class="gallery-grid" id="galleryGrid">
             <div class="gallery-card" data-category="Miniatur">
               <div class="gallery-img">
                 <img
-                  src="https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=700&q=80"
                   alt="Miniatur Karakter"
+                  data-alt-en="Character Miniature"
+                  data-alt-id="Miniatur Karakter"
+                  src="https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
                 />
               </div>
               <div class="gallery-info">
                 <div>
-                  <h4>Miniatur Karakter</h4>
-                  <p>Dikerjakan untuk klien</p>
+                  <h4>
+                    <span
+                      data-en="Character Miniature"
+                      data-id="Miniatur Karakter"
+                      >Miniatur Karakter</span
+                    >
+                  </h4>
+                  <p>
+                    <span
+                      data-en="Made for a client"
+                      data-id="Dikerjakan untuk klien"
+                      >Dikerjakan untuk klien</span
+                    >
+                  </p>
                 </div>
                 <span class="mat-badge">Resin</span>
               </div>
             </div>
-
             <div class="gallery-card" data-category="Prototipe">
               <div class="gallery-img">
                 <img
-                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80"
                   alt="Prototipe Casing"
+                  data-alt-en="Enclosure Prototype"
+                  data-alt-id="Prototipe Casing"
+                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
                 />
               </div>
               <div class="gallery-info">
                 <div>
-                  <h4>Prototipe Casing</h4>
-                  <p>Dikerjakan untuk klien</p>
+                  <h4>
+                    <span
+                      data-en="Enclosure Prototype"
+                      data-id="Prototipe Casing"
+                      >Prototipe Casing</span
+                    >
+                  </h4>
+                  <p>
+                    <span
+                      data-en="Made for a client"
+                      data-id="Dikerjakan untuk klien"
+                      >Dikerjakan untuk klien</span
+                    >
+                  </p>
                 </div>
                 <span class="mat-badge">PETG</span>
               </div>
             </div>
-
             <div class="gallery-card" data-category="Suku Cadang">
               <div class="gallery-img">
                 <img
-                  src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=700&q=80"
                   alt="Suku Cadang Alat"
+                  data-alt-en="Tool Spare Part"
+                  data-alt-id="Suku Cadang Alat"
+                  src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
                 />
               </div>
               <div class="gallery-info">
                 <div>
-                  <h4>Suku Cadang Alat</h4>
-                  <p>Dikerjakan untuk klien</p>
+                  <h4>
+                    <span data-en="Tool Spare Part" data-id="Suku Cadang Alat"
+                      >Suku Cadang Alat</span
+                    >
+                  </h4>
+                  <p>
+                    <span
+                      data-en="Made for a client"
+                      data-id="Dikerjakan untuk klien"
+                      >Dikerjakan untuk klien</span
+                    >
+                  </p>
                 </div>
                 <span class="mat-badge">Resin</span>
               </div>
             </div>
-
             <div class="gallery-card" data-category="Dekorasi">
               <div class="gallery-img">
                 <img
-                  src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=700&q=80"
                   alt="Dekorasi Meja"
+                  data-alt-en="Desk Decoration"
+                  data-alt-id="Dekorasi Meja"
+                  src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
                 />
               </div>
               <div class="gallery-info">
                 <div>
-                  <h4>Dekorasi Meja</h4>
-                  <p>Dikerjakan untuk klien</p>
+                  <h4>
+                    <span data-en="Desk Decoration" data-id="Dekorasi Meja"
+                      >Dekorasi Meja</span
+                    >
+                  </h4>
+                  <p>
+                    <span
+                      data-en="Made for a client"
+                      data-id="Dikerjakan untuk klien"
+                      >Dikerjakan untuk klien</span
+                    >
+                  </p>
                 </div>
                 <span class="mat-badge">PLA</span>
               </div>
             </div>
-
             <div class="gallery-card" data-category="Prototipe">
               <div class="gallery-img">
                 <img
-                  src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80"
                   alt="Model Arsitektur"
+                  data-alt-en="Architectural Model"
+                  data-alt-id="Model Arsitektur"
+                  src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
                 />
               </div>
               <div class="gallery-info">
                 <div>
-                  <h4>Model Arsitektur</h4>
-                  <p>Dikerjakan untuk klien</p>
+                  <h4>
+                    <span
+                      data-en="Architectural Model"
+                      data-id="Model Arsitektur"
+                      >Model Arsitektur</span
+                    >
+                  </h4>
+                  <p>
+                    <span
+                      data-en="Made for a client"
+                      data-id="Dikerjakan untuk klien"
+                      >Dikerjakan untuk klien</span
+                    >
+                  </p>
                 </div>
                 <span class="mat-badge">PLA</span>
               </div>
             </div>
-
             <div class="gallery-card" data-category="Miniatur">
               <div class="gallery-img">
                 <img
-                  src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=700&q=80"
                   alt="Figure Koleksi"
+                  data-alt-en="Collectible Figure"
+                  data-alt-id="Figure Koleksi"
+                  src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&amp;fit=crop&amp;w=700&amp;q=80"
                 />
               </div>
               <div class="gallery-info">
                 <div>
-                  <h4>Figure Koleksi</h4>
-                  <p>Dikerjakan untuk klien</p>
+                  <h4>
+                    <span data-en="Collectible Figure" data-id="Figure Koleksi"
+                      >Figure Koleksi</span
+                    >
+                  </h4>
+                  <p>
+                    <span
+                      data-en="Made for a client"
+                      data-id="Dikerjakan untuk klien"
+                      >Dikerjakan untuk klien</span
+                    >
+                  </p>
                 </div>
                 <span class="mat-badge">Resin</span>
               </div>
             </div>
           </div>
-
           <!-- Bottom CTA Banner -->
           <div class="cta-banner">
-            <h3>Ingin Mencetak desain Anda sendiri?</h3>
+            <h3
+              data-en="Want to print your own design?"
+              data-id="Ingin Mencetak desain Anda sendiri?"
+            >
+              Ingin Mencetak desain Anda sendiri?
+            </h3>
             <button class="btn-white open-upload-modal">
               <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
                 fill="currentColor"
+                height="18"
+                viewbox="0 0 24 24"
+                width="18"
               >
                 <path
                   d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"
-                />
+                ></path>
               </svg>
-              <span>Upload Model 3D Sekarang</span>
+              <span
+                ><span
+                  data-en="Upload Your 3D Model Now"
+                  data-id="Upload Model 3D Sekarang"
+                  >Upload Model 3D Sekarang</span
+                ></span
+              >
             </button>
           </div>
         </div>
       </section>
     </main>
-
     <!-- MODAL UPLOAD MODEL 3D -->
     <div class="modal-backdrop" id="uploadModal">
       <div class="modal-box">
         <div class="modal-header">
           <h3>Upload Model 3D</h3>
-          <button class="close-modal" id="closeModal">&times;</button>
+          <button class="close-modal" id="closeModal">×</button>
         </div>
-
         <form id="uploadForm">
           <div class="form-group">
-            <label>File Model (.STL / .OBJ / .STEP)</label>
+            <label
+              ><span
+                data-en="Model File (.STL / .OBJ / .STEP)"
+                data-id="File Model (.STL / .OBJ / .STEP)"
+                >File Model (.STL / .OBJ / .STEP)</span
+              ></label
+            >
             <input
-              type="file"
-              id="modelFile"
               accept=".stl,.obj,.step,.stp"
-              required
+              id="modelFile"
+              required=""
+              type="file"
             />
           </div>
-
           <div class="form-group">
-            <label>Pilih Material Cetak</label>
+            <label
+              ><span
+                data-en="Choose Printing Material"
+                data-id="Pilih Material Cetak"
+                >Pilih Material Cetak</span
+              ></label
+            >
             <select id="materialSelect">
-              <option value="PLA">PLA — Berbasis tanaman, mudah dicetak</option>
-              <option value="PETG">PETG — Tahan air dan cukup lentur</option>
-              <option value="ABS">ABS — Tahan panas dan kuat</option>
-              <option value="Resin">Resin — Detail sangat halus</option>
+              <option value="PLA">
+                <span
+                  data-en="PLA — Plant-based, easy to print"
+                  data-id="PLA — Berbasis tanaman, mudah dicetak"
+                  >PLA — Berbasis tanaman, mudah dicetak</span
+                >
+              </option>
+              <option value="PETG">
+                <span
+                  data-en="PETG — Water-resistant and flexible"
+                  data-id="PETG — Tahan air dan cukup lentur"
+                  >PETG — Tahan air dan cukup lentur</span
+                >
+              </option>
+              <option value="ABS">
+                <span
+                  data-en="ABS — Heat-resistant and strong"
+                  data-id="ABS — Tahan panas dan kuat"
+                  >ABS — Tahan panas dan kuat</span
+                >
+              </option>
+              <option value="Resin">
+                <span
+                  data-en="Resin — Very fine details"
+                  data-id="Resin — Detail sangat halus"
+                  >Resin — Detail sangat halus</span
+                >
+              </option>
             </select>
           </div>
-
           <div class="form-group">
-            <label>Catatan Tambahan / Nomor WhatsApp</label>
+            <label
+              ><span
+                data-en="Additional Notes / WhatsApp Number"
+                data-id="Catatan Tambahan / Nomor WhatsApp"
+                >Catatan Tambahan / Nomor WhatsApp</span
+              ></label
+            >
             <input
-              type="text"
+              data-placeholder-id="Contoh: Warna hitam, 0812xxxx"
               id="customerNote"
               placeholder="Contoh: Warna hitam, 0812xxxx"
-              required
+              required=""
+              type="text"
             />
           </div>
-
-          <button type="submit" class="btn-primary full-btn">
-            Kirim &amp; Hitung Estimasi
+          <button class="btn-primary full-btn" type="submit">
+            <span
+              data-en="Send &amp; Calculate Estimate"
+              data-id="Kirim &amp; Hitung Estimasi"
+              >Kirim &amp; Hitung Estimasi</span
+            >
           </button>
         </form>
       </div>
     </div>
-
-    <script src="script.js"></script>
+    <script src="assets/js/script.js"></script>
   </body>
 </html>

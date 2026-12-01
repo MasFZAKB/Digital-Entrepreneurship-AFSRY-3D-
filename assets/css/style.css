@@ -102,7 +102,6 @@ body {
   font-weight: 700;
 }
 
-/* BUTTONS */
 .btn-primary {
   background: #0a0a0a;
   color: #ffffff;
@@ -294,7 +293,6 @@ body {
   border-radius: 999px;
 }
 
-/* CTA BANNER */
 .cta-banner {
   background: #080808;
   color: #ffffff;
@@ -311,7 +309,6 @@ body {
   font-weight: 700;
 }
 
-/* GALERI */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -387,7 +384,6 @@ body {
   border-radius: 999px;
 }
 
-/* PENGIRIMAN */
 .shipping-top-grid {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
@@ -728,7 +724,6 @@ body {
   margin-top: 8px;
 }
 
-/* RESPONSIVE */
 @media (max-width: 960px) {
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
