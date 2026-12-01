@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengiriman - Jasa 3D Printing & Modeling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand"> AFSRY 3D</a>
+
+        <nav class="nav-links" id="navLinks">
+          <a
+            class="nav-link"
+            href="index.html"
+            data-id="Produk"
+            data-en="Products"
+            >Produk</a
+          >
+          <a
+            class="nav-link"
+            href="galeri.html"
+            data-id="Galeri"
+            data-en="Gallery"
+            >Galeri</a
+          >
+          <a
+            class="nav-link active"
+            href="pengiriman.html"
+            data-id="Pengiriman"
+            data-en="Shipping"
+            >Pengiriman</a
+          >
+          <a
+            class="nav-link"
+            href="hubungi.html"
+            data-id="Hubungi Kami"
+            data-en="Contact Us"
+            >Hubungi Kami</a
+          >
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" id="langSwitch">
+            <span class="lang-opt active" data-lang="id">ID</span>
+            <span class="sep">/</span>
+            <span class="lang-opt" data-lang="en">EN</span>
+          </div>
+          <button
+            class="btn-primary open-upload-modal"
+            data-id="Upload Model"
+            data-en="Upload Model"
+          >
+            Upload Model
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+      <section id="tab-pengiriman" class="tab-section active">
+        <div class="container">
+          <div class="shipping-top-grid">
+            <!-- Kolom Kiri -->
+            <div class="shipping-left">
+              <div class="white-box courier-box">
+                <p class="box-eyebrow">MITRA EKSPEDISI &amp; KURIR RESMI</p>
+                <div class="courier-logos">
+                  <span class="logo-jne"
+                    ><strong>JNE</strong> <span>EXPRESS</span></span
+                  >
+                  <span class="logo-jnt"
+                    ><strong>J&amp;T</strong> <span>CARGO</span></span
+                  >
+                  <span class="logo-pos"
+                    ><strong>POS INDONESIA</strong> <span>EMS</span></span
+                  >
+                  <span class="logo-fedex">Fed<span>Ex</span></span>
+                  <span class="logo-aramex">aramex</span>
+                </div>
+              </div>
+
+              <div class="shipping-zones">
+                <!-- Dalam Negeri -->
+                <div class="white-box zone-card">
+                  <div class="zone-header">
+                    <div>
+                      <h3>Dalam Negeri</h3>
+                      <p class="zone-sub">Seluruh Indonesia</p>
+                    </div>
+                    <span class="zone-icon">📍</span>
+                  </div>
+                  <div class="rate-list">
+                    <div class="rate-item">
+                      <div>
+                        <strong>Same Day / Instant</strong>
+                        <small
+                          >Khusus Jabodetabek (Gojek / Grab / Lalamove)</small
+                        >
+                      </div>
+                      <span class="rate-time">3–5 jam</span>
+                    </div>
+                    <div class="rate-item">
+                      <div>
+                        <strong>Reguler</strong>
+                        <small>JNE OKE/REG, J&amp;T EZ, SiCepat Gokil</small>
+                      </div>
+                      <span class="rate-time">2–4 hari</span>
+                    </div>
+                    <div class="rate-item">
+                      <div>
+                        <strong>Express / NEXT DAY</strong>
+                        <small>JNE YES, J&amp;T Super, SiCepat BEST</small>
+                      </div>
+                      <span class="rate-time">1 Hari (Besok)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Luar Negeri -->
+                <div class="white-box zone-card">
+                  <div class="zone-header">
+                    <div>
+                      <h3>Luar Negeri (Export)</h3>
+                      <p class="zone-sub">Kirim ke berbagai Negara</p>
+                    </div>
+                    <span class="zone-icon">🌐</span>
+                  </div>
+                  <div class="rate-list">
+                    <div class="rate-item">
+                      <div>
+                        <strong>Express (Priority)</strong>
+                        <small>FedEx International Priority</small>
+                      </div>
+                      <span class="rate-time">2–5 hari</span>
+                    </div>
+                    <div class="rate-item">
+                      <div>
+                        <strong>Economy</strong>
+                        <small>Pos Indonesia EMS / Aramex Economy</small>
+                      </div>
+                      <span class="rate-time">5–10 hari</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan -->
+            <div class="shipping-right">
+              <div class="info-alert yellow-alert">
+                <div class="alert-badge yellow-badge">i</div>
+                <h3>Catatan Bea Cukai (Customs &amp; Import Tax)</h3>
+                <p>
+                  Pengiriman antarnegara (ekspor) dapat dikenakan bea masuk dan
+                  pajak impor sesuai regulasi negara tujuan. Kami menyediakan
+                  sertifikasi kode HS resmi untuk mempermudah clearance bea
+                  cukai tanpa tambahan.
+                </p>
+              </div>
+
+              <div class="info-alert blue-alert">
+                <div class="alert-badge blue-badge">🛡️</div>
+                <h3>Garansi &amp; Asuransi Pengiriman 100%</h3>
+                <p>
+                  Semua barang berharga atau model 3D yang rentan rusak dijamin
+                  asuransi penuh. Jika barang patah/rusak dalam perjalanan
+                  karena kesalahan kurir, kami cetak ulang secara
+                  <strong>GRATIS</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alur Pengiriman -->
+          <div class="white-box flow-box">
+            <p class="eyebrow">ALUR PENGIRIMAN</p>
+            <div class="flow-grid">
+              <div class="flow-step">
+                <span class="step-circle">1</span>
+                <h4>Upload dan Konfirmasi</h4>
+                <p>
+                  Kirim file STL/OBJ. Kami mengonfirmasi berat, material &amp;
+                  pilihan ongkir.
+                </p>
+              </div>
+              <div class="flow-step">
+                <span class="step-circle">2</span>
+                <h4>Cetak dan Kontrol Mutu</h4>
+                <p>
+                  Model 3D dicetak, dipost-processing, dan diuji kekuatan
+                  sebelum dikemas.
+                </p>
+              </div>
+              <div class="flow-step">
+                <span class="step-circle">3</span>
+                <h4>Kemas Safe-3D Box</h4>
+                <p>
+                  Dilapisi bubble wrap berlapis &amp; kotak rigid tebal
+                  anti-guncang.
+                </p>
+              </div>
+              <div class="flow-step">
+                <span class="step-circle">4</span>
+                <h4>Kirim dan Lacak</h4>
+                <p>
+                  Nomor resi otomatis dikirim via WhatsApp/Email untuk dipantau
+                  24/7.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="footer-note">
+            <strong>Catatan bea cukai:</strong> Pengiriman antarnegara dapat
+            dikenakan bea dan pajak sesuai aturan negara tujuan.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL UPLOAD MODEL 3D -->
+    <div class="modal-backdrop" id="uploadModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Upload Model 3D</h3>
+          <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+
+        <form id="uploadForm">
+          <div class="form-group">
+            <label>File Model (.STL / .OBJ / .STEP)</label>
+            <input
+              type="file"
+              id="modelFile"
+              accept=".stl,.obj,.step,.stp"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Material Cetak</label>
+            <select id="materialSelect">
+              <option value="PLA">PLA — Berbasis tanaman, mudah dicetak</option>
+              <option value="PETG">PETG — Tahan air dan cukup lentur</option>
+              <option value="ABS">ABS — Tahan panas dan kuat</option>
+              <option value="Resin">Resin — Detail sangat halus</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Catatan Tambahan / Nomor WhatsApp</label>
+            <input
+              type="text"
+              id="customerNote"
+              placeholder="Contoh: Warna hitam, 0812xxxx"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary full-btn">
+            Kirim &amp; Hitung Estimasi
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

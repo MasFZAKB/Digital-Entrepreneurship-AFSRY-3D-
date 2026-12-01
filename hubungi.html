@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hubungi Kami - Jasa 3D Printing & Modeling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand"> AFSRY 3D</a>
+
+        <nav class="nav-links" id="navLinks">
+          <a
+            class="nav-link"
+            href="index.html"
+            data-id="Produk"
+            data-en="Products"
+            >Produk</a
+          >
+          <a
+            class="nav-link"
+            href="galeri.html"
+            data-id="Galeri"
+            data-en="Gallery"
+            >Galeri</a
+          >
+          <a
+            class="nav-link"
+            href="pengiriman.html"
+            data-id="Pengiriman"
+            data-en="Shipping"
+            >Pengiriman</a
+          >
+          <a
+            class="nav-link active"
+            href="hubungi.html"
+            data-id="Hubungi Kami"
+            data-en="Contact Us"
+            >Hubungi Kami</a
+          >
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" id="langSwitch">
+            <span class="lang-opt active" data-lang="id">ID</span>
+            <span class="sep">/</span>
+            <span class="lang-opt" data-lang="en">EN</span>
+          </div>
+          <button
+            class="btn-primary open-upload-modal"
+            data-id="Upload Model"
+            data-en="Upload Model"
+          >
+            Upload Model
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+      <section id="tab-hubungi" class="tab-section active">
+        <div class="container">
+          <div class="contact-grid">
+            <!-- Kiri -->
+            <div class="contact-left">
+              <p class="eyebrow">JASA 3D MODELING</p>
+              <h1 class="page-title">
+                Hubungi Kami Lewat<br />Media Sosial Favoritmu
+              </h1>
+              <p class="page-subtitle">
+                Layanan pelanggan dalam Bahasa Indonesia dan English. Jam
+                layanan: [Senin - Sabtu, 09.00 - 17.00]
+              </p>
+
+              <div class="contact-steps">
+                <div class="c-step">
+                  <span class="c-num">01</span>
+                  <div>
+                    <h4>Hubungi Kami</h4>
+                    <p>Lewat WhatsApp atau Instagram</p>
+                  </div>
+                </div>
+                <div class="c-step">
+                  <span class="c-num">02</span>
+                  <div>
+                    <h4>Kirim Sketsa, Foto, atau Ide</h4>
+                    <p>
+                      Jelaskan ukuran, fungsi, serta material yang diinginkan
+                    </p>
+                  </div>
+                </div>
+                <div class="c-step">
+                  <span class="c-num">03</span>
+                  <div>
+                    <h4>Diskusi dan Revisi</h4>
+                    <p>
+                      Tim kami membuatkan 3D modeling &amp; konfirmasi estimasi
+                      biaya
+                    </p>
+                  </div>
+                </div>
+                <div class="c-step">
+                  <span class="c-num">04</span>
+                  <div>
+                    <h4>Model Siap Cetak</h4>
+                    <p>File diserahkan atau langsung dicetak</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kanan -->
+            <div class="contact-right">
+              <div class="social-card">
+                <div class="social-left">
+                  <div class="social-icon">💬</div>
+                  <div>
+                    <h4>WhatsApp</h4>
+                    <p>[ +62 856-5425-8588 ] · respons tercepat</p>
+                  </div>
+                </div>
+                <a
+                  href="https://wa.me/6285654258588"
+                  target="_blank"
+                  class="btn-primary"
+                  >Chat Sekarang</a
+                >
+              </div>
+
+              <div class="social-card">
+                <div class="social-left">
+                  <div class="social-icon">📷</div>
+                  <div>
+                    <h4>Instagram</h4>
+                    <p>[ @afsry_3d ] · kirim dm</p>
+                  </div>
+                </div>
+                <a
+                  href="https://instagram.com/afsry_3d"
+                  target="_blank"
+                  class="btn-outline-pill"
+                  >Lihat Profil</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL UPLOAD MODEL 3D -->
+    <div class="modal-backdrop" id="uploadModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Upload Model 3D</h3>
+          <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+
+        <form id="uploadForm">
+          <div class="form-group">
+            <label>File Model (.STL / .OBJ / .STEP)</label>
+            <input
+              type="file"
+              id="modelFile"
+              accept=".stl,.obj,.step,.stp"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Material Cetak</label>
+            <select id="materialSelect">
+              <option value="PLA">PLA — Berbasis tanaman, mudah dicetak</option>
+              <option value="PETG">PETG — Tahan air dan cukup lentur</option>
+              <option value="ABS">ABS — Tahan panas dan kuat</option>
+              <option value="Resin">Resin — Detail sangat halus</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Catatan Tambahan / Nomor WhatsApp</label>
+            <input
+              type="text"
+              id="customerNote"
+              placeholder="Contoh: Warna hitam, 0812xxxx"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary full-btn">
+            Kirim &amp; Hitung Estimasi
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

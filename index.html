@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KELOMPOK6 — Jasa 3D Printing & Modeling</title>
+  <title>Produk - Jasa 3D Printing & Modeling</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mpa-tambahan.css" />
 </head>
 <body>
 
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="#" class="brand" data-tab-target="produk">KELOMPOK6</a>
+      <a href="index.html" class="brand"> AFSRY 3D</a>
 
       <nav class="nav-links" id="navLinks">
-        <button class="nav-link active" data-tab="produk" data-id="Produk" data-en="Products">Produk</button>
-        <button class="nav-link" data-tab="galeri" data-id="Galeri" data-en="Gallery">Galeri</button>
-        <button class="nav-link" data-tab="pengiriman" data-id="Pengiriman" data-en="Shipping">Pengiriman</button>
-        <button class="nav-link" data-tab="hubungi" data-id="Hubungi Kami" data-en="Contact Us">Hubungi Kami</button>
+        <a class="nav-link active" href="index.html" data-id="Produk" data-en="Products">Produk</a>
+        <a class="nav-link" href="galeri.html" data-id="Galeri" data-en="Gallery">Galeri</a>
+        <a class="nav-link" href="pengiriman.html" data-id="Pengiriman" data-en="Shipping">Pengiriman</a>
+        <a class="nav-link" href="hubungi.html" data-id="Hubungi Kami" data-en="Contact Us">Hubungi Kami</a>
       </nav>
 
       <div class="nav-actions">
@@ -37,7 +38,6 @@
   <!-- MAIN CONTENT -->
   <main class="main-wrapper">
 
-    <!-- ==================== HALAMAN 1: PRODUK ==================== -->
     <section id="tab-produk" class="tab-section active">
       <div class="container">
         <p class="eyebrow" data-id="KATALOG" data-en="CATALOG">KATALOG</p>
@@ -50,10 +50,11 @@
           <!-- Card 1: PLA -->
           <div class="product-card">
             <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1631541909061-71e349d1f203?auto=format&fit=crop&w=600&q=80" alt="PLA 3D Print">
+              <img src="PLA.jpg" alt="PLA 3D Print">
             </div>
             <div class="card-body">
               <h3>PLA</h3>
+              <p class="card-subtitle" data-id="Asam Polilaktat" data-en="Polylactic Acid">Asam Polilaktat</p>
               <p class="card-desc" data-id="Berbasis tanaman, mudah dicetak" data-en="Plant-based, easy to print">Berbasis tanaman, mudah dicetak</p>
               <span class="suitable-label" data-id="COCOK UNTUK" data-en="SUITABLE FOR">COCOK UNTUK</span>
               <div class="tag-group">
@@ -68,10 +69,11 @@
           <!-- Card 2: PETG -->
           <div class="product-card">
             <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" alt="PETG 3D Print">
+              <img src="PTEG.jpg" alt="PETG 3D Print">
             </div>
             <div class="card-body">
               <h3>PETG</h3>
+              <p class="card-subtitle" data-id="Polietilena Tereftalat Glikol" data-en="Polyethylene Terephthalate Glycol">Polietilena Tereftalat Glikol </p>
               <p class="card-desc" data-id="Tahan air dan cukup lentur" data-en="Water-resistant and fairly flexible">Tahan air dan cukup lentur</p>
               <span class="suitable-label" data-id="COCOK UNTUK" data-en="SUITABLE FOR">COCOK UNTUK</span>
               <div class="tag-group">
@@ -86,10 +88,11 @@
           <!-- Card 3: ABS -->
           <div class="product-card">
             <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1563520240344-52b067aa5f84?auto=format&fit=crop&w=600&q=80" alt="ABS 3D Print">
+              <img src="ABS.jpg" alt="ABS 3D Print">
             </div>
             <div class="card-body">
               <h3>ABS</h3>
+              <p class="card-subtitle" data-id="Akrilonitril Butadiena Stirena" data-en="Acrylonitrile Butadiene Styrene">Akrilonitril Butadiena Stirena</p>
               <p class="card-desc" data-id="Tahan panas dan kuat" data-en="Heat-resistant and durable">Tahan panas dan kuat</p>
               <span class="suitable-label" data-id="COCOK UNTUK" data-en="SUITABLE FOR">COCOK UNTUK</span>
               <div class="tag-group">
@@ -123,377 +126,61 @@
         <!-- Bottom CTA Banner -->
         <div class="cta-banner">
           <h3 data-id="Bingung memilih bahan?" data-en="Confused about choosing a material?">Bingung memilih bahan?</h3>
-          <button class="btn-white" data-switch-tab="hubungi">
+          <a class="btn-white" href="hubungi.html">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
             <span data-id="Tanya via Chat" data-en="Ask via Chat">Tanya via Chat</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== HALAMAN 2: GALERI ==================== -->
-    <section id="tab-galeri" class="tab-section">
-      <div class="container">
-        <!-- Filter Pills -->
-        <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">Semua</button>
-          <button class="filter-btn" data-filter="Miniatur">Miniatur</button>
-          <button class="filter-btn" data-filter="Prototipe">Prototipe</button>
-          <button class="filter-btn" data-filter="Suku Cadang">Suku Cadang</button>
-          <button class="filter-btn" data-filter="Dekorasi">Dekorasi</button>
-        </div>
-
-        <!-- Gallery Grid -->
-        <div class="gallery-grid" id="galleryGrid">
-          <div class="gallery-card" data-category="Miniatur">
-            <div class="gallery-img">
-              <img src="https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=700&q=80" alt="Miniatur Karakter">
-            </div>
-            <div class="gallery-info">
-              <div>
-                <h4>Miniatur Karakter</h4>
-                <p>Dikerjakan untuk klien</p>
-              </div>
-              <span class="mat-badge">Resin</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Prototipe">
-            <div class="gallery-img">
-              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="Prototipe Casing">
-            </div>
-            <div class="gallery-info">
-              <div>
-                <h4>Prototipe Casing</h4>
-                <p>Dikerjakan untuk klien</p>
-              </div>
-              <span class="mat-badge">PETG</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Suku Cadang">
-            <div class="gallery-img">
-              <img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=700&q=80" alt="Suku Cadang Alat">
-            </div>
-            <div class="gallery-info">
-              <div>
-                <h4>Suku Cadang Alat</h4>
-                <p>Dikerjakan untuk klien</p>
-              </div>
-              <span class="mat-badge">Resin</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Dekorasi">
-            <div class="gallery-img">
-              <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=700&q=80" alt="Dekorasi Meja">
-            </div>
-            <div class="gallery-info">
-              <div>
-                <h4>Dekorasi Meja</h4>
-                <p>Dikerjakan untuk klien</p>
-              </div>
-              <span class="mat-badge">PLA</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Prototipe">
-            <div class="gallery-img">
-              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80" alt="Model Arsitektur">
-            </div>
-            <div class="gallery-info">
-              <div>
-                <h4>Model Arsitektur</h4>
-                <p>Dikerjakan untuk klien</p>
-              </div>
-              <span class="mat-badge">PLA</span>
-            </div>
-          </div>
-
-          <div class="gallery-card" data-category="Miniatur">
-            <div class="gallery-img">
-              <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=700&q=80" alt="Figure Koleksi">
-            </div>
-            <div class="gallery-info">
-              <div>
-                <h4>Figure Koleksi</h4>
-                <p>Dikerjakan untuk klien</p>
-              </div>
-              <span class="mat-badge">Resin</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom CTA Banner -->
-        <div class="cta-banner">
-          <h3>Ingin Mencetak desain Anda sendiri?</h3>
-          <button class="btn-white open-upload-modal">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
-            <span>Upload Model 3D Sekarang</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== HALAMAN 3: PENGIRIMAN ==================== -->
-    <section id="tab-pengiriman" class="tab-section">
-      <div class="container">
-        <div class="shipping-top-grid">
-          <!-- Kolom Kiri -->
-          <div class="shipping-left">
-            <div class="white-box courier-box">
-              <p class="box-eyebrow">MITRA EKSPEDISI &amp; KURIR RESMI</p>
-              <div class="courier-logos">
-                <span class="logo-jne"><strong>JNE</strong> <span>EXPRESS</span></span>
-                <span class="logo-jnt"><strong>J&amp;T</strong> <span>CARGO</span></span>
-                <span class="logo-pos"><strong>POS INDONESIA</strong> <span>EMS</span></span>
-                <span class="logo-fedex">Fed<span>Ex</span></span>
-                <span class="logo-aramex">aramex</span>
-              </div>
-            </div>
-
-            <div class="shipping-zones">
-              <!-- Dalam Negeri -->
-              <div class="white-box zone-card">
-                <div class="zone-header">
-                  <div>
-                    <h3>Dalam Negeri</h3>
-                    <p class="zone-sub">Seluruh Indonesia</p>
-                  </div>
-                  <span class="zone-icon">📍</span>
-                </div>
-                <div class="rate-list">
-                  <div class="rate-item">
-                    <div>
-                      <strong>Same Day / Instant</strong>
-                      <small>Khusus Jabodetabek (Gojek / Grab / Lalamove)</small>
-                    </div>
-                    <span class="rate-time">3–5 jam</span>
-                  </div>
-                  <div class="rate-item">
-                    <div>
-                      <strong>Reguler</strong>
-                      <small>JNE OKE/REG, J&amp;T EZ, SiCepat Gokil</small>
-                    </div>
-                    <span class="rate-time">2–4 hari</span>
-                  </div>
-                  <div class="rate-item">
-                    <div>
-                      <strong>Express / NEXT DAY</strong>
-                      <small>JNE YES, J&amp;T Super, SiCepat BEST</small>
-                    </div>
-                    <span class="rate-time">1 Hari (Besok)</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Luar Negeri -->
-              <div class="white-box zone-card">
-                <div class="zone-header">
-                  <div>
-                    <h3>Luar Negeri (Export)</h3>
-                    <p class="zone-sub">Kirim ke 200+ Negara</p>
-                  </div>
-                  <span class="zone-icon">🌐</span>
-                </div>
-                <div class="rate-list">
-                  <div class="rate-item">
-                    <div>
-                      <strong>Express (Priority)</strong>
-                      <small>FedEx International Priority</small>
-                    </div>
-                    <span class="rate-time">2–5 hari</span>
-                  </div>
-                  <div class="rate-item">
-                    <div>
-                      <strong>Economy</strong>
-                      <small>Pos Indonesia EMS / Aramex Economy</small>
-                    </div>
-                    <span class="rate-time">5–10 hari</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Kolom Kanan -->
-          <div class="shipping-right">
-            <div class="info-alert yellow-alert">
-              <div class="alert-badge yellow-badge">i</div>
-              <h3>Catatan Bea Cukai (Customs &amp; Import Tax)</h3>
-              <p>
-                Pengiriman antarnegara (ekspor) dapat dikenakan bea masuk dan pajak impor sesuai regulasi negara tujuan. Kami menyediakan sertifikasi kode HS resmi untuk mempermudah clearance bea cukai tanpa tambahan.
-              </p>
-            </div>
-
-            <div class="info-alert blue-alert">
-              <div class="alert-badge blue-badge">🛡️</div>
-              <h3>Garansi &amp; Asuransi Pengiriman 100%</h3>
-              <p>
-                Semua barang berharga atau model 3D yang rentan rusak dijamin asuransi penuh. Jika barang patah/rusak dalam perjalanan karena kesalahan kurir, kami cetak ulang secara <strong>GRATIS</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Alur Pengiriman -->
-        <div class="white-box flow-box">
-          <p class="eyebrow">ALUR PENGIRIMAN</p>
-          <div class="flow-grid">
-            <div class="flow-step">
-              <span class="step-circle">1</span>
-              <h4>Upload dan Konfirmasi</h4>
-              <p>Kirim file STL/OBJ. Kami mengonfirmasi berat, material &amp; pilihan ongkir.</p>
-            </div>
-            <div class="flow-step">
-              <span class="step-circle">2</span>
-              <h4>Cetak dan Kontrol Mutu</h4>
-              <p>Model 3D dicetak, dipost-processing, dan diuji kekuatan sebelum dikemas.</p>
-            </div>
-            <div class="flow-step">
-              <span class="step-circle">3</span>
-              <h4>Kemas Safe-3D Box</h4>
-              <p>Dilapisi bubble wrap berlapis &amp; kotak rigid tebal anti-guncang.</p>
-            </div>
-            <div class="flow-step">
-              <span class="step-circle">4</span>
-              <h4>Kirim dan Lacak</h4>
-              <p>Nomor resi otomatis dikirim via WhatsApp/Email untuk dipantau 24/7.</p>
-            </div>
-          </div>
-        </div>
-
-        <p class="footer-note">
-          <strong>Catatan bea cukai:</strong> Pengiriman antarnegara dapat dikenakan bea dan pajak sesuai aturan negara tujuan.
-        </p>
-      </div>
-    </section>
-
-    <!-- ==================== HALAMAN 4: HUBUNGI KAMI ==================== -->
-    <section id="tab-hubungi" class="tab-section">
-      <div class="container">
-        <div class="contact-grid">
-          <!-- Kiri -->
-          <div class="contact-left">
-            <p class="eyebrow">JASA 3D MODELING</p>
-            <h1 class="page-title">Hubungi Kami Lewat<br>Media Sosial Favoritmu</h1>
-            <p class="page-subtitle">
-              Layanan pelanggan dalam Bahasa Indonesia dan English. Jam layanan: [Senin - Sabtu, 09.00 - 17.00]
-            </p>
-
-            <div class="contact-steps">
-              <div class="c-step">
-                <span class="c-num">01</span>
-                <div>
-                  <h4>Hubungi Kami</h4>
-                  <p>Lewat WhatsApp atau media sosial pilihanmu</p>
-                </div>
-              </div>
-              <div class="c-step">
-                <span class="c-num">02</span>
-                <div>
-                  <h4>Kirim Sketsa, Foto, atau Ide</h4>
-                  <p>Jelaskan ukuran, fungsi, serta material yang diinginkan</p>
-                </div>
-              </div>
-              <div class="c-step">
-                <span class="c-num">03</span>
-                <div>
-                  <h4>Diskusi dan Revisi</h4>
-                  <p>Tim kami membuatkan 3D modeling &amp; konfirmasi estimasi biaya</p>
-                </div>
-              </div>
-              <div class="c-step">
-                <span class="c-num">04</span>
-                <div>
-                  <h4>Model Siap Cetak</h4>
-                  <p>File diserahkan atau langsung dicetak</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Kanan -->
-          <div class="contact-right">
-            <div class="social-card">
-              <div class="social-left">
-                <div class="social-icon">💬</div>
-                <div>
-                  <h4>WhatsApp</h4>
-                  <p>[ +62 8xx-xxxx-xxxx ] · respons tercepat</p>
-                </div>
-              </div>
-              <a href="https://wa.me/6281234567890" target="_blank" class="btn-primary">Chat Sekarang</a>
-            </div>
-
-            <div class="social-card">
-              <div class="social-left">
-                <div class="social-icon">📷</div>
-                <div>
-                  <h4>Instagram</h4>
-                  <p>[ @kelompok6 ] · kirim dm</p>
-                </div>
-              </div>
-              <a href="https://instagram.com" target="_blank" class="btn-outline-pill">Lihat Profil</a>
-            </div>
-
-            <div class="social-card">
-              <div class="social-left">
-                <div class="social-icon">✈️</div>
-                <div>
-                  <h4>Telegram</h4>
-                  <p>@ [ kelompok6 ]</p>
-                </div>
-              </div>
-              <a href="https://t.me" target="_blank" class="btn-outline-pill">Buka Telegram</a>
-            </div>
-
-            <div class="social-card">
-              <div class="social-left">
-                <div class="social-icon">✉️</div>
-                <div>
-                  <h4>Email</h4>
-                  <p>kelompok6@gmail.com</p>
-                </div>
-              </div>
-              <a href="mailto:kelompok6@gmail.com" class="btn-outline-pill">Kirim Email</a>
-            </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- MODAL UPLOAD MODEL 3D -->
-  <div class="modal-backdrop" id="uploadModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Upload Model 3D</h3>
-        <button class="close-modal" id="closeModal">&times;</button>
-      </div>
-      <form id="uploadForm">
-        <div class="form-group">
-          <label>File Model (.STL / .OBJ / .STEP)</label>
-          <input type="file" accept=".stl,.obj,.step,.stp" required />
-        </div>
-        <div class="form-group">
-          <label>Pilih Material Cetak</label>
-          <select id="materialSelect">
-            <option value="PLA">PLA — Berbasis tanaman, mudah dicetak</option>
-            <option value="PETG">PETG — Tahan air dan cukup lentur</option>
-            <option value="ABS">ABS — Tahan panas dan kuat</option>
-            <option value="Resin">Resin — Detail sangat halus</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Catatan Tambahan / Nomor WhatsApp</label>
-          <input type="text" placeholder="Contoh: Warna hitam, 0812xxxx" required />
-        </div>
-        <button type="submit" class="btn-primary full-btn">Kirim &amp; Hitung Estimasi</button>
-      </form>
+<!-- MODAL UPLOAD MODEL 3D -->
+<div class="modal-backdrop" id="uploadModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Upload Model 3D</h3>
+      <button class="close-modal" id="closeModal">&times;</button>
     </div>
+
+    <form id="uploadForm">
+      <div class="form-group">
+        <label>File Model (.STL / .OBJ / .STEP)</label>
+        <input
+          type="file"
+          id="modelFile"
+          accept=".stl,.obj,.step,.stp"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Pilih Material Cetak</label>
+        <select id="materialSelect">
+          <option value="PLA">PLA — Berbasis tanaman, mudah dicetak</option>
+          <option value="PETG">PETG — Tahan air dan cukup lentur</option>
+          <option value="ABS">ABS — Tahan panas dan kuat</option>
+          <option value="Resin">Resin — Detail sangat halus</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Catatan Tambahan / Nomor WhatsApp</label>
+        <input
+          type="text"
+          id="customerNote"
+          placeholder="Contoh: Warna hitam, 0812xxxx"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-primary full-btn">
+        Kirim &amp; Hitung Estimasi
+      </button>
+    </form>
   </div>
+</div>
 
   <script src="script.js"></script>
 </body>
