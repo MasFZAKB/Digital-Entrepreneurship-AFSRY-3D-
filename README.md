@@ -41,3 +41,4 @@ AFSRY-3D/
 
 ## Cara Menjalankan
 Buka `index.html` langsung di browser, atau gunakan ekstensi seperti Live Server di VS Code.
+
