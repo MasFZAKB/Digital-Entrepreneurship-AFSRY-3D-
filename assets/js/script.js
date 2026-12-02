@@ -113,7 +113,6 @@ Halo AFSRY 3D! Saya ingin memesan jasa 3D Printing.
 ========== DETAIL PESANAN ==========
 
 Nama File  : ${file.name}
-Ukuran File: ${(file.size / 1024 / 1024).toFixed(2)} MB
 Material   : ${material}
 Catatan    : ${catatan}
 
