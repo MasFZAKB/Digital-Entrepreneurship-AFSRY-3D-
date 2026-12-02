@@ -65,6 +65,7 @@ body {
   padding: 6px 2px;
   position: relative;
   transition: color 0.2s;
+  text-decoration: none;
 }
 
 .nav-link:hover,
@@ -135,6 +136,10 @@ body {
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: all 0.2s;
 }
 
@@ -170,6 +175,7 @@ body {
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -238,14 +244,25 @@ body {
 }
 
 .card-img-wrap {
-  height: 185px;
+  height: 210px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .card-img-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 12px;
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover .card-img-wrap img {
+  transform: scale(1.04);
 }
 
 .card-body {
@@ -309,6 +326,7 @@ body {
   font-weight: 700;
 }
 
+/* GALERI */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -349,13 +367,29 @@ body {
 }
 
 .gallery-img {
-  height: 220px;
+  height: 240px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-light);
+}
+
+[data-theme="dark"] .gallery-img {
+  background-color: #24262b;
 }
 
 .gallery-img img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 10px;
+  transition: transform 0.25s ease;
+}
+
+.gallery-card:hover .gallery-img img {
+  transform: scale(1.03);
 }
 
 .gallery-info {
@@ -384,6 +418,7 @@ body {
   border-radius: 999px;
 }
 
+/* PENGIRIMAN */
 .shipping-top-grid {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
@@ -724,6 +759,7 @@ body {
   margin-top: 8px;
 }
 
+/* RESPONSIVE */
 @media (max-width: 960px) {
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }

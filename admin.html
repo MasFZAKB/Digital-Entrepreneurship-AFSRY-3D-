@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <link rel="icon" href="assets/images/LOGO.png" type="image/png" />
+  <title>Admin Panel — AFSRY 3D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/mpa-tambahan.css" rel="stylesheet">
+  <style>
+    .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+    .table-card { background: var(--bg-white, #fff); border-radius: 20px; padding: 20px; overflow-x: auto; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+    [data-theme="dark"] .table-card { background: #1a1a1a; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid rgba(128,128,128,0.2); }
+    th { font-weight: 700; opacity: 0.7; font-size: 0.78rem; text-transform: uppercase; }
+    .status-select { padding: 6px 10px; border-radius: 8px; border: 1px solid #ccc; font-family: inherit; font-weight: 600; }
+    .btn-sm { padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; display: inline-block; }
+    .btn-dl { background: #111; color: #fff; }
+    .btn-del { background: #dc2626; color: #fff; margin-left: 4px; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="brand" href="index.html">AFSRY 3D <span style="font-size:0.75rem; opacity:0.6;">ADMIN</span></a>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button">☾</button>
+        <a class="btn-outline" href="index.html" style="padding:8px 16px; width:auto;">Lihat Website</a>
+        <button class="btn-primary" id="adminLogoutBtn" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="admin-header">
+      <div>
+        <p class="eyebrow">DATABASE PESANAN &amp; FILE 3D</p>
+        <h1 class="page-title">Ruang Kelola Admin</h1>
+      </div>
+      <button class="btn-primary" id="refreshOrdersBtn" type="button">↻ Muat Ulang Data</button>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Pemesan</th>
+            <th>File Model</th>
+            <th>Material &amp; Qty</th>
+            <th>Estimasi Biaya</th>
+            <th>Catatan</th>
+            <th>Status</th>
+            <th>Aksi File</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <tr><td colspan="8" style="text-align:center; padding:24px;">Memuat data pesanan...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/script.js"></script>
+  <script>
+    // Proteksi halaman: hanya Admin yang bisa masuk
+    const session = JSON.parse(localStorage.getItem("afsry_user") || "null");
+    if (!session || session.role !== "admin") {
+      alert("Akses ditolak! Silakan login sebagai Admin terlebih dahulu.");
+      window.location.href = "login.html";
+    }
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("afsry_user");
+      window.location.href = "login.html";
+    });
+
+    async function loadOrders() {
+      const tbody = document.getElementById("ordersTableBody");
+      let orders = [];
+
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient
+          .from("orders")
+          .select("*")
+          .order("created_at", { ascending: false });
+        if (!error && data) orders = data;
+      } else {
+        orders = JSON.parse(localStorage.getItem("afsry_orders") || "[]");
+      }
+
+      if (orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px;">Belum ada pesanan model 3D yang masuk.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = orders.map(item => {
+        const tgl = new Date(item.created_at).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+        const hasLink = item.file_url && item.file_url.startsWith("http");
+        return `
+          <tr>
+            <td>${tgl}</td>
+            <td><strong>${item.customer_name || "-"}</strong></td>
+            <td>${item.file_name}</td>
+            <td>${item.material} (${item.qty || 1} pcs)</td>
+            <td>${formatRupiah(item.est_price)}</td>
+            <td>${item.notes || "-"}</td>
+            <td>
+              <select class="status-select" onchange="updateStatus('${item.id}', this.value)">
+                <option value="Menunggu Konfirmasi" ${item.status === "Menunggu Konfirmasi" ? "selected" : ""}>Menunggu</option>
+                <option value="Sedang Dicetak" ${item.status === "Sedang Dicetak" ? "selected" : ""}>Dicetak</option>
+                <option value="Selesai" ${item.status === "Selesai" ? "selected" : ""}>Selesai</option>
+              </select>
+            </td>
+            <td>
+              ${hasLink ? `<a href="${item.file_url}" target="_blank" class="btn-sm btn-dl">Unduh File</a>` : `<span style="font-size:0.75rem; opacity:0.6;">Lokal</span>`}
+              <button class="btn-sm btn-del" onclick="deleteOrder('${item.id}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function updateStatus(id, newStatus) {
+      if (supabaseClient) {
+        await supabaseClient.from("orders").update({ status: newStatus }).eq("id", id);
+      } else {
+        const orders = JSON.parse(localStorage.getItem("afsry_orders") || "[]");
+        const idx = orders.findIndex(o => String(o.id) === String(id));
+        if (idx > -1) { orders[idx].status = newStatus; localStorage.setItem("afsry_orders", JSON.stringify(orders)); }
+      }
+    }
+
+    async function deleteOrder(id) {
+      if (!confirm("Yakin ingin menghapus data pesanan ini?")) return;
+      if (supabaseClient) {
+        await supabaseClient.from("orders").delete().eq("id", id);
+      } else {
+        const orders = JSON.parse(localStorage.getItem("afsry_orders") || "[]").filter(o => String(o.id) !== String(id));
+        localStorage.setItem("afsry_orders", JSON.stringify(orders));
+      }
+      loadOrders();
+    }
+
+    document.getElementById("refreshOrdersBtn").addEventListener("click", loadOrders);
+    loadOrders();
+  </script>
+</body>
+</html>

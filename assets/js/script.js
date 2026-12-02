@@ -1,35 +1,67 @@
-document.addEventListener("DOMContentLoaded", () => {
+// ============================================================
+// KONFIGURASI SUPABASE & WHATSAPP (Isi URL & Key Supabase Anda)
+// ============================================================
+const SUPABASE_URL = "https://ISI_PROJECT_ID_ANDA.supabase.co";
+const SUPABASE_ANON_KEY = "ISI_ANON_KEY_ANDA_DI_SINI";
+const NOMOR_WA_ADMIN = "6285654258588";
 
+const HARGA_MATERIAL = {
+  PLA: 1500,
+  PETG: 2000,
+  ABS: 2200,
+  Resin: 3500,
+};
+
+let supabaseClient = null;
+if (
+  window.supabase &&
+  SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("ISI_PROJECT_ID")
+) {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+
+function formatRupiah(num) {
+  return "Rp " + Number(num || 0).toLocaleString("id-ID");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. CEK STATUS LOGIN DI NAVBAR
+  const navAuthBtn = document.getElementById("navAuthBtn");
+  const currentUser = JSON.parse(localStorage.getItem("afsry_user") || "null");
+
+  if (navAuthBtn && currentUser) {
+    if (currentUser.role === "admin") {
+      navAuthBtn.textContent = "Admin Panel";
+      navAuthBtn.href = "admin.html";
+    } else {
+      navAuthBtn.textContent = currentUser.name.split(" ")[0];
+      navAuthBtn.href = "login.html";
+    }
+  }
+
+  // 2. NAVIGASI TAB & FILTER GALERI (Kode asli tim Anda)
   const navLinks = document.querySelectorAll(".nav-link");
   const sections = document.querySelectorAll(".tab-section");
 
   function switchTab(tabName) {
-    navLinks.forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.tab === tabName);
-    });
-
-    sections.forEach((sec) => {
-      sec.classList.toggle("active", sec.id === `tab-${tabName}`);
-    });
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    navLinks.forEach((btn) =>
+      btn.classList.toggle("active", btn.dataset.tab === tabName)
+    );
+    sections.forEach((sec) =>
+      sec.classList.toggle("active", sec.id === `tab-${tabName}`)
+    );
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   navLinks.forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (btn.dataset.tab) {
-        switchTab(btn.dataset.tab);
-      }
+      if (btn.dataset.tab) switchTab(btn.dataset.tab);
     });
   });
 
   document.querySelectorAll("[data-switch-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      switchTab(btn.dataset.switchTab);
-    });
+    btn.addEventListener("click", () => switchTab(btn.dataset.switchTab));
   });
 
   const filterBtns = document.querySelectorAll(".filter-btn");
@@ -37,62 +69,83 @@ document.addEventListener("DOMContentLoaded", () => {
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => {
-        b.classList.remove("active");
-      });
-
+      filterBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-
       const category = btn.dataset.filter;
-
       galleryCards.forEach((card) => {
-        if (category === "all" || card.dataset.category === category) {
-          card.style.display = "block";
-        } else {
-          card.style.display = "none";
-        }
+        card.style.display =
+          category === "all" || card.dataset.category === category
+            ? "block"
+            : "none";
       });
     });
   });
 
+  // 3. MODAL UPLOAD, KALKULATOR HARGA & DATABASE + WA REDIRECT
   const modal = document.getElementById("uploadModal");
   const closeModal = document.getElementById("closeModal");
   const materialSelect = document.getElementById("materialSelect");
+  const sizePreset = document.getElementById("sizePreset");
+  const orderQty = document.getElementById("orderQty");
+  const estWeightText = document.getElementById("estWeightText");
+  const estPriceText = document.getElementById("estPriceText");
   const uploadForm = document.getElementById("uploadForm");
+  const customerNameInput = document.getElementById("customerName");
+
+  if (customerNameInput && currentUser) {
+    customerNameInput.value = currentUser.name;
+  }
+
+  function updateEstimate() {
+    if (!materialSelect || !estPriceText) return;
+    const mat = materialSelect.value;
+    const rate = HARGA_MATERIAL[mat] || 1500;
+    const baseGram = sizePreset ? parseInt(sizePreset.value, 10) : 65;
+    const qty = orderQty ? Math.max(1, parseInt(orderQty.value, 10) || 1) : 1;
+    const totalGram = baseGram * qty;
+    const totalHarga = totalGram * rate;
+
+    if (estWeightText) estWeightText.textContent = `${totalGram} gram (${qty} pcs)`;
+    estPriceText.textContent = formatRupiah(totalHarga);
+    return { totalGram, totalHarga, qty, rate };
+  }
+
+  if (materialSelect) materialSelect.addEventListener("change", updateEstimate);
+  if (sizePreset) sizePreset.addEventListener("change", updateEstimate);
+  if (orderQty) orderQty.addEventListener("input", updateEstimate);
+  updateEstimate();
 
   document.querySelectorAll(".open-upload-modal").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (btn.dataset.material) {
+      if (btn.dataset.material && materialSelect) {
         materialSelect.value = btn.dataset.material;
       }
-
-      modal.classList.add("open");
+      updateEstimate();
+      if (modal) modal.classList.add("open");
     });
   });
 
   if (closeModal) {
-    closeModal.addEventListener("click", () => {
-      modal.classList.remove("open");
-    });
+    closeModal.addEventListener("click", () => modal.classList.remove("open"));
   }
-
   if (modal) {
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        modal.classList.remove("open");
-      }
+      if (e.target === modal) modal.classList.remove("open");
     });
   }
 
   if (uploadForm) {
-    uploadForm.addEventListener("submit", (e) => {
+    uploadForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const nomorWA = "6285654258588";
       const fileInput = document.getElementById("modelFile");
-      const material = materialSelect.value;
-      const catatan = document.getElementById("customerNote").value;
       const file = fileInput.files[0];
+      const namaPemesan = customerNameInput
+        ? customerNameInput.value.trim()
+        : "Pelanggan";
+      const material = materialSelect.value;
+      const catatan = document.getElementById("customerNote").value.trim();
+      const submitBtn = document.getElementById("submitOrderBtn");
 
       if (!file) {
         alert("Silakan pilih file model 3D terlebih dahulu!");
@@ -101,53 +154,141 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const ekstensiValid = ["stl", "obj", "step", "stp"];
       const ekstensiFile = file.name.split(".").pop().toLowerCase();
-
       if (!ekstensiValid.includes(ekstensiFile)) {
         alert("Format file tidak didukung! Gunakan STL, OBJ, atau STEP.");
         return;
       }
 
-      const pesan = `
-Halo AFSRY 3D! Saya ingin memesan jasa 3D Printing.
+      const { totalGram, totalHarga, qty } = updateEstimate();
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengunggah Model...";
 
-========== DETAIL PESANAN ==========
+      let filePublicUrl = "(File dilampirkan manual di chat WA)";
 
-Nama File  : ${file.name}
-Material   : ${material}
-Catatan    : ${catatan}
+      try {
+        if (supabaseClient) {
+          // 1. Upload file asli ke Supabase Storage bucket "models"
+          const safeFileName = `${Date.now()}_${file.name.replace(/\s+/g, "_")}`;
+          const { error: uploadError } = await supabaseClient.storage
+            .from("models")
+            .upload(safeFileName, file);
 
-===================================
+          if (!uploadError) {
+            const { data: urlData } = supabaseClient.storage
+              .from("models")
+              .getPublicUrl(safeFileName);
+            filePublicUrl = urlData.publicUrl;
+          }
 
-Mohon bantu hitungkan estimasi harga cetak 3D saya.
+          // 2. Simpan record pesanan ke tabel "orders"
+          await supabaseClient.from("orders").insert([
+            {
+              customer_name: namaPemesan,
+              file_name: file.name,
+              file_url: filePublicUrl,
+              material: material,
+              qty: qty,
+              est_weight: totalGram,
+              est_price: totalHarga,
+              notes: catatan,
+              status: "Menunggu Konfirmasi",
+            },
+          ]);
+        } else {
+          // Fallback simpan ke localStorage jika Supabase belum diisi
+          const localOrders = JSON.parse(
+            localStorage.getItem("afsry_orders") || "[]"
+          );
+          localOrders.unshift({
+            id: Date.now(),
+            created_at: new Date().toISOString(),
+            customer_name: namaPemesan,
+            file_name: file.name,
+            file_url: "#",
+            material: material,
+            qty: qty,
+            est_weight: totalGram,
+            est_price: totalHarga,
+            notes: catatan,
+            status: "Menunggu Konfirmasi",
+          });
+          localStorage.setItem("afsry_orders", JSON.stringify(localOrders));
+        }
+      } catch (err) {
+        console.error("Gagal menyimpan ke database:", err);
+      }
 
-Terima kasih!
-      `;
+      // Format pesan WhatsApp yang rapi (tanpa spasi kosong berlebih)
+      const pesan = [
+        `Halo *AFSRY 3D*! Saya ingin memesan jasa 3D Printing.`,
+        ``,
+        `*DETAIL PESANAN*`,
+        `• Nama Pemesan : ${namaPemesan}`,
+        `• Nama File : ${file.name}`,
+        `• Material : ${material} (${formatRupiah(HARGA_MATERIAL[material])}/g)`,
+        `• Jumlah : ${qty} pcs (~${totalGram} gram)`,
+        `• Estimasi Biaya : *${formatRupiah(totalHarga)}*`,
+        `• Catatan / Kontak : ${catatan}`,
+        `• Link File 3D : ${filePublicUrl}`,
+        ``,
+        `Mohon konfirmasi ketersediaan dan total akhirnya. Terima kasih!`,
+      ].join("\n");
 
-      const urlWA =
-        "https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(pesan);
+      const urlWA = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesan)}`;
       window.open(urlWA, "_blank");
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
       modal.classList.remove("open");
       uploadForm.reset();
+      updateEstimate();
     });
   }
 
-  const languageDictionary = {"Galeri - Jasa 3D Printing & Modeling": "Gallery - 3D Printing & Modeling Services", "Pengiriman - Jasa 3D Printing & Modeling": "Shipping - 3D Printing & Modeling Services", "Hubungi Kami - Jasa 3D Printing & Modeling": "Contact Us - 3D Printing & Modeling Services", "Semua": "All", "Miniatur": "Miniatures", "Prototipe": "Prototypes", "Suku Cadang": "Spare Parts", "Dekorasi": "Decorations", "Miniatur Karakter": "Character Miniature", "Dikerjakan untuk klien": "Made for a client", "Prototipe Casing": "Enclosure Prototype", "Suku Cadang Alat": "Tool Spare Part", "Dekorasi Meja": "Desk Decoration", "Model Arsitektur": "Architectural Model", "Figure Koleksi": "Collectible Figure", "Ingin Mencetak desain Anda sendiri?": "Want to print your own design?", "Upload Model 3D Sekarang": "Upload Your 3D Model Now", "File Model (.STL / .OBJ / .STEP)": "Model File (.STL / .OBJ / .STEP)", "Pilih Material Cetak": "Choose Printing Material", "PLA — Berbasis tanaman, mudah dicetak": "PLA — Plant-based, easy to print", "PETG — Tahan air dan cukup lentur": "PETG — Water-resistant and flexible", "ABS — Tahan panas dan kuat": "ABS — Heat-resistant and strong", "Resin — Detail sangat halus": "Resin — Very fine details", "Catatan Tambahan / Nomor WhatsApp": "Additional Notes / WhatsApp Number", "Kirim & Hitung Estimasi": "Send & Calculate Estimate", "MITRA EKSPEDISI & KURIR RESMI": "OFFICIAL SHIPPING & COURIER PARTNERS", "Dalam Negeri": "Domestic", "Seluruh Indonesia": "Throughout Indonesia", "Same Day / Instant": "Same Day / Instant", "Khusus Jabodetabek (Gojek / Grab / Lalamove)": "For Greater Jakarta only (Gojek / Grab / Lalamove)", "3–5 jam": "3–5 hours", "Reguler": "Regular", "JNE OKE/REG, J&T EZ, SiCepat Gokil": "JNE OKE/REG, J&T EZ, SiCepat Gokil", "2–4 hari": "2–4 days", "Express / NEXT DAY": "Express / NEXT DAY", "JNE YES, J&T Super, SiCepat BEST": "JNE YES, J&T Super, SiCepat BEST", "1 Hari (Besok)": "1 Day (Next Day)", "Luar Negeri": "International", "Luar Negeri (Export)": "International (Export)", "Kirim ke berbagai Negara": "Ship to various countries", "Express (Priority)": "Express (Priority)", "FedEx International Priority": "FedEx International Priority", "2–5 hari": "2–5 days", "Economy": "Economy", "Pos Indonesia EMS / Aramex Economy": "Pos Indonesia EMS / Aramex Economy", "5–10 hari": "5–10 days", "Catatan Bea Cukai (Customs & Import Tax)": "Customs & Import Tax Notes", "Pengiriman antarnegara (ekspor) dapat dikenakan bea masuk dan pajak impor sesuai regulasi negara tujuan. Kami menyediakan sertifikasi kode HS resmi untuk mempermudah clearance bea cukai tanpa tambahan.": "International shipments (exports) may be subject to import duties and taxes according to the destination country regulations. We provide official HS code certification to help simplify customs clearance at no additional cost.", "Garansi & Asuransi Pengiriman 100%": "100% Shipping Guarantee & Insurance", "Semua barang berharga atau model 3D yang rentan rusak dijamin asuransi penuh. Jika barang patah/rusak dalam perjalanan karena kesalahan kurir, kami cetak ulang secara": "All valuable items or fragile 3D models are fully insured. If an item breaks or is damaged in transit due to courier error, we will reprint it", "GRATIS": "FREE", "Alur Pengiriman": "Shipping Process", "ALUR PENGIRIMAN": "SHIPPING PROCESS", "Upload dan Konfirmasi": "Upload & Confirmation", "Kirim file STL/OBJ. Kami mengonfirmasi berat, material & pilihan ongkir.": "Send your STL/OBJ file. We will confirm the weight, material, and shipping options.", "Cetak dan Kontrol Mutu": "Printing & Quality Control", "Model 3D dicetak, dipost-processing, dan diuji kekuatan sebelum dikemas.": "The 3D model is printed, post-processed, and strength-tested before packaging.", "Kemas Safe-3D Box": "Pack in a Safe-3D Box", "Dilapisi bubble wrap berlapis & kotak rigid tebal anti-guncang.": "Wrapped in multiple layers of bubble wrap and a thick, shock-resistant rigid box.", "Kirim dan Lacak": "Ship & Track", "Nomor resi otomatis dikirim via WhatsApp/Email untuk dipantau 24/7.": "The tracking number is sent automatically via WhatsApp/email for 24/7 tracking.", "Catatan bea cukai:": "Customs note:", "Pengiriman antarnegara dapat dikenakan bea dan pajak sesuai aturan negara tujuan.": "International shipments may be subject to duties and taxes according to the destination country regulations.", "JASA 3D MODELING": "3D MODELING SERVICES", "Hubungi Kami Lewat": "Contact Us Through", "Media Sosial Favoritmu": "Your Favorite Social Media", "Layanan pelanggan dalam Bahasa Indonesia dan English. Jam layanan: [Senin - Sabtu, 09.00 - 17.00]": "Customer support in Indonesian and English. Service hours: [Monday - Saturday, 9:00 AM - 5:00 PM]", "Hubungi Kami": "Contact Us", "Lewat WhatsApp atau Instagram": "Via WhatsApp or Instagram", "Kirim Sketsa, Foto, atau Ide": "Send a Sketch, Photo, or Idea", "Jelaskan ukuran, fungsi, serta material yang diinginkan": "Describe the dimensions, function, and material you need", "Diskusi dan Revisi": "Discussion & Revisions", "Tim kami membuatkan 3D modeling & konfirmasi estimasi biaya": "Our team creates the 3D model and confirms the estimated cost", "Model Siap Cetak": "Print-Ready Model", "File diserahkan atau langsung dicetak": "The file is delivered or sent directly for printing", "[ +62 856-5425-8588 ] · respons tercepat": "[ +62 856-5425-8588 ] · fastest response", "Chat Sekarang": "Chat Now", "[ @afsry_3d ] · kirim dm": "[ @afsry_3d ] · send us a DM", "Lihat Profil": "View Profile", "Upload Model": "Upload Model", "Produk": "Products", "Galeri": "Gallery", "Pengiriman": "Shipping"};
+  // 4. BILINGUAL DICTIONARY (ID / EN)
+  const languageDictionary = {
+    "Galeri - Jasa 3D Printing & Modeling": "Gallery - 3D Printing & Modeling Services",
+    "Pengiriman - Jasa 3D Printing & Modeling": "Shipping - 3D Printing & Modeling Services",
+    "Hubungi Kami - Jasa 3D Printing & Modeling": "Contact Us - 3D Printing & Modeling Services",
+    "Semua": "All",
+    "Miniatur": "Miniatures",
+    "Prototipe": "Prototypes",
+    "Suku Cadang": "Spare Parts",
+    "Dekorasi": "Decorations",
+    "Nama Pemesan": "Customer Name",
+    "File Model (.STL / .OBJ / .STEP)": "Model File (.STL / .OBJ / .STEP)",
+    "Pilih Material Cetak": "Choose Printing Material",
+    "Perkiraan Ukuran & Jumlah (Pcs)": "Estimated Size & Quantity (Pcs)",
+    "Estimasi Total Berat:": "Estimated Total Weight:",
+    "Estimasi Biaya Cetak:": "Estimated Print Cost:",
+    "Catatan Tambahan / Nomor WhatsApp": "Additional Notes / WhatsApp Number",
+    "Kirim & Hitung Estimasi": "Send & Calculate Estimate",
+    "Upload Model": "Upload Model",
+    "Produk": "Products",
+    "Galeri": "Gallery",
+    "Pengiriman": "Shipping",
+    "Hubungi Kami": "Contact Us",
+  };
+
   const langOpts = document.querySelectorAll(".lang-opt");
   const textNodes = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (node.parentElement && !["SCRIPT", "STYLE"].includes(node.parentElement.tagName)) textNodes.push(node);
+    if (node.parentElement && !["SCRIPT", "STYLE"].includes(node.parentElement.tagName)) {
+      textNodes.push(node);
+    }
   }
   const originalText = new WeakMap();
-  textNodes.forEach(node => originalText.set(node, node.nodeValue));
+  textNodes.forEach((node) => originalText.set(node, node.nodeValue));
 
   function applyLanguage(lang) {
     document.documentElement.lang = lang;
-    document.querySelectorAll("[data-id][data-en]").forEach(el => {
+    document.querySelectorAll("[data-id][data-en]").forEach((el) => {
       if (el.children.length === 0) el.textContent = el.getAttribute(`data-${lang}`);
     });
-    textNodes.forEach(node => {
+    textNodes.forEach((node) => {
       const original = originalText.get(node);
       const key = original.trim().replace(/\s+/g, " ");
       const translated = languageDictionary[key];
@@ -156,45 +297,32 @@ Terima kasih!
       const trailing = original.match(/\s*$/)[0];
       node.nodeValue = leading + (lang === "en" ? translated : key) + trailing;
     });
-    const placeholderMap = {
-      "Contoh: Warna hitam, 0812xxxx": "Example: Black color, 0812xxxx"
-    };
-    document.querySelectorAll("[placeholder]").forEach(el => {
-      const id = el.dataset.placeholderId || el.getAttribute("placeholder");
-      if (lang === "en" && placeholderMap[id]) el.setAttribute("placeholder", placeholderMap[id]);
-      else if (lang === "id" && placeholderMap[id]) el.setAttribute("placeholder", id);
-    });
-    document.querySelectorAll("[data-alt-id][data-alt-en]").forEach(el => {
-      el.setAttribute("alt", el.getAttribute(`data-alt-${lang}`));
-    });
-    langOpts.forEach(opt => opt.classList.toggle("active", opt.dataset.lang === lang));
+    langOpts.forEach((opt) => opt.classList.toggle("active", opt.dataset.lang === lang));
     localStorage.setItem("afsry-language", lang);
-    const titles = { "Galeri - Jasa 3D Printing & Modeling": "Gallery - 3D Printing & Modeling Services", "Pengiriman - Jasa 3D Printing & Modeling": "Shipping - 3D Printing & Modeling Services", "Hubungi Kami - Jasa 3D Printing & Modeling": "Contact Us - 3D Printing & Modeling Services", "Produk - Jasa 3D Printing & Modeling": "Products - 3D Printing & Modeling Services" };
-    const baseTitle = document.title.replace(/^(Gallery|Shipping|Contact Us|Products) - /, m => ({"Gallery - ":"Galeri - ","Shipping - ":"Pengiriman - ","Contact Us - ":"Hubungi Kami - ","Products - ":"Produk - "})[m] || m);
-    document.title = lang === "en" ? (titles[baseTitle] || baseTitle) : baseTitle;
   }
-  langOpts.forEach(opt => opt.addEventListener("click", () => applyLanguage(opt.dataset.lang)));
+  langOpts.forEach((opt) => opt.addEventListener("click", () => applyLanguage(opt.dataset.lang)));
   applyLanguage(localStorage.getItem("afsry-language") || "id");
 
+  // 5. DARK / LIGHT THEME TOGGLE
   const themeToggle = document.getElementById("themeToggle");
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     if (themeToggle) {
       themeToggle.textContent = theme === "dark" ? "☀" : "☾";
-      themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-      themeToggle.setAttribute("title", theme === "dark" ? "Light mode" : "Dark mode");
     }
     localStorage.setItem("afsry-theme", theme);
   }
   const savedTheme = localStorage.getItem("afsry-theme");
   const systemTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   applyTheme(savedTheme || systemTheme);
-  if (themeToggle) themeToggle.addEventListener("click", () => {
-    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-  });
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+  }
 
+  // 6. EXPANDABLE PRODUCT CARDS
   const productCards = document.querySelectorAll(".product-card");
-
   function setCardState(card, open) {
     const toggle = card.querySelector(".btn-toggle-detail");
     card.classList.toggle("is-open", open);
@@ -204,31 +332,10 @@ Terima kasih!
   productCards.forEach((card) => {
     const toggle = card.querySelector(".btn-toggle-detail");
     if (!toggle) return;
-
     toggle.addEventListener("click", () => {
       const willOpen = !card.classList.contains("is-open");
-
       productCards.forEach((c) => setCardState(c, false));
-
-      if (willOpen) {
-        setCardState(card, true);
-
-        if (window.matchMedia("(max-width: 960px)").matches) {
-          setTimeout(() => {
-            card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }, 480);
-        }
-      }
+      if (willOpen) setCardState(card, true);
     });
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    if (modal && modal.classList.contains("open")) return;
-    const openCard = document.querySelector(".product-card.is-open");
-    if (!openCard) return;
-    setCardState(openCard, false);
-    const t = openCard.querySelector(".btn-toggle-detail");
-    if (t) t.focus();
   });
 });
