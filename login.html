@@ -22,8 +22,8 @@
 <body>
   <header class="navbar">
     <div class="nav-container">
-      <a class="brand" href="index.html">AFSRY 3D</a>
-      <a class="nav-link" href="index.html">← Kembali ke Beranda</a>
+      <a class="brand" href="/index">AFSRY 3D</a>
+      <a class="nav-link" href="/index">← Kembali ke Beranda</a>
     </div>
   </header>
 
@@ -66,7 +66,7 @@
       </form>
 
       <div style="text-align:center; margin-top:16px;">
-        <a href="index.html" style="font-size:0.82rem; opacity:0.75;">Lanjut order tanpa login (Guest) →</a>
+        <a href="/index" style="font-size:0.82rem; opacity:0.75;">Lanjut order tanpa login (Guest) →</a>
       </div>
     </div>
 
@@ -75,8 +75,8 @@
       <h3 id="welcomeUser" style="margin-bottom:8px;">Halo!</h3>
       <p id="roleInfo" style="font-size:0.85rem; opacity:0.75; margin-bottom:20px;"></p>
       <div style="display:flex; gap:10px; justify-content:center;">
-        <a class="btn-primary" href="admin.html" id="goAdminBtn" style="display:none;">Buka Ruang Admin</a>
-        <a class="btn-primary" href="index.html" id="goHomeBtn" style="display:none;">Mulai Order 3D</a>
+        <a class="btn-primary" href="/admin" id="goAdminBtn" style="display:none;">Buka Ruang Admin</a>
+        <a class="btn-primary" href="/index" id="goHomeBtn" style="display:none;">Mulai Order 3D</a>
         <button class="btn-outline" id="logoutBtn" style="width:auto;" type="button">Logout</button>
       </div>
     </div>
@@ -156,7 +156,7 @@
             email: email,
             role: "admin"
           }));
-          window.location.href = "admin.html";
+          window.location.href = "/admin";
         } else {
           alert("Email atau password Admin salah!");
         }
@@ -191,7 +191,7 @@
 
         localStorage.setItem("afsry_user", JSON.stringify({ name, wa, email, role: "customer" }));
         alert("Akun berhasil dibuat! Selamat datang, " + name);
-        window.location.href = "index.html";
+        window.location.href = "/index";
         return;
       }
 
@@ -213,7 +213,7 @@
             email: email,
             role: "customer"
           }));
-          window.location.href = "index.html";
+          window.location.href = "/index";
         } else {
           const users = JSON.parse(localStorage.getItem("afsry_registered_users") || "[]");
           const found = users.find(u => u.email === email && u.password === password);
@@ -227,7 +227,7 @@
             email: found.email,
             role: "customer"
           }));
-          window.location.href = "index.html";
+          window.location.href = "/index";
         }
       }
     });

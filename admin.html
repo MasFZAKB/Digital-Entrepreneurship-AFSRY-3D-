@@ -24,10 +24,10 @@
 <body>
   <header class="navbar">
     <div class="nav-container">
-      <a class="brand" href="index.html">AFSRY 3D <span style="font-size:0.75rem; opacity:0.6;">ADMIN</span></a>
+      <a class="brand" href="/admin">AFSRY 3D <span style="font-size:0.75rem; opacity:0.6;">ADMIN</span></a>
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" type="button">☾</button>
-        <a class="btn-outline" href="index.html" style="padding:8px 16px; width:auto;">Lihat Website</a>
+        <a class="btn-outline" href="/admin" style="padding:8px 16px; width:auto;">Lihat Website</a>
         <button class="btn-primary" id="adminLogoutBtn" type="button">Logout</button>
       </div>
     </div>
@@ -70,12 +70,12 @@
     const session = JSON.parse(localStorage.getItem("afsry_user") || "null");
     if (!session || session.role !== "admin") {
       alert("Akses ditolak! Silakan login sebagai Admin terlebih dahulu.");
-      window.location.href = "login.html";
+      window.location.href = "/adminlogin";
     }
 
     document.getElementById("adminLogoutBtn").addEventListener("click", () => {
       localStorage.removeItem("afsry_user");
-      window.location.href = "login.html";
+      window.location.href = "/adminlogin";
     });
 
     async function loadOrders() {
