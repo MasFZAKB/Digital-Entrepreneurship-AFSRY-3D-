@@ -1,8 +1,8 @@
 // ============================================================
-// KONFIGURASI SUPABASE & WHATSAPP (Isi URL & Key Supabase Anda)
+// KONFIGURASI SUPABASE & WHATSAPP
 // ============================================================
-const SUPABASE_URL = "https://ISI_PROJECT_ID_ANDA.supabase.co";
-const SUPABASE_ANON_KEY = "ISI_ANON_KEY_ANDA_DI_SINI";
+const SUPABASE_URL = "https://xoyjkpkxmnxamvfhupes.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_DLcvZQB077R2mL2FCPGjcw_g1JwQHmI";
 const NOMOR_WA_ADMIN = "6285654258588";
 
 const HARGA_MATERIAL = {
@@ -26,21 +26,10 @@ function formatRupiah(num) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. CEK STATUS LOGIN DI NAVBAR
-  const navAuthBtn = document.getElementById("navAuthBtn");
+  // 1. AMBIL DATA USER AKTIF (Tampilan dropdown navbar ditangani oleh cart-currency.js)
   const currentUser = JSON.parse(localStorage.getItem("afsry_user") || "null");
 
-  if (navAuthBtn && currentUser) {
-    if (currentUser.role === "admin") {
-      navAuthBtn.textContent = "Admin Panel";
-      navAuthBtn.href = "admin.html";
-    } else {
-      navAuthBtn.textContent = currentUser.name.split(" ")[0];
-      navAuthBtn.href = "login.html";
-    }
-  }
-
-  // 2. NAVIGASI TAB & FILTER GALERI (Kode asli tim Anda)
+  // 2. NAVIGASI TAB & FILTER GALERI
   const navLinks = document.querySelectorAll(".nav-link");
   const sections = document.querySelectorAll(".tab-section");
 
