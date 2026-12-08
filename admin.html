@@ -24,10 +24,10 @@
 <body>
   <header class="navbar">
     <div class="nav-container">
-      <a class="brand" href="/admin">AFSRY 3D <span style="font-size:0.75rem; opacity:0.6;">ADMIN</span></a>
+      <a class="brand" href="/admin.html">AFSRY 3D <span style="font-size:0.75rem; opacity:0.6;">ADMIN</span></a>
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" type="button">☾</button>
-        <a class="btn-outline" href="/admin" style="padding:8px 16px; width:auto;">Lihat Website</a>
+        <a class="btn-outline" href="/index.html" style="padding:8px 16px; width:auto;">Lihat Website</a>
         <button class="btn-primary" id="adminLogoutBtn" type="button">Logout</button>
       </div>
     </div>
@@ -70,19 +70,24 @@
     const session = JSON.parse(localStorage.getItem("afsry_user") || "null");
     if (!session || session.role !== "admin") {
       alert("Akses ditolak! Silakan login sebagai Admin terlebih dahulu.");
-      window.location.href = "/adminlogin";
+      window.location.href = "/login.html";
     }
 
     document.getElementById("adminLogoutBtn").addEventListener("click", () => {
       localStorage.removeItem("afsry_user");
-      window.location.href = "/adminlogin";
+      window.location.href = "/index.html";
     });
+
+    function displayRupiah(num) {
+      if (typeof formatRupiah === "function") return formatRupiah(num);
+      return "Rp " + Math.round(Number(num) || 0).toLocaleString("id-ID");
+    }
 
     async function loadOrders() {
       const tbody = document.getElementById("ordersTableBody");
       let orders = [];
 
-      if (supabaseClient) {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
         const { data, error } = await supabaseClient
           .from("orders")
           .select("*")
@@ -106,7 +111,7 @@
             <td><strong>${item.customer_name || "-"}</strong></td>
             <td>${item.file_name}</td>
             <td>${item.material} (${item.qty || 1} pcs)</td>
-            <td>${formatRupiah(item.est_price)}</td>
+            <td>${displayRupiah(item.est_price)}</td>
             <td>${item.notes || "-"}</td>
             <td>
               <select class="status-select" onchange="updateStatus('${item.id}', this.value)">
@@ -125,7 +130,7 @@
     }
 
     async function updateStatus(id, newStatus) {
-      if (supabaseClient) {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
         await supabaseClient.from("orders").update({ status: newStatus }).eq("id", id);
       } else {
         const orders = JSON.parse(localStorage.getItem("afsry_orders") || "[]");
@@ -136,7 +141,7 @@
 
     async function deleteOrder(id) {
       if (!confirm("Yakin ingin menghapus data pesanan ini?")) return;
-      if (supabaseClient) {
+      if (typeof supabaseClient !== "undefined" && supabaseClient) {
         await supabaseClient.from("orders").delete().eq("id", id);
       } else {
         const orders = JSON.parse(localStorage.getItem("afsry_orders") || "[]").filter(o => String(o.id) !== String(id));
