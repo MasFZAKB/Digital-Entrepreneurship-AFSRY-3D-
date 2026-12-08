@@ -2,7 +2,7 @@
 // KONFIGURASI SUPABASE & WHATSAPP
 // ============================================================
 const SUPABASE_URL = "https://xoyjkpkxmnxamvfhupes.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_DLcvZQB077R2mL2FCPGjcw_g1JwQHmI";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhveWprcGt4bW54YW12Zmh1cGVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MzIxNDIsImV4cCI6MjExMjMwODE0Mn0.jZZzGFpsYEjZKqoyIae8EY7dwntffsqMMPvivqSB_c0";
 const NOMOR_WA_ADMIN = "6285654258588";
 
 const HARGA_MATERIAL = {
