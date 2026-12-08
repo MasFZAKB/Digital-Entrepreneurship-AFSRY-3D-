@@ -13,69 +13,6 @@
     />
     <link href="assets/css/style.css" rel="stylesheet" />
     <link href="assets/css/mpa-tambahan.css" rel="stylesheet" />
-    <style>
-      .price-badge {
-        display: inline-block;
-        background: rgba(17, 17, 17, 0.08);
-        color: inherit;
-        font-weight: 700;
-        font-size: 0.82rem;
-        padding: 5px 12px;
-        border-radius: 999px;
-        margin: 6px 0 10px;
-      }
-      [data-theme="dark"] .price-badge {
-        background: rgba(255, 255, 255, 0.12);
-      }
-      .estimate-box {
-        background: rgba(0, 0, 0, 0.04);
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        border-radius: 12px;
-        padding: 12px 14px;
-        margin-bottom: 14px;
-        font-size: 0.85rem;
-      }
-      [data-theme="dark"] .estimate-box {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(255, 255, 255, 0.12);
-      }
-      .estimate-row {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 4px;
-      }
-      .estimate-row:last-child {
-        margin-bottom: 0;
-      }
-      .nav-login-link {
-        font-size: 0.85rem;
-        font-weight: 600;
-        text-decoration: none;
-        color: inherit;
-        padding: 6px 12px;
-        border-radius: 999px;
-        border: 1px solid currentColor;
-        opacity: 0.85;
-      }
-      .nav-login-link:hover {
-        opacity: 1;
-      }
-
-      [data-theme="dark"] .card-details,
-      [data-theme="dark"] .detail-section {
-        color: #f3f4f6;
-      }
-      [data-theme="dark"] .detail-heading {
-        color: #ffffff !important;
-      }
-      [data-theme="dark"] .detail-text,
-      [data-theme="dark"] .detail-list li {
-        color: #d1d5db !important;
-      }
-      [data-theme="dark"] .detail-sep {
-        border-color: rgba(255, 255, 255, 0.14);
-      }
-    </style>
   </head>
 
   <body>
@@ -127,14 +64,43 @@
             <span class="sep">/</span>
             <span class="lang-opt" data-lang="en">EN</span>
           </div>
-          <a class="nav-login-link" href="/login" id="navAuthBtn">Login</a>
+
+          <!-- Tombol Keranjang -->
           <button
-            class="btn-primary open-upload-modal"
-            data-en="Upload Model"
-            data-id="Upload Model"
+            aria-label="Keranjang Belanja"
+            class="cart-btn"
+            id="openCartBtn"
+            title="Keranjang"
+            type="button"
           >
-            Upload Model
+            <svg
+              fill="none"
+              height="19"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="19"
+            >
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+              ></path>
+            </svg>
+            <span class="cart-badge" id="cartBadge">0</span>
           </button>
+
+          <!-- Upload Model diganti menjadi Login -->
+          <a
+            class="btn-primary"
+            data-en="Login"
+            data-id="Login"
+            href="/login"
+            id="navAuthBtn"
+            >Login</a
+          >
         </div>
       </div>
     </header>
@@ -168,9 +134,9 @@
               <div class="card-body">
                 <h3 id="title-pla">PLA</h3>
                 <span
-                  class="price-badge"
-                  data-en="Rp 1,500 / gram"
-                  data-id="Rp 1.500 / gram"
+                  class="price-badge price-display"
+                  data-idr="1500"
+                  data-suffix="/ gram"
                   >Rp 1.500 / gram</span
                 >
                 <p
@@ -362,12 +328,13 @@
                     >
                   </button>
                   <button
-                    class="btn-outline open-upload-modal"
-                    data-en="Upload Model"
-                    data-id="Upload Model"
+                    class="btn-outline open-order-modal"
+                    data-en="+ Add to Cart"
+                    data-id="+ Tambah ke Keranjang"
                     data-material="PLA"
+                    type="button"
                   >
-                    Upload Model
+                    + Tambah ke Keranjang
                   </button>
                 </div>
               </div>
@@ -381,9 +348,9 @@
               <div class="card-body">
                 <h3 id="title-petg">PETG</h3>
                 <span
-                  class="price-badge"
-                  data-en="Rp 2,000 / gram"
-                  data-id="Rp 2.000 / gram"
+                  class="price-badge price-display"
+                  data-idr="2000"
+                  data-suffix="/ gram"
                   >Rp 2.000 / gram</span
                 >
                 <p
@@ -584,12 +551,13 @@
                     >
                   </button>
                   <button
-                    class="btn-outline open-upload-modal"
-                    data-en="Upload Model"
-                    data-id="Upload Model"
+                    class="btn-outline open-order-modal"
+                    data-en="+ Add to Cart"
+                    data-id="+ Tambah ke Keranjang"
                     data-material="PETG"
+                    type="button"
                   >
-                    Upload Model
+                    + Tambah ke Keranjang
                   </button>
                 </div>
               </div>
@@ -603,9 +571,9 @@
               <div class="card-body">
                 <h3 id="title-abs">ABS</h3>
                 <span
-                  class="price-badge"
-                  data-en="Rp 2,200 / gram"
-                  data-id="Rp 2.200 / gram"
+                  class="price-badge price-display"
+                  data-idr="2200"
+                  data-suffix="/ gram"
                   >Rp 2.200 / gram</span
                 >
                 <p
@@ -806,12 +774,13 @@
                     >
                   </button>
                   <button
-                    class="btn-outline open-upload-modal"
-                    data-en="Upload Model"
-                    data-id="Upload Model"
+                    class="btn-outline open-order-modal"
+                    data-en="+ Add to Cart"
+                    data-id="+ Tambah ke Keranjang"
                     data-material="ABS"
+                    type="button"
                   >
-                    Upload Model
+                    + Tambah ke Keranjang
                   </button>
                 </div>
               </div>
@@ -825,9 +794,9 @@
               <div class="card-body">
                 <h3 id="title-resin">Resin</h3>
                 <span
-                  class="price-badge"
-                  data-en="Rp 3,500 / gram"
-                  data-id="Rp 3.500 / gram"
+                  class="price-badge price-display"
+                  data-idr="3500"
+                  data-suffix="/ gram"
                   >Rp 3.500 / gram</span
                 >
                 <p
@@ -1034,12 +1003,13 @@
                     >
                   </button>
                   <button
-                    class="btn-outline open-upload-modal"
-                    data-en="Upload Model"
-                    data-id="Upload Model"
+                    class="btn-outline open-order-modal"
+                    data-en="+ Add to Cart"
+                    data-id="+ Tambah ke Keranjang"
                     data-material="Resin"
+                    type="button"
                   >
-                    Upload Model
+                    + Tambah ke Keranjang
                   </button>
                 </div>
               </div>
@@ -1079,98 +1049,172 @@
       </section>
     </main>
 
-    <!-- MODAL UPLOAD MODEL 3D + KALKULATOR HARGA -->
-    <div class="modal-backdrop" id="uploadModal">
+    <!-- FOOTER: KONVERSI MATA UANG & COPYRIGHT -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <p class="footer-copy">
+          &copy; 2026 <strong>AFSRY 3D</strong>.
+          <span
+            data-en="All rights reserved."
+            data-id="Hak cipta dilindungi undang-undang."
+            >Hak cipta dilindungi undang-undang.</span
+          >
+        </p>
+        <div class="currency-converter">
+          <label
+            for="currencySelect"
+            data-en="Currency:"
+            data-id="Mata Uang:"
+            >Mata Uang:</label
+          >
+          <select id="currencySelect" aria-label="Pilih Mata Uang">
+            <option value="IDR">IDR (Rp)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL KONFIGURASI ITEM KERANJANG -->
+    <div class="modal-backdrop" id="orderModal">
       <div class="modal-box">
         <div class="modal-header">
-          <h3>Upload Model 3D</h3>
-          <button class="close-modal" id="closeModal">×</button>
+          <h3
+            data-en="Configure 3D Print Order"
+            data-id="Atur Pesanan Cetak 3D"
+          >
+            Atur Pesanan Cetak 3D
+          </h3>
+          <button class="close-modal" id="closeOrderModal" type="button">
+            &times;
+          </button>
         </div>
-        <form id="uploadForm">
+        <form id="addToCartForm">
           <div class="form-group">
-            <label>Nama Pemesan</label>
+            <label data-en="Project / Model Name" data-id="Nama Model / Proyek"
+              >Nama Model / Proyek</label
+            >
             <input
-              id="customerName"
-              placeholder="Masukkan nama Anda"
+              id="modelNameInput"
+              placeholder="Contoh: Casing Arduino / Miniatur Gedung"
               required
               type="text"
             />
           </div>
           <div class="form-group">
-            <label>File Model (.STL / .OBJ / .STEP)</label>
+            <label data-en="3D File (Optional)" data-id="File Model (Opsional)"
+              >File Model (Opsional .STL / .OBJ / .STEP)</label
+            >
             <input
               accept=".stl,.obj,.step,.stp"
-              id="modelFile"
-              required
+              id="modelFileInput"
               type="file"
             />
           </div>
           <div class="form-group">
-            <label>Pilih Material Cetak</label>
+            <label data-en="Select Material" data-id="Pilih Material Cetak"
+              >Pilih Material Cetak</label
+            >
             <select id="materialSelect">
-              <option value="PLA">PLA — Rp 1.500/g (Mudah dicetak)</option>
-              <option value="PETG">
-                PETG — Rp 2.000/g (Tahan air &amp; lentur)
-              </option>
-              <option value="ABS">
-                ABS — Rp 2.200/g (Tahan panas &amp; kuat)
-              </option>
-              <option value="Resin">
-                Resin — Rp 3.500/g (Detail sangat halus)
-              </option>
+              <option value="PLA">PLA — Rp 1.500/g</option>
+              <option value="PETG">PETG — Rp 2.000/g</option>
+              <option value="ABS">ABS — Rp 2.200/g</option>
+              <option value="Resin">Resin — Rp 3.500/g</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Perkiraan Ukuran &amp; Jumlah (Pcs)</label>
-            <div style="display: flex; gap: 10px">
-              <select id="sizePreset" style="flex: 2">
-                <option value="25">Kecil (~25 gram / &lt; 5 cm)</option>
-                <option selected value="65">Sedang (~65 gram / 5–12 cm)</option>
-                <option value="150">Besar (~150 gram / &gt; 12 cm)</option>
+            <label
+              data-en="Estimated Size & Quantity (Pcs)"
+              data-id="Perkiraan Ukuran & Jumlah (Pcs)"
+              >Perkiraan Ukuran &amp; Jumlah (Pcs)</label
+            >
+            <div class="size-qty-row">
+              <select id="sizePreset">
+                <option value="25">Kecil (~25g / &lt; 5 cm)</option>
+                <option selected value="65">Sedang (~65g / 5–12 cm)</option>
+                <option value="150">Besar (~150g / &gt; 12 cm)</option>
               </select>
               <input
                 id="orderQty"
                 min="1"
                 max="100"
-                style="flex: 1"
                 type="number"
                 value="1"
                 required
               />
             </div>
           </div>
-          <div class="estimate-box">
-            <div class="estimate-row">
-              <span>Estimasi Total Berat:</span>
-              <strong id="estWeightText">65 gram</strong>
-            </div>
-            <div class="estimate-row">
-              <span>Estimasi Biaya Cetak:</span>
-              <strong id="estPriceText">Rp 97.500</strong>
-            </div>
-          </div>
           <div class="form-group">
-            <label>Catatan Tambahan / Nomor WhatsApp</label>
+            <label data-en="Color / Note" data-id="Catatan Warna / Detail"
+              >Catatan Warna / Detail</label
+            >
             <input
-              id="customerNote"
-              placeholder="Contoh: Warna hitam, 0812xxxx"
-              required
+              id="itemNoteInput"
+              placeholder="Contoh: Warna hitam doff, infill 20%"
               type="text"
             />
           </div>
-          <button
-            class="btn-primary full-btn"
-            id="submitOrderBtn"
-            type="submit"
-          >
-            Kirim &amp; Hitung Estimasi
+          <div class="estimate-box">
+            <div class="estimate-row">
+              <span>Estimasi Berat:</span>
+              <strong id="estWeightText">65 gram</strong>
+            </div>
+            <div class="estimate-row">
+              <span>Subtotal Item:</span>
+              <strong id="estPriceText">Rp 97.500</strong>
+            </div>
+          </div>
+          <button class="btn-primary full-btn" type="submit">
+            + Masukkan ke Keranjang
           </button>
         </form>
       </div>
     </div>
 
+    <!-- DRAWER KERANJANG BELANJA -->
+    <div class="cart-backdrop" id="cartBackdrop">
+      <aside class="cart-drawer" aria-label="Keranjang Belanja">
+        <div class="cart-header">
+          <h3 data-en="Shopping Cart" data-id="Keranjang Belanja">
+            Keranjang Belanja
+          </h3>
+          <button class="close-modal" id="closeCartBtn" type="button">
+            &times;
+          </button>
+        </div>
+
+        <div class="cart-items" id="cartItemsContainer">
+          <!-- Item keranjang dirender oleh JS -->
+        </div>
+
+        <div class="cart-footer">
+          <div class="cart-total-row">
+            <span data-en="Estimated Total:" data-id="Total Estimasi:"
+              >Total Estimasi:</span
+            >
+            <strong id="cartTotalPrice">Rp 0</strong>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px">
+            <input
+              id="checkoutCustomerName"
+              placeholder="Nama Pemesan (wajib diisi)"
+              type="text"
+            />
+          </div>
+          <button
+            class="btn-primary full-btn"
+            id="checkoutWaBtn"
+            type="button"
+          >
+            Checkout via WhatsApp
+          </button>
+        </div>
+      </aside>
+    </div>
+
     <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/cart-currency.js"></script>
   </body>
 </html>

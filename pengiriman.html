@@ -403,34 +403,34 @@
   <body>
     <header class="navbar">
       <div class="nav-container">
-        <a class="brand" href="/index"> AFSRY 3D</a>
+        <a class="brand" href="/index.html">AFSRY 3D</a>
         <nav class="nav-links" id="navLinks">
           <a
             class="nav-link"
             data-en="Products"
             data-id="Produk"
-            href="/index"
+            href="/index.html"
             ><span data-en="Products" data-id="Produk">Produk</span></a
           >
           <a
             class="nav-link"
             data-en="Gallery"
             data-id="Galeri"
-            href="/galeri"
+            href="/galeri.html"
             ><span data-en="Gallery" data-id="Galeri">Galeri</span></a
           >
           <a
             class="nav-link active"
             data-en="Shipping"
             data-id="Pengiriman"
-            href="/pengiriman"
+            href="/pengiriman.html"
             ><span data-en="Shipping" data-id="Pengiriman">Pengiriman</span></a
           >
           <a
             class="nav-link"
             data-en="Contact Us"
             data-id="Hubungi Kami"
-            href="/hubungi"
+            href="/hubungi.html"
             ><span data-en="Contact Us" data-id="Hubungi Kami"
               >Hubungi Kami</span
             ></a
@@ -451,15 +451,43 @@
             <span class="sep">/</span>
             <span class="lang-opt" data-lang="en">EN</span>
           </div>
+
+          <!-- Tombol Keranjang -->
           <button
-            class="btn-primary open-upload-modal"
-            data-en="Upload Model"
-            data-id="Upload Model"
+            aria-label="Keranjang Belanja"
+            class="cart-btn"
+            id="openCartBtn"
+            title="Keranjang"
+            type="button"
           >
-            <span data-en="Upload Model" data-id="Upload Model"
-              >Upload Model</span
+            <svg
+              fill="none"
+              height="19"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="19"
             >
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+              ></path>
+            </svg>
+            <span class="cart-badge" id="cartBadge">0</span>
           </button>
+
+          <!-- Tombol Login -->
+          <a
+            class="btn-primary"
+            data-en="Login"
+            data-id="Login"
+            href="/login.html"
+            id="navAuthBtn"
+            >Login</a
+          >
         </div>
       </div>
     </header>
@@ -855,7 +883,7 @@
             </div>
           </div>
 
-          <!-- ALUR PENGIRIMAN (Menggunakan Struktur Awal) -->
+          <!-- ALUR PENGIRIMAN -->
           <div class="white-box flow-box">
             <p class="eyebrow">
               <span data-en="SHIPPING PROCESS" data-id="ALUR PENGIRIMAN"
@@ -991,83 +1019,78 @@
       </section>
     </main>
 
-    <!-- Modal Upload (Tetap Sama) -->
-    <div class="modal-backdrop" id="uploadModal">
-      <div class="modal-box">
-        <div class="modal-header">
-          <h3>Upload Model 3D</h3>
-          <button class="close-modal" id="closeModal">×</button>
+    <!-- FOOTER: KONVERSI MATA UANG & COPYRIGHT -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <p class="footer-copy">
+          &copy; 2026 <strong>AFSRY 3D</strong>.
+          <span
+            data-en="All rights reserved."
+            data-id="Hak cipta dilindungi undang-undang."
+            >Hak cipta dilindungi undang-undang.</span
+          >
+        </p>
+        <div class="currency-converter">
+          <label
+            for="currencySelect"
+            data-en="Currency:"
+            data-id="Mata Uang:"
+            >Mata Uang:</label
+          >
+          <select id="currencySelect" aria-label="Pilih Mata Uang">
+            <option value="IDR">IDR (Rp)</option>
+            <option value="USD">USD ($)</option>
+          </select>
         </div>
-        <form id="uploadForm">
-          <div class="form-group">
-            <label
-              ><span
-                data-en="Model File (.STL / .OBJ / .STEP)"
-                data-id="File Model (.STL / .OBJ / .STEP)"
-                >File Model (.STL / .OBJ / .STEP)</span
-              ></label
+      </div>
+    </footer>
+
+    <!-- DRAWER KERANJANG BELANJA -->
+    <div class="cart-backdrop" id="cartBackdrop">
+      <aside class="cart-drawer" aria-label="Keranjang Belanja">
+        <div class="cart-header">
+          <h3 data-en="Shopping Cart" data-id="Keranjang Belanja">
+            Keranjang Belanja
+          </h3>
+          <button class="close-modal" id="closeCartBtn" type="button">
+            &times;
+          </button>
+        </div>
+
+        <div class="cart-items" id="cartItemsContainer"></div>
+
+        <div class="cart-footer">
+          <div class="cart-total-row">
+            <span data-en="Estimated Total:" data-id="Total Estimasi:"
+              >Total Estimasi:</span
             >
-            <input
-              accept=".stl,.obj,.step,.stp"
-              id="modelFile"
-              required=""
-              type="file"
-            />
+            <strong id="cartTotalPrice">Rp 0</strong>
           </div>
-          <div class="form-group">
-            <label
-              ><span
-                data-en="Choose Printing Material"
-                data-id="Pilih Material Cetak"
-                >Pilih Material Cetak</span
-              ></label
-            >
-            <select id="materialSelect">
-              <option value="PLA">
-                PLA — Berbasis tanaman, mudah dicetak
-              </option>
-              <option value="PETG">
-                PETG — Tahan air dan cukup lentur
-              </option>
-              <option value="ABS">
-                ABS — Tahan panas dan kuat
-              </option>
-              <option value="Resin">
-                Resin — Detail sangat halus
-              </option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label
-              ><span
-                data-en="Additional Notes / WhatsApp Number"
-                data-id="Catatan Tambahan / Nomor WhatsApp"
-                >Catatan Tambahan / Nomor WhatsApp</span
-              ></label
-            >
+          <div class="form-group" style="margin-bottom: 10px">
             <input
-              data-placeholder-id="Contoh: Warna hitam, 0812xxxx"
-              id="customerNote"
-              placeholder="Contoh: Warna hitam, 0812xxxx"
-              required=""
+              id="checkoutCustomerName"
+              placeholder="Nama Pemesan (wajib diisi)"
               type="text"
             />
           </div>
-          <button class="btn-primary full-btn" type="submit">
-            <span
-              data-en="Send & Calculate Estimate"
-              data-id="Kirim & Hitung Estimasi"
-              >Kirim &amp; Hitung Estimasi</span
-            >
+          <button
+            class="btn-primary full-btn"
+            id="checkoutWaBtn"
+            type="button"
+          >
+            Checkout via WhatsApp
           </button>
-        </form>
-      </div>
+        </div>
+      </aside>
     </div>
 
+    <!-- Supabase SDK & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/cart-currency.js"></script>
     <script>
       (function () {
-        // Data Tarif & Tujuan Dalam Negeri & Luar Negeri (Disesuaikan)
+        const USD_RATE = 16000;
         const shippingData = {
           domestic: {
             labelId: "Wilayah Tujuan",
@@ -1108,6 +1131,7 @@
         };
 
         let currentZone = "domestic";
+        let lastCalculatedIdr = null;
 
         const tabDomestic = document.getElementById("tabDomestic");
         const tabInternational = document.getElementById("tabInternational");
@@ -1117,6 +1141,7 @@
         const weightInput = document.getElementById("weightInput");
         const calcForm = document.getElementById("shippingCalcForm");
         const calcResultBox = document.getElementById("calcResultBox");
+        const currencySelect = document.getElementById("currencySelect");
 
         const resRouteText = document.getElementById("resRouteText");
         const resCourierText = document.getElementById("resCourierText");
@@ -1129,8 +1154,12 @@
           return activeOpt ? activeOpt.getAttribute("data-lang") : "id";
         }
 
-        function formatRupiah(angka) {
-          return "Rp " + Math.round(angka).toLocaleString("id-ID");
+        function formatShippingMoney(angkaIdr) {
+          const curr = localStorage.getItem("afsry_currency") || "IDR";
+          if (curr === "USD") {
+            return "$" + (angkaIdr / USD_RATE).toFixed(2);
+          }
+          return "Rp " + Math.round(angkaIdr).toLocaleString("id-ID");
         }
 
         function populateDropdowns(zone) {
@@ -1150,6 +1179,7 @@
             .join("");
 
           calcResultBox.classList.remove("show");
+          lastCalculatedIdr = null;
         }
 
         function switchZone(zone) {
@@ -1161,6 +1191,14 @@
 
         tabDomestic.addEventListener("click", () => switchZone("domestic"));
         tabInternational.addEventListener("click", () => switchZone("international"));
+
+        if (currencySelect) {
+          currencySelect.addEventListener("change", () => {
+            if (lastCalculatedIdr !== null) {
+              resPriceText.textContent = formatShippingMoney(lastCalculatedIdr);
+            }
+          });
+        }
 
         calcForm.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -1179,10 +1217,11 @@
           const totalCost = destObj.baseRate * courierObj.multiplier * billedWeight;
           const eta = courierObj.etaOverride || destObj.etaBase;
 
+          lastCalculatedIdr = totalCost;
           resRouteText.textContent = `Workshop AFSRY 3D → ${destObj.name}`;
           resCourierText.textContent = courierObj.name;
           resEtaText.textContent = eta;
-          resPriceText.textContent = formatRupiah(totalCost);
+          resPriceText.textContent = formatShippingMoney(totalCost);
           resWeightNote.textContent = `Berat terhitung: ${billedWeight} kg (dari input ${rawWeight} kg + kemasan aman)`;
 
           calcResultBox.classList.add("show");
