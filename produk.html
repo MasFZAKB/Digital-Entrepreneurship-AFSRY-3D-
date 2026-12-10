@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="assets/images/LOGO.png" type="image/png" />
+    <title>AFSRY 3D</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="assets/css/mpa-tambahan.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a class="brand" href="/index">AFSRY 3D</a>
+        <nav class="nav-links" id="navLinks">
+          <a class="nav-link" data-en="Dashboard" data-id="Dashboard" href="/index">Dashboard</a>
+          <a class="nav-link active" data-en="Products" data-id="Produk" href="/produk">Produk</a>
+          <a class="nav-link" data-en="Gallery" data-id="Galeri" href="/galeri">Galeri</a>
+          <a class="nav-link" data-en="Shipping" data-id="Pengiriman" href="/pengiriman">Pengiriman</a>
+          <a class="nav-link" data-en="Contact Us" data-id="Hubungi Kami" href="/hubungi">Hubungi Kami</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            aria-label="Switch to dark mode"
+            class="theme-toggle"
+            id="themeToggle"
+            title="Switch theme"
+            type="button"
+          >
+            ☾
+          </button>
+          <div class="lang-switch" id="langSwitch">
+            <span class="lang-opt active" data-lang="id">ID</span>
+            <span class="sep">/</span>
+            <span class="lang-opt" data-lang="en">EN</span>
+          </div>
+
+          <!-- Tombol Keranjang -->
+          <button
+            aria-label="Keranjang Belanja"
+            class="cart-btn"
+            id="openCartBtn"
+            title="Keranjang"
+            type="button"
+          >
+            <svg
+              fill="none"
+              height="19"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="19"
+            >
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+              ></path>
+            </svg>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+
+          <!-- Upload Model diganti menjadi Login -->
+          <a
+            class="btn-primary"
+            data-en="Login"
+            data-id="Login"
+            href="/login"
+            id="navAuthBtn"
+            >Login</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrapper">
+      <section class="tab-section active" id="tab-produk">
+        <div class="container">
+          <p class="eyebrow" data-en="CATALOG" data-id="KATALOG">KATALOG</p>
+          <h1
+            class="page-title"
+            data-en="Choose products by material"
+            data-id="Pilih produk berdasarkan bahan"
+          >
+            Pilih produk berdasarkan bahan
+          </h1>
+          <p
+            class="page-subtitle"
+            data-en="Every material has its strengths. Know their uses so your print fits your needs."
+            data-id="Setiap material punya kelebihan. Kenali kegunaannya agar hasil cetak sesuai kebutuhanmu."
+          >
+            Setiap material punya kelebihan. Kenali kegunaannya agar hasil cetak
+            sesuai kebutuhanmu.
+          </p>
+
+          <div class="product-grid" id="productGrid">
+            <!-- Card: PLA -->
+            <article class="product-card" data-material-card="PLA">
+              <div class="card-img-wrap">
+                <img alt="PLA 3D Print" src="assets/images/PLA.jpg" />
+              </div>
+              <div class="card-body">
+                <h3 id="title-pla">PLA</h3>
+                <span
+                  class="price-badge price-display"
+                  data-idr="1500"
+                  data-suffix="/ gram"
+                  >Rp 1.500 / gram</span
+                >
+                <p
+                  class="card-subtitle"
+                  data-en="Polylactic Acid"
+                  data-id="Asam Polilaktat"
+                >
+                  Asam Polilaktat
+                </p>
+                <p
+                  class="card-desc"
+                  data-en="Plant-based, easy to print"
+                  data-id="Berbasis tanaman, mudah dicetak"
+                >
+                  Berbasis tanaman, mudah dicetak
+                </p>
+                <span
+                  class="suitable-label"
+                  data-en="SUITABLE FOR"
+                  data-id="COCOK UNTUK"
+                  >COCOK UNTUK</span
+                >
+                <div class="tag-group">
+                  <span class="pill-tag">Miniatur</span>
+                  <span class="pill-tag">Dekorasi</span>
+                  <span class="pill-tag">Prototipe Visual</span>
+                </div>
+                <div
+                  aria-labelledby="title-pla"
+                  class="card-details"
+                  id="detail-pla"
+                  role="region"
+                >
+                  <div class="card-details-inner">
+                    <hr class="detail-sep" />
+                    <section class="detail-section">
+                      <h4
+                        class="detail-heading"
+                        data-en="Description"
+                        data-id="Deskripsi"
+                      >
+                        Deskripsi
+                      </h4>
+                      <p
+                        class="detail-text"
+                        data-en="PLA (Polylactic Acid) is a 3D printing filament made from renewable resources such as corn starch or sugarcane. It is known for being easy to print, having relatively low shrinkage, and producing objects with an attractive visual appearance."
+                        data-id="PLA (Polylactic Acid / Asam Polilaktat) merupakan material filament 3D printing yang dibuat dari sumber daya terbarukan, seperti pati jagung atau tebu. Material ini dikenal karena mudah dicetak, memiliki tingkat penyusutan relatif rendah, dan cocok untuk menghasilkan objek dengan tampilan visual yang menarik."
+                      >
+                        PLA (Polylactic Acid / Asam Polilaktat) merupakan
+                        material filament 3D printing yang dibuat dari sumber
+                        daya terbarukan, seperti pati jagung atau tebu. Material
+                        ini dikenal karena mudah dicetak, memiliki tingkat
+                        penyusutan relatif rendah, dan cocok untuk menghasilkan
+                        objek dengan tampilan visual yang menarik.
+                      </p>
+                    </section>
+                    <hr class="detail-sep" />
+                    <div class="detail-cols">
+                      <section class="detail-section">
+                        <h4
+                          class="detail-heading"
+                          data-en="Advantages"
+                          data-id="Keunggulan"
+                        >
+                          Keunggulan
+                        </h4>
+                        <ul class="detail-list list-pros">
+                          <li
+                            data-en="Easy to print and beginner-friendly."
+                            data-id="Mudah dicetak dan cocok untuk pemula."
+                          >
+                            Mudah dicetak dan cocok untuk pemula.
+                          </li>
+                          <li
+                            data-en="Available in a wide range of colors."
+                            data-id="Tersedia dalam berbagai pilihan warna."
+                          >
+                            Tersedia dalam berbagai pilihan warna.
+                          </li>
+                          <li
+                            data-en="Produces a fairly neat print surface."
+                            data-id="Memiliki permukaan hasil cetak yang cukup rapi."
+                          >
+                            Memiliki permukaan hasil cetak yang cukup rapi.
+                          </li>
+                          <li
+                            data-en="Relatively little warping compared to some other filaments."
+                            data-id="Relatif minim warping dibandingkan beberapa material filament lainnya."
+                          >
+                            Relatif minim warping dibandingkan beberapa material
+                            filament lainnya.
+                          </li>
+                        </ul>
+                      </section>
+                      <section class="detail-section">
+                        <h4
+                          class="detail-heading"
+                          data-en="Limitations"
+                          data-id="Kekurangan"
+                        >
+                          Kekurangan
+                        </h4>
+                        <ul class="detail-list list-cons">
+                          <li
+                            data-en="Relatively low resistance to high temperatures."
+                            data-id="Ketahanan terhadap suhu tinggi relatif rendah."
+                          >
+                            Ketahanan terhadap suhu tinggi relatif rendah.
+                          </li>
+                          <li
+                            data-en="Not ideal for parts under heavy load or extreme stress."
+                            data-id="Tidak ideal untuk komponen yang menerima beban berat atau tekanan ekstrem."
+                          >
+                            Tidak ideal untuk komponen yang menerima beban berat
+                            atau tekanan ekstrem.
+                          </li>
+                          <li
+                            data-en="Mechanical strength depends on the design and print orientation."
+                            data-id="Ketahanan mekanisnya bergantung pada desain dan orientasi cetak."
+                          >
+                            Ketahanan mekanisnya bergantung pada desain dan
+                            orientasi cetak.
+                          </li>
+                        </ul>
+                      </section>
+                    </div>
+                    <hr class="detail-sep" />
+                    <section class="detail-section">
+                      <h4
+                        class="detail-heading"
+                        data-en="Recommended Uses"
+                        data-id="Rekomendasi Penggunaan"
+                      >
+                        Rekomendasi Penggunaan
+                      </h4>
+                      <ul class="detail-list list-use">
+                        <li
+                          data-en="Miniatures and figurines."
+                          data-id="Miniatur dan figur."
+                        >
+                          Miniatur dan figur.
+                        </li>
+                        <li
+                          data-en="Room decoration."
+                          data-id="Dekorasi ruangan."
+                        >
+                          Dekorasi ruangan.
+                        </li>
+                        <li
+                          data-en="Visual prototypes."
+                          data-id="Prototipe visual."
+                        >
+                          Prototipe visual.
+                        </li>
+                        <li
+                          data-en="Architectural models."
+                          data-id="Model arsitektur."
+                        >
+                          Model arsitektur.
+                        </li>
+                        <li
+                          data-en="Display products and crafts."
+                          data-id="Produk pajangan dan kerajinan."
+                        >
+                          Produk pajangan dan kerajinan.
+                        </li>
+                      </ul>
+                    </section>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <button
+                    aria-controls="detail-pla"
+                    aria-expanded="false"
+                    class="btn-toggle-detail"
+                    type="button"
+                  >
+                    <span
+                      class="label-open"
+                      data-en="See More"
+                      data-id="Lihat Selengkapnya"
+                      >Lihat Selengkapnya</span
+                    >
+                    <span
+                      class="label-close"
+                      data-en="Close Details"
+                      data-id="Tutup Detail"
+                      >Tutup Detail</span
+                    >
+                  </button>
+                  <button
+                    class="btn-outline open-order-modal"
+                    data-en="+ Add to Cart"
+                    data-id="+ Tambah ke Keranjang"
+                    data-material="PLA"
+                    type="button"
+                  >
+                    + Tambah ke Keranjang
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card: PETG -->
+            <article class="product-card" data-material-card="PETG">
+              <div class="card-img-wrap">
+                <img alt="PETG 3D Print" src="assets/images/PTEG.jpg" />
+              </div>
+              <div class="card-body">
+                <h3 id="title-petg">PETG</h3>
+                <span
+                  class="price-badge price-display"
+                  data-idr="2000"
+                  data-suffix="/ gram"
+                  >Rp 2.000 / gram</span
+                >
+                <p
+                  class="card-subtitle"
+                  data-en="Polyethylene Terephthalate Glycol"
+                  data-id="Polietilena Tereftalat Glikol"
+                >
+                  Polietilena Tereftalat Glikol
+                </p>
+                <p
+                  class="card-desc"
+                  data-en="Water-resistant and fairly flexible"
+                  data-id="Tahan air dan cukup lentur"
+                >
+                  Tahan air dan cukup lentur
+                </p>
+                <span
+                  class="suitable-label"
+                  data-en="SUITABLE FOR"
+                  data-id="COCOK UNTUK"
+                  >COCOK UNTUK</span
+                >
+                <div class="tag-group">
+                  <span class="pill-tag">Wadah</span>
+                  <span class="pill-tag">Casing</span>
+                  <span class="pill-tag">Komponen Fungsional</span>
+                </div>
+                <div
+                  aria-labelledby="title-petg"
+                  class="card-details"
+                  id="detail-petg"
+                  role="region"
+                >
+                  <div class="card-details-inner">
+                    <hr class="detail-sep" />
+                    <section class="detail-section">
+                      <h4
+                        class="detail-heading"
+                        data-en="Description"
+                        data-id="Deskripsi"
+                      >
+                        Deskripsi
+                      </h4>
+                      <p
+                        class="detail-text"
+                        data-en="PETG (Polyethylene Terephthalate Glycol) is a 3D printing filament that combines strength, toughness, and flexibility. It has good resistance to water and impact, making it suitable for functional parts."
+                        data-id="PETG (Polyethylene Terephthalate Glycol) merupakan material filament 3D printing yang menggabungkan kekuatan, ketangguhan, dan fleksibilitas. Material ini memiliki ketahanan terhadap air dan benturan yang cukup baik sehingga cocok digunakan untuk membuat komponen fungsional."
+                      >
+                        PETG (Polyethylene Terephthalate Glycol) merupakan
+                        material filament 3D printing yang menggabungkan
+                        kekuatan, ketangguhan, dan fleksibilitas. Material ini
+                        memiliki ketahanan terhadap air dan benturan yang cukup
+                        baik sehingga cocok digunakan untuk membuat komponen
+                        fungsional.
+                      </p>
+                    </section>
+                    <hr class="detail-sep" />
+                    <div class="detail-cols">
+                      <section class="detail-section">
+                        <h4
+                          class="detail-heading"
+                          data-en="Advantages"
+                          data-id="Keunggulan"
+                        >
+                          Keunggulan
+                        </h4>
+                        <ul class="detail-list list-pros">
+                          <li
+                            data-en="Good impact resistance."
+                            data-id="Memiliki ketahanan benturan yang baik."
+                          >
+                            Memiliki ketahanan benturan yang baik.
+                          </li>
+                          <li
+                            data-en="Generally more heat-resistant than PLA."
+                            data-id="Lebih tahan panas dibandingkan PLA pada umumnya."
+                          >
+                            Lebih tahan panas dibandingkan PLA pada umumnya.
+                          </li>
+                          <li
+                            data-en="Good resistance to moisture and water."
+                            data-id="Memiliki ketahanan terhadap kelembapan dan air yang baik."
+                          >
+                            Memiliki ketahanan terhadap kelembapan dan air yang
+                            baik.
+                          </li>
+                          <li
+                            data-en="Fairly flexible and not easily broken in normal use."
+                            data-id="Cukup fleksibel dan tidak mudah patah dalam penggunaan normal."
+                          >
+                            Cukup fleksibel dan tidak mudah patah dalam
+                            penggunaan normal.
+                          </li>
+                          <li
+                            data-en="Suitable for parts that need extra durability."
+                            data-id="Cocok untuk komponen yang membutuhkan daya tahan lebih."
+                          >
+                            Cocok untuk komponen yang membutuhkan daya tahan
+                            lebih.
+                          </li>
+                        </ul>
+                      </section>
+                      <section class="detail-section">
+                        <h4
+                          class="detail-heading"
+                          data-en="Limitations"
+                          data-id="Kekurangan"
+                        >
+                          Kekurangan
+                        </h4>
+                        <ul class="detail-list list-cons">
+                          <li
+                            data-en="Requires more precise print temperature settings."
+                            data-id="Membutuhkan pengaturan suhu cetak yang lebih tepat."
+                          >
+                            Membutuhkan pengaturan suhu cetak yang lebih tepat.
+                          </li>
+                          <li
+                            data-en="May show stringing (thin strands) during printing."
+                            data-id="Dapat mengalami stringing atau munculnya benang tipis saat pencetakan."
+                          >
+                            Dapat mengalami stringing atau munculnya benang
+                            tipis saat pencetakan.
+                          </li>
+                          <li
+                            data-en="The print surface can look glossier, which may not suit certain needs."
+                            data-id="Permukaan hasil cetak dapat memiliki tampilan yang lebih mengilap atau kurang sesuai untuk kebutuhan tertentu."
+                          >
+                            Permukaan hasil cetak dapat memiliki tampilan yang
+                            lebih mengilap atau kurang sesuai untuk kebutuhan
+                            tertentu.
+                          </li>
+                        </ul>
+                      </section>
+                    </div>
+                    <hr class="detail-sep" />
+                    <section class="detail-section">
+                      <h4
+                        class="detail-heading"
+                        data-en="Recommended Uses"
+                        data-id="Rekomendasi Penggunaan"
+                      >
+                        Rekomendasi Penggunaan
+                      </h4>
+                      <ul class="detail-list list-use">
+                        <li
+                          data-en="Electronic casings."
+                          data-id="Casing elektronik."
+                        >
+                          Casing elektronik.
+                        </li>
+                        <li
+                          data-en="Containers and storage boxes."
+                          data-id="Wadah dan tempat penyimpanan."
+                        >
+                          Wadah dan tempat penyimpanan.
+                        </li>
+                        <li
+                          data-en="Functional components."
+                          data-id="Komponen fungsional."
+                        >
+                          Komponen fungsional.
+                        </li>
+                        <li
+                          data-en="Device protectors."
+                          data-id="Pelindung perangkat."
+                        >
+                          Pelindung perangkat.
+                        </li>
+                        <li
+                          data-en="Lightweight spare parts."
+                          data-id="Suku cadang ringan."
+                        >
+                          Suku cadang ringan.
+                        </li>
+                      </ul>
+                    </section>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <button
+                    aria-controls="detail-petg"
+                    aria-expanded="false"
+                    class="btn-toggle-detail"
+                    type="button"
+                  >
+                    <span
+                      class="label-open"
+                      data-en="See More"
+                      data-id="Lihat Selengkapnya"
+                      >Lihat Selengkapnya</span
+                    >
+                    <span
+                      class="label-close"
+                      data-en="Close Details"
+                      data-id="Tutup Detail"
+                      >Tutup Detail</span
+                    >
+                  </button>
+                  <button
+                    class="btn-outline open-order-modal"
+                    data-en="+ Add to Cart"
+                    data-id="+ Tambah ke Keranjang"
+                    data-material="PETG"
+                    type="button"
+                  >
+                    + Tambah ke Keranjang
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card: ABS -->
+            <article class="product-card" data-material-card="ABS">
+              <div class="card-img-wrap">
+                <img alt="ABS 3D Print" src="assets/images/ABS.jpg" />
+              </div>
+              <div class="card-body">
+                <h3 id="title-abs">ABS</h3>
+                <span
+                  class="price-badge price-display"
+                  data-idr="2200"
+                  data-suffix="/ gram"
+                  >Rp 2.200 / gram</span
+                >
+                <p
+                  class="card-subtitle"
+                  data-en="Acrylonitrile Butadiene Styrene"
+                  data-id="Akrilonitril Butadiena Stirena"
+                >
+                  Akrilonitril Butadiena Stirena
+                </p>
+                <p
+                  class="card-desc"
+                  data-en="Heat-resistant and durable"
+                  data-id="Tahan panas dan kuat"
+                >
+                  Tahan panas dan kuat
+                </p>
+                <span
+                  class="suitable-label"
+                  data-en="SUITABLE FOR"
+                  data-id="COCOK UNTUK"
+                  >COCOK UNTUK</span
+                >
+                <div class="tag-group">
+                  <span class="pill-tag">Suku cadang</span>
+                  <span class="pill-tag">Cetakan</span>
+                  <span class="pill-tag">Housing alat</span>
+                </div>
+                <div
+                  aria-labelledby="title-abs"
+                  class="card-details"
+                  id="detail-abs"
+                  role="region"
+                >
+                  <div class="card-details-inner">
+                    <hr class="detail-sep" />
+                    <section class="detail-section">
+                      <h4
+                        class="detail-heading"
+                        data-en="Description"
+                        data-id="Deskripsi"
+                      >
+                        Deskripsi
+                      </h4>
+                      <p
+                        class="detail-text"
+                        data-en="ABS (Acrylonitrile Butadiene Styrene) is a thermoplastic known for its mechanical strength and relatively high temperature resistance. It is widely used for technical components and products that need better durability."
+                        data-id="ABS (Acrylonitrile Butadiene Styrene) merupakan material thermoplastic yang dikenal memiliki kekuatan mekanis dan ketahanan terhadap suhu yang relatif tinggi. Material ini banyak digunakan untuk pembuatan komponen teknis dan produk yang membutuhkan daya tahan lebih baik."
+                      >
+                        ABS (Acrylonitrile Butadiene Styrene) merupakan material
+                        thermoplastic yang dikenal memiliki kekuatan mekanis dan
+                        ketahanan terhadap suhu yang relatif tinggi. Material
+                        ini banyak digunakan untuk pembuatan komponen teknis dan
+                        produk yang membutuhkan daya tahan lebih baik.
+                      </p>
+                    </section>
+                    <hr class="detail-sep" />
+                    <div class="detail-cols">
+                      <section class="detail-section">
+                        <h4
+                          class="detail-heading"
+                          data-en="Advantages"
+                          data-id="Keunggulan"
+                        >
+                          Keunggulan
+                        </h4>
+                        <ul class="detail-list list-pros">
+                          <li
+                            data-en="Good strength and toughness."
+                            data-id="Memiliki kekuatan dan ketangguhan yang baik."
+                          >
+                            Memiliki kekuatan dan ketangguhan yang baik.
+                          </li>
+                          <li
+                            data-en="More resistant to high temperatures than PLA."
+                            data-id="Lebih tahan terhadap suhu tinggi dibandingkan PLA."
+                          >
+                            Lebih tahan terhadap suhu tinggi dibandingkan PLA.
+                          </li>
+                          <li
+                            data-en="Can be post-processed, for example by sanding."
+                            data-id="Dapat diproses lebih lanjut seperti pengamplasan."
+                          >
+                            Dapat diproses lebih lanjut seperti pengamplasan.
+                          </li>
+                          <li
+                            data-en="Suitable for technical and functional components."
+                            data-id="Cocok untuk komponen teknis dan fungsional."
+                          >
+                            Cocok untuk komponen teknis dan fungsional.
+                          </li>
+                          <li
+                            data-en="Good impact resistance."
+                            data-id="Memiliki ketahanan benturan yang baik."
+                          >
+                            Memiliki ketahanan benturan yang baik.
+                          </li>
+                        </ul>
+                      </section>
+                      <section class="detail-section">
+                        <h4
+                          class="detail-heading"
+                          data-en="Limitations"
+                          data-id="Kekurangan"
+                        >
+                          Kekurangan
+                        </h4>
+                        <ul class="detail-list list-cons">
+                          <li
+                            data-en="Requires a higher printing temperature."
+                            data-id="Membutuhkan suhu pencetakan lebih tinggi."
+                          >
+                            Membutuhkan suhu pencetakan lebih tinggi.
+                          </li>
+                          <li
+                            data-en="Risk of warping or shrinkage during printing."
+                            data-id="Memiliki risiko warping atau penyusutan selama pencetakan."
+                          >
+                            Memiliki risiko warping atau penyusutan selama
+                            pencetakan.
+                          </li>
+                          <li
+                            data-en="Needs a more stable printer setup, ideally with an enclosure."
+                            data-id="Membutuhkan pengaturan printer yang lebih stabil, idealnya menggunakan enclosure."
+                          >
+                            Membutuhkan pengaturan printer yang lebih stabil,
+                            idealnya menggunakan enclosure.
+                          </li>
+                          <li
+                            data-en="Produces fumes, so printing must be done with adequate ventilation."
+                            data-id="Menghasilkan uap yang perlu diperhatikan sehingga pencetakan harus dilakukan dengan ventilasi yang memadai."
+                          >
+                            Menghasilkan uap yang perlu diperhatikan sehingga
+                            pencetakan harus dilakukan dengan ventilasi yang
+                            memadai.
+                          </li>
+                        </ul>
+                      </section>
+                    </div>
+                    <hr class="detail-sep" />
+                    <section class="detail-section">
+                      <h4
+                        class="detail-heading"
+                        data-en="Recommended Uses"
+                        data-id="Rekomendasi Penggunaan"
+                      >
+                        Rekomendasi Penggunaan
+                      </h4>
+                      <ul class="detail-list list-use">
+                        <li data-en="Spare parts." data-id="Suku cadang.">
+                          Suku cadang.
+                        </li>
+                        <li
+                          data-en="Device housings or casings."
+                          data-id="Housing atau casing alat."
+                        >
+                          Housing atau casing alat.
+                        </li>
+                        <li
+                          data-en="Mechanical components."
+                          data-id="Komponen mekanis."
+                        >
+                          Komponen mekanis.
+                        </li>
+                        <li
+                          data-en="Engineering product prototypes."
+                          data-id="Prototipe produk teknik."
+                        >
+                          Prototipe produk teknik.
+                        </li>
+                        <li
+                          data-en="Electronic device parts."
+                          data-id="Bagian perangkat elektronik."
+                        >
+                          Bagian perangkat elektronik.
+                        </li>
+                      </ul>
+                    </section>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <button
+                    aria-controls="detail-abs"
+                    aria-expanded="false"
+                    class="btn-toggle-detail"
+                    type="button"
+                  >
+                    <span
+                      class="label-open"
+                      data-en="See More"
+                      data-id="Lihat Selengkapnya"
+                      >Lihat Selengkapnya</span
+                    >
+                    <span
+                      class="label-close"
+                      data-en="Close Details"
+                      data-id="Tutup Detail"
+                      >Tutup Detail</span
+                    >
+                  </button>
+                  <button
+                    class="btn-outline open-order-modal"
+                    data-en="+ Add to Cart"
+                    data-id="+ Tambah ke Keranjang"
+                    data-material="ABS"
+                    type="button"
+                  >
+                    + Tambah ke Keranjang
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card: Resin -->
+            <article class="product-card" data-material-card="Resin">
+              <div class="card-img-wrap">
+                <img alt="Resin 3D Print" src="assets/images/resin.jpg" />
+              </div>
+              <div class="card-body">
+                <h3 id="title-resin">Resin</h3>
+                <span
+                  class="price-badge price-display"
+                  data-idr="3500"
+                  data-suffix="/ gram"
+                  >Rp 3.500 / gram</span
+                >
+                <p
+                  class="card-subtitle"
+                  data-en="Photopolymer Resin"
+                  data-id="Resin Fotopolimer"
+                >
+                  Resin Fotopolimer
+                </p>
+                <p
+                  class="card-desc"
+                  data-en="Ultra-fine surface detail"
+                  data-id="Detail sangat halus"
+                >
+                  Detail sangat halus
+                </p>
+                <span
+                  class="suitable-label"
+                  data-en="SUITABLE FOR"
+                  data-id="COCOK UNTUK"
+                  >COCOK UNTUK</span
+                >
+                <div class="tag-group">
+                  <span class="pill-tag">Figur</span>
+                  <span class="pill-tag">Perhiasan</span>
+                  <span class="pill-tag">Model presentasi</span>
+                </div>
+                <div
+                  aria-labelledby="title-resin"
+                  class="card-details"
+                  id="detail-resin"
+                  role="region"
+                >
+                  <div class="card-details-inner">
+                    <hr class="detail-sep" />
+                    <section class="detail-section">
+                      <h4
+                        class="detail-heading"
+                        data-en="Description"
+                        data-id="Deskripsi"
+                      >
+                        Deskripsi
+                      </h4>
+                      <p
+                        class="detail-text"
+                        data-en="Resin (Photopolymer Resin) is a liquid material that hardens when exposed to ultraviolet (UV) light, usually with SLA or MSLA technology. It is known for producing very fine detail and high precision, especially for small objects."
+                        data-id="Resin (Photopolymer Resin) merupakan material cair yang mengeras melalui proses penyinaran ultraviolet (UV), umumnya menggunakan teknologi SLA atau MSLA. Material ini terkenal karena mampu menghasilkan detail yang sangat halus dan tingkat presisi tinggi, terutama untuk objek berukuran kecil."
+                      >
+                        Resin (Photopolymer Resin) merupakan material cair yang
+                        mengeras melalui proses penyinaran ultraviolet (UV),
+                        umumnya menggunakan teknologi SLA atau MSLA. Material
+                        ini terkenal karena mampu menghasilkan detail yang
+                        sangat halus dan tingkat presisi tinggi, terutama untuk
+                        objek berukuran kecil.
+                      </p>
+                    </section>
+                    <hr class="detail-sep" />
+                    <div class="detail-cols">
+                      <section class="detail-section">
+                        <h4
+                          class="detail-heading"
+                          data-en="Advantages"
+                          data-id="Keunggulan"
+                        >
+                          Keunggulan
+                        </h4>
+                        <ul class="detail-list list-pros">
+                          <li
+                            data-en="Produces very fine detail."
+                            data-id="Menghasilkan detail yang sangat halus."
+                          >
+                            Menghasilkan detail yang sangat halus.
+                          </li>
+                          <li
+                            data-en="Relatively smooth print surface."
+                            data-id="Memiliki permukaan hasil cetak yang relatif mulus."
+                          >
+                            Memiliki permukaan hasil cetak yang relatif mulus.
+                          </li>
+                          <li
+                            data-en="Great for small objects with complex shapes."
+                            data-id="Cocok untuk objek kecil dengan bentuk kompleks."
+                          >
+                            Cocok untuk objek kecil dengan bentuk kompleks.
+                          </li>
+                          <li
+                            data-en="Achieves visual detail that is hard to get with FDM filament."
+                            data-id="Mampu menghasilkan detail visual yang sulit dicapai menggunakan filament FDM."
+                          >
+                            Mampu menghasilkan detail visual yang sulit dicapai
+                            menggunakan filament FDM.
+                          </li>
+                          <li
+                            data-en="Available in several resin types with different characteristics."
+                            data-id="Tersedia dalam beberapa jenis resin dengan karakteristik berbeda."
+                          >
+                            Tersedia dalam beberapa jenis resin dengan
+                            karakteristik berbeda.
+                          </li>
+                        </ul>
+                      </section>
+                      <section class="detail-section">
+                        <h4
+                          class="detail-heading"
+                          data-en="Limitations"
+                          data-id="Kekurangan"
+                        >
+                          Kekurangan
+                        </h4>
+                        <ul class="detail-list list-cons">
+                          <li
+                            data-en="Needs washing and curing after printing."
+                            data-id="Membutuhkan proses pencucian dan curing setelah pencetakan."
+                          >
+                            Membutuhkan proses pencucian dan curing setelah
+                            pencetakan.
+                          </li>
+                          <li
+                            data-en="Uncured resin must be handled with care."
+                            data-id="Material resin yang belum mengeras perlu ditangani dengan hati-hati."
+                          >
+                            Material resin yang belum mengeras perlu ditangani
+                            dengan hati-hati.
+                          </li>
+                          <li
+                            data-en="Some standard resins tend to be more brittle than certain filaments."
+                            data-id="Beberapa jenis resin standar cenderung lebih rapuh dibandingkan filament tertentu."
+                          >
+                            Beberapa jenis resin standar cenderung lebih rapuh
+                            dibandingkan filament tertentu.
+                          </li>
+                          <li
+                            data-en="Requires additional equipment for finishing."
+                            data-id="Membutuhkan peralatan tambahan untuk proses finishing."
+                          >
+                            Membutuhkan peralatan tambahan untuk proses
+                            finishing.
+                          </li>
+                        </ul>
+                      </section>
+                    </div>
+                    <hr class="detail-sep" />
+                    <section class="detail-section">
+                      <h4
+                        class="detail-heading"
+                        data-en="Recommended Uses"
+                        data-id="Rekomendasi Penggunaan"
+                      >
+                        Rekomendasi Penggunaan
+                      </h4>
+                      <ul class="detail-list list-use">
+                        <li
+                          data-en="Character figurines and miniatures."
+                          data-id="Figur dan miniatur karakter."
+                        >
+                          Figur dan miniatur karakter.
+                        </li>
+                        <li
+                          data-en="Jewelry and accessories."
+                          data-id="Perhiasan dan aksesori."
+                        >
+                          Perhiasan dan aksesori.
+                        </li>
+                        <li
+                          data-en="Collectible models."
+                          data-id="Model koleksi."
+                        >
+                          Model koleksi.
+                        </li>
+                        <li
+                          data-en="Architectural miniatures."
+                          data-id="Miniatur arsitektur."
+                        >
+                          Miniatur arsitektur.
+                        </li>
+                        <li
+                          data-en="High-detail prototypes."
+                          data-id="Prototipe dengan detail tinggi."
+                        >
+                          Prototipe dengan detail tinggi.
+                        </li>
+                      </ul>
+                    </section>
+                  </div>
+                </div>
+                <div class="card-actions">
+                  <button
+                    aria-controls="detail-resin"
+                    aria-expanded="false"
+                    class="btn-toggle-detail"
+                    type="button"
+                  >
+                    <span
+                      class="label-open"
+                      data-en="See More"
+                      data-id="Lihat Selengkapnya"
+                      >Lihat Selengkapnya</span
+                    >
+                    <span
+                      class="label-close"
+                      data-en="Close Details"
+                      data-id="Tutup Detail"
+                      >Tutup Detail</span
+                    >
+                  </button>
+                  <button
+                    class="btn-outline open-order-modal"
+                    data-en="+ Add to Cart"
+                    data-id="+ Tambah ke Keranjang"
+                    data-material="Resin"
+                    type="button"
+                  >
+                    + Tambah ke Keranjang
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bottom CTA Banner: Redirect langsung ke WhatsApp -->
+          <div class="cta-banner">
+            <h3
+              data-en="Confused about choosing a material?"
+              data-id="Bingung memilih bahan?"
+            >
+              Bingung memilih bahan?
+            </h3>
+            <a
+              class="btn-white"
+              href="https://wa.me/6285654258588?text=Halo%20AFSRY%203D!%20Saya%20masih%20bingung%20memilih%20bahan%203D%20printing%20yang%20cocok%20untuk%20kebutuhan%20saya.%20Boleh%20minta%20rekomendasinya%3F"
+              rel="noopener"
+              target="_blank"
+            >
+              <svg
+                fill="currentColor"
+                height="18"
+                viewBox="0 0 24 24"
+                width="18"
+              >
+                <path
+                  d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"
+                ></path>
+              </svg>
+              <span data-en="Ask via Chat" data-id="Tanya via Chat"
+                >Tanya via Chat</span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER: KONVERSI MATA UANG & COPYRIGHT -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <p class="footer-copy">
+          &copy; 2026 <strong>AFSRY 3D</strong>.
+          <span
+            data-en="All rights reserved."
+            data-id="Hak cipta dilindungi undang-undang."
+            >Hak cipta dilindungi undang-undang.</span
+          >
+        </p>
+        <div class="currency-converter">
+          <label
+            for="currencySelect"
+            data-en="Currency:"
+            data-id="Mata Uang:"
+            >Mata Uang:</label
+          >
+          <select id="currencySelect" aria-label="Pilih Mata Uang">
+            <option value="IDR">IDR (Rp)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL KONFIGURASI ITEM KERANJANG -->
+    <div class="modal-backdrop" id="orderModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3
+            data-en="Configure 3D Print Order"
+            data-id="Atur Pesanan Cetak 3D"
+          >
+            Atur Pesanan Cetak 3D
+          </h3>
+          <button class="close-modal" id="closeOrderModal" type="button">
+            &times;
+          </button>
+        </div>
+        <form id="addToCartForm">
+          <div class="form-group">
+            <label data-en="Project / Model Name" data-id="Nama Model / Proyek"
+              >Nama Model / Proyek</label
+            >
+            <input
+              id="modelNameInput"
+              placeholder="Contoh: Casing Arduino / Miniatur Gedung"
+              required
+              type="text"
+            />
+          </div>
+          <div class="form-group">
+            <label data-en="3D File (Optional)" data-id="File Model (Opsional)"
+              >File Model (Opsional .STL / .OBJ / .STEP)</label
+            >
+            <input
+              accept=".stl,.obj,.step,.stp"
+              id="modelFileInput"
+              type="file"
+            />
+          </div>
+          <div class="form-group">
+            <label data-en="Select Material" data-id="Pilih Material Cetak"
+              >Pilih Material Cetak</label
+            >
+            <select id="materialSelect">
+              <option value="PLA">PLA — Rp 1.500/g</option>
+              <option value="PETG">PETG — Rp 2.000/g</option>
+              <option value="ABS">ABS — Rp 2.200/g</option>
+              <option value="Resin">Resin — Rp 3.500/g</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label
+              data-en="Estimated Size & Quantity (Pcs)"
+              data-id="Perkiraan Ukuran & Jumlah (Pcs)"
+              >Perkiraan Ukuran &amp; Jumlah (Pcs)</label
+            >
+            <div class="size-qty-row">
+              <select id="sizePreset">
+                <option value="25">Kecil (~25g / &lt; 5 cm)</option>
+                <option selected value="65">Sedang (~65g / 5–12 cm)</option>
+                <option value="150">Besar (~150g / &gt; 12 cm)</option>
+              </select>
+              <input
+                id="orderQty"
+                min="1"
+                max="100"
+                type="number"
+                value="1"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-en="Color / Note" data-id="Catatan Warna / Detail"
+              >Catatan Warna / Detail</label
+            >
+            <input
+              id="itemNoteInput"
+              placeholder="Contoh: Warna hitam doff, infill 20%"
+              type="text"
+            />
+          </div>
+          <div class="estimate-box">
+            <div class="estimate-row">
+              <span>Estimasi Berat:</span>
+              <strong id="estWeightText">65 gram</strong>
+            </div>
+            <div class="estimate-row">
+              <span>Subtotal Item:</span>
+              <strong id="estPriceText">Rp 97.500</strong>
+            </div>
+          </div>
+          <button class="btn-primary full-btn" type="submit">
+            + Masukkan ke Keranjang
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- DRAWER KERANJANG BELANJA -->
+    <div class="cart-backdrop" id="cartBackdrop">
+      <aside class="cart-drawer" aria-label="Keranjang Belanja">
+        <div class="cart-header">
+          <h3 data-en="Shopping Cart" data-id="Keranjang Belanja">
+            Keranjang Belanja
+          </h3>
+          <button class="close-modal" id="closeCartBtn" type="button">
+            &times;
+          </button>
+        </div>
+
+        <div class="cart-items" id="cartItemsContainer">
+          <!-- Item keranjang dirender oleh JS -->
+        </div>
+
+        <div class="cart-footer">
+          <div class="cart-total-row">
+            <span data-en="Estimated Total:" data-id="Total Estimasi:"
+              >Total Estimasi:</span
+            >
+            <strong id="cartTotalPrice">Rp 0</strong>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px">
+            <input
+              id="checkoutCustomerName"
+              placeholder="Nama Pemesan (wajib diisi)"
+              type="text"
+            />
+          </div>
+          <button
+            class="btn-primary full-btn"
+            id="checkoutWaBtn"
+            type="button"
+          >
+            Checkout via WhatsApp
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/cart-currency.js"></script>
+  </body>
+</html>

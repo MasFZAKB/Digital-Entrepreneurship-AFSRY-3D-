@@ -254,6 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "Catatan Tambahan / Nomor WhatsApp": "Additional Notes / WhatsApp Number",
     "Kirim & Hitung Estimasi": "Send & Calculate Estimate",
     "Upload Model": "Upload Model",
+    "Dashboard": "Dashboard",
     "Produk": "Products",
     "Galeri": "Gallery",
     "Pengiriman": "Shipping",
@@ -327,4 +328,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (willOpen) setCardState(card, true);
     });
   });
+
+  // 7. LOGO INTRO SAAT PERTAMA KALI BUKA WEBSITE
+  const logoIntro = document.getElementById("logoIntroScreen");
+  if (logoIntro) {
+    if (sessionStorage.getItem("afsry_logo_shown")) {
+      logoIntro.remove();
+    } else {
+      sessionStorage.setItem("afsry_logo_shown", "true");
+      setTimeout(() => {
+        logoIntro.classList.add("intro-fade-out");
+        setTimeout(() => logoIntro.remove(), 600);
+      }, 1500);
+    }
+  }
 });

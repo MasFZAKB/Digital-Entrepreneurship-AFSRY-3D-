@@ -662,3 +662,364 @@ html[data-theme="dark"] .cart-badge {
   font-weight: 700;
   cursor: pointer;
 }
+/* =========================================================
+   HALAMAN DASHBOARD PENGENALAN WEBSITE (index.html)
+   ========================================================= */
+.home-hero {
+  padding: 52px 0 40px;
+}
+
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.12);
+  margin-bottom: 16px;
+}
+
+.home-hero-title {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+}
+
+.home-hero-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  opacity: 0.78;
+  margin: 0 0 26px;
+  max-width: 560px;
+}
+
+.home-hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-cta-main,
+.home-cta-sec {
+  width: auto;
+  padding: 13px 24px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-stats-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  background: var(--bg-white, #ffffff);
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] .home-stats-card {
+  background: #1a1b20;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(128, 128, 128, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.stat-number {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  opacity: 0.72;
+  line-height: 1.35;
+}
+
+/* Grid Pengenalan Fitur (6 Kartu - 3 Kolom) */
+.home-features-section {
+  padding: 24px 0 40px;
+}
+
+.section-heading-md {
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  margin: 4px 0 22px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.feature-card {
+  background: var(--bg-white, #ffffff);
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: 20px;
+  padding: 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .feature-card {
+  background: #1a1b20;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+}
+
+.feature-icon {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+.feature-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.feature-card p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  opacity: 0.75;
+  margin: 0;
+}
+
+/* Alur Pemesanan (4 Langkah) */
+.home-steps-section {
+  padding: 16px 0 44px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.step-card {
+  background: var(--bg-white, #ffffff);
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: 20px;
+  padding: 22px;
+}
+
+[data-theme="dark"] .step-card {
+  background: #1a1b20;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.step-num {
+  font-size: 0.82rem;
+  font-weight: 800;
+  opacity: 0.5;
+  margin-bottom: 10px;
+}
+
+.step-card h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.step-card p {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.home-cta-section {
+  padding: 0 0 60px;
+}
+
+@media (max-width: 960px) {
+  .home-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .features-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .features-grid,
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================================
+   ANIMASI ENTRANCE HALAMAN DASHBOARD SAAT BARU DIBUKA
+   ========================================================= */
+@keyframes dashFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dashCardFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* 1. Hero Section muncul bertahap */
+.home-hero-text .hero-pill {
+  opacity: 0;
+  animation: dashFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.home-hero-text .home-hero-title {
+  opacity: 0;
+  animation: dashFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.home-hero-text .home-hero-desc {
+  opacity: 0;
+  animation: dashFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+
+.home-hero-text .home-hero-btns {
+  opacity: 0;
+  animation: dashFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+}
+
+/* 2. Kartu Statistik muncul lalu melayang halus */
+.home-stats-card {
+  opacity: 0;
+  animation:
+    dashFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards,
+    dashCardFloat 4s ease-in-out 1.1s infinite;
+}
+
+/* 3. Kartu Fitur muncul bergantian (staggered) */
+.features-grid .feature-card {
+  opacity: 0;
+  animation: dashFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.features-grid .feature-card:nth-child(1) { animation-delay: 0.45s; }
+.features-grid .feature-card:nth-child(2) { animation-delay: 0.55s; }
+.features-grid .feature-card:nth-child(3) { animation-delay: 0.65s; }
+.features-grid .feature-card:nth-child(4) { animation-delay: 0.75s; }
+.features-grid .feature-card:nth-child(5) { animation-delay: 0.85s; }
+.features-grid .feature-card:nth-child(6) { animation-delay: 0.95s; }
+
+/* 4. Langkah Pemesanan & Banner CTA */
+.steps-grid .step-card {
+  opacity: 0;
+  animation: dashFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+}
+
+.home-cta-section .cta-banner {
+  opacity: 0;
+  animation: dashFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+/* =========================================================
+   ANIMASI LOGO PEMBUKA (LOGO INTRO SPLASH)
+   ========================================================= */
+#logoIntroScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--bg-white, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+[data-theme="dark"] #logoIntroScreen {
+  background: #111215;
+}
+
+#logoIntroScreen.intro-fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.logo-intro-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-intro-img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.75);
+  animation: logoPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.logo-intro-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: logoTextUp 0.55s ease 0.35s forwards;
+}
+
+.logo-intro-line {
+  width: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: logoLineExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+@keyframes logoPopIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes logoTextUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoLineExpand {
+  to {
+    width: 110px;
+  }
+}
