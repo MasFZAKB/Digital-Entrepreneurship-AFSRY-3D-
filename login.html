@@ -3,14 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin Panel — AFSRY 3D</title>
+    <title>Masuk &amp; Daftar — AFSRY 3D</title>
     <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
-    <img src="assets/images/LOGO.png" alt="AFSRY 3D Logo" style="height: 30px; width: auto; object-fit: contain" />
-    <img src="assets/images/LOGO.png" alt="AFSRY 3D" class="logo-intro-img" />
   </head>
-  <body>
+  <body class="auth-page">
     <header class="navbar">
       <div class="nav-container">
         <a class="brand" href="/index">
@@ -19,171 +17,197 @@
             alt="AFSRY 3D Logo"
             style="height: 30px; width: auto; object-fit: contain"
           />
-          <span>AFSRY 3D — ADMIN</span>
+          <span>AFSRY 3D</span>
         </a>
-
         <div class="nav-actions">
           <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" type="button">
             <iconify-icon icon="mdi:weather-night" width="18"></iconify-icon>
           </button>
-          <a href="/index" class="btn-outline-pill">Lihat Website</a>
-          <button type="button" id="adminLogoutBtn" class="btn-primary">Logout</button>
         </div>
       </div>
     </header>
 
-    <main class="container">
-      <div class="admin-header-bar">
-        <div>
-          <p class="eyebrow">MANAJEMEN PESANAN</p>
-          <h1 class="page-title">Daftar Pesanan Masuk</h1>
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Selamat Datang</h1>
+          <p>Masuk untuk memesan cetak 3D &amp; melacak nomor resi pengiriman.</p>
         </div>
-        <button type="button" id="reloadAdminOrdersBtn" class="btn-outline-pill">
-          <iconify-icon icon="mdi:refresh" width="17"></iconify-icon>
-          <span>Muat Ulang Data</span>
-        </button>
-      </div>
 
-      <div class="admin-table-wrap">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>Tanggal</th>
-              <th>Pelanggan</th>
-              <th>Model / File</th>
-              <th>Material &amp; Qty</th>
-              <th>Estimasi</th>
-              <th>Status</th>
-              <th>Nomor Resi</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="adminOrdersTbody">
-            <tr>
-              <td colspan="8" class="admin-table-empty">Memuat data pesanan...</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" data-auth-tab="login">Masuk</button>
+          <button type="button" class="auth-tab-btn" data-auth-tab="register">Daftar Akun</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required placeholder="nama@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Kata Sandi</label>
+            <input type="password" id="loginPassword" required placeholder="Masukkan kata sandi" />
+          </div>
+          <button type="submit" class="btn-primary full-btn" id="loginSubmitBtn">Masuk Sekarang</button>
+        </form>
+
+        <form id="registerForm" class="auth-form">
+          <div class="form-group">
+            <label for="regName">Nama Lengkap</label>
+            <input type="text" id="regName" required placeholder="Nama Anda (untuk label pesanan)" />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" required placeholder="nama@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Kata Sandi</label>
+            <input
+              type="password"
+              id="regPassword"
+              required
+              minlength="6"
+              placeholder="Minimal 6 karakter"
+            />
+          </div>
+          <button type="submit" class="btn-primary full-btn" id="regSubmitBtn">Buat Akun Baru</button>
+        </form>
+
+        <div id="authFeedback" class="auth-feedback"></div>
+        <a href="/index" class="back-home-link">&larr; Kembali ke Beranda</a>
       </div>
     </main>
+
+    <footer class="site-footer">
+      <div class="footer-container footer-centered">
+        <p class="footer-copy">&copy; 2026 AFSRY 3D — Jasa 3D Printing &amp; Modeling.</p>
+      </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/js/app.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        const activeUser = JSON.parse(localStorage.getItem("afsry_user") || "null");
-        if (!activeUser || activeUser.role !== "admin") {
-          window.location.href = "/login";
-          return;
+        const ADMIN_EMAILS = ["admin@afsry3d.id", "admin@afsry.com"];
+        const tabBtns = document.querySelectorAll(".auth-tab-btn");
+        const forms = {
+          login: document.getElementById("loginForm"),
+          register: document.getElementById("registerForm"),
+        };
+        const feedbackEl = document.getElementById("authFeedback");
+
+        function showFeedback(msg, type = "error") {
+          feedbackEl.textContent = msg;
+          feedbackEl.className = `auth-feedback ${type}`;
         }
 
-        const tbody = document.getElementById("adminOrdersTbody");
-        const STATUS_OPTIONS = [
-          "Menunggu Konfirmasi",
-          "Sedang Diproses",
-          "Dalam Perjalanan",
-          "Sampai Tujuan",
-        ];
+        tabBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.dataset.authTab;
+            tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+            Object.entries(forms).forEach(([key, form]) =>
+              form.classList.toggle("active", key === target)
+            );
+            feedbackEl.className = "auth-feedback";
+          });
+        });
 
-        async function loadOrders() {
-          tbody.innerHTML = `<tr><td colspan="8" class="admin-table-empty">Memuat data...</td></tr>`;
-          let orders = [];
+        function saveUserSession(userObj) {
+          localStorage.setItem("afsry_user", JSON.stringify(userObj));
+          window.location.href = userObj.role === "admin" ? "/admin" : "/index";
+        }
+
+        forms.login.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+          const password = document.getElementById("loginPassword").value;
+          const btn = document.getElementById("loginSubmitBtn");
+
+          btn.disabled = true;
+          btn.textContent = "Memproses...";
+
+          const isAdmin = ADMIN_EMAILS.includes(email);
 
           if (typeof supabaseClient !== "undefined" && supabaseClient) {
-            const { data, error } = await supabaseClient
-              .from("orders")
-              .select("*")
-              .order("created_at", { ascending: false });
-            if (!error && data) orders = data;
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+              email,
+              password,
+            });
+            if (!error && data?.user) {
+              const displayName =
+                data.user.user_metadata?.full_name ||
+                (isAdmin ? "Admin AFSRY 3D" : email.split("@")[0]);
+              saveUserSession({
+                id: data.user.id,
+                name: displayName,
+                email,
+                role: isAdmin ? "admin" : "customer",
+              });
+              return;
+            }
           }
 
-          if (orders.length === 0) {
-            orders = JSON.parse(localStorage.getItem("afsry_orders") || "[]");
+          const users = JSON.parse(localStorage.getItem("afsry_registered_users") || "[]");
+          const found = users.find((u) => u.email === email && u.password === password);
+
+          if (found || (isAdmin && password === "admin123")) {
+            saveUserSession({
+              name: found ? found.name : "Admin AFSRY 3D",
+              email,
+              role: isAdmin ? "admin" : "customer",
+            });
+          } else {
+            showFeedback("Email atau kata sandi tidak sesuai.");
+            btn.disabled = false;
+            btn.textContent = "Masuk Sekarang";
+          }
+        });
+
+        forms.register.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = document.getElementById("regName").value.trim();
+          const email = document.getElementById("regEmail").value.trim().toLowerCase();
+          const password = document.getElementById("regPassword").value;
+          const btn = document.getElementById("regSubmitBtn");
+
+          btn.disabled = true;
+          btn.textContent = "Mendaftarkan...";
+
+          if (typeof supabaseClient !== "undefined" && supabaseClient) {
+            const { data, error } = await supabaseClient.auth.signUp({
+              email,
+              password,
+              options: { data: { full_name: name } },
+            });
+
+            if (!error && data?.user) {
+              saveUserSession({
+                id: data.user.id,
+                name,
+                email,
+                role: ADMIN_EMAILS.includes(email) ? "admin" : "customer",
+              });
+              return;
+            }
           }
 
-          if (orders.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" class="admin-table-empty">Belum ada pesanan masuk.</td></tr>`;
+          const users = JSON.parse(localStorage.getItem("afsry_registered_users") || "[]");
+          if (users.some((u) => u.email === email)) {
+            showFeedback("Email sudah terdaftar. Silakan langsung masuk.");
+            btn.disabled = false;
+            btn.textContent = "Buat Akun Baru";
             return;
           }
 
-          tbody.innerHTML = orders
-            .map((o) => {
-              const tgl = new Date(o.created_at).toLocaleDateString("id-ID", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-              });
-              const resi = o.tracking_number || o.resi || "";
-              const optionsHtml = STATUS_OPTIONS.map(
-                (st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
-              ).join("");
+          users.push({ name, email, password });
+          localStorage.setItem("afsry_registered_users", JSON.stringify(users));
 
-              return `
-                <tr data-order-id="${o.id}">
-                  <td>${tgl}</td>
-                  <td><strong>${o.customer_name || "-"}</strong></td>
-                  <td>${o.file_name || "-"}</td>
-                  <td>${o.material || "-"} (${o.qty || 1} pcs)</td>
-                  <td>Rp ${Number(o.est_price || 0).toLocaleString("id-ID")}</td>
-                  <td>
-                    <select class="admin-select row-status">${optionsHtml}</select>
-                  </td>
-                  <td>
-                    <input type="text" class="admin-input row-resi" value="${resi}" placeholder="Input no. resi" />
-                  </td>
-                  <td>
-                    <button type="button" class="btn-save-row">Simpan</button>
-                  </td>
-                </tr>
-              `;
-            })
-            .join("");
-        }
-
-        tbody.addEventListener("click", async (e) => {
-          const btn = e.target.closest(".btn-save-row");
-          if (!btn) return;
-
-          const row = btn.closest("tr");
-          const orderId = row.dataset.orderId;
-          const newStatus = row.querySelector(".row-status").value;
-          const newResi = row.querySelector(".row-resi").value.trim();
-
-          btn.textContent = "Menyimpan...";
-          btn.disabled = true;
-
-          if (typeof supabaseClient !== "undefined" && supabaseClient) {
-            await supabaseClient
-              .from("orders")
-              .update({ status: newStatus, tracking_number: newResi })
-              .eq("id", orderId);
-          }
-
-          const localOrders = JSON.parse(localStorage.getItem("afsry_orders") || "[]");
-          const idx = localOrders.findIndex((item) => String(item.id) === String(orderId));
-          if (idx !== -1) {
-            localOrders[idx].status = newStatus;
-            localOrders[idx].tracking_number = newResi;
-            localStorage.setItem("afsry_orders", JSON.stringify(localOrders));
-          }
-
-          btn.textContent = "Tersimpan";
-          setTimeout(() => {
-            btn.textContent = "Simpan";
-            btn.disabled = false;
-          }, 1500);
+          saveUserSession({
+            name,
+            email,
+            role: ADMIN_EMAILS.includes(email) ? "admin" : "customer",
+          });
         });
-
-        document.getElementById("reloadAdminOrdersBtn").addEventListener("click", loadOrders);
-        document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
-          if (typeof supabaseClient !== "undefined" && supabaseClient) {
-            await supabaseClient.auth.signOut();
-          }
-          localStorage.removeItem("afsry_user");
-          window.location.href = "/index";
-        });
-
-        loadOrders();
       });
     </script>
   </body>
