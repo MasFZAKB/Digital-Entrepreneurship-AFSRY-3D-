@@ -11,6 +11,218 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentCurrency = localStorage.getItem("afsry_currency") || "IDR";
   let cart = JSON.parse(localStorage.getItem("afsry_cart") || "[]");
 
+  // =========================================================
+  // INJEKSI MENU "REVIEW" OTOMATIS KE NAVBAR SEMUA HALAMAN
+  // =========================================================
+  function injectReviewNavMenu() {
+    const navLinksContainer = document.getElementById("navLinks");
+    if (!navLinksContainer) return;
+
+    const alreadyExists = Array.from(navLinksContainer.querySelectorAll("a")).some(
+      (a) => (a.getAttribute("href") || "").includes("review")
+    );
+    if (alreadyExists) return;
+
+    const currentLang = localStorage.getItem("afsry-language") || "id";
+    const isReviewPage = window.location.pathname.includes("review");
+
+    const reviewLink = document.createElement("a");
+    reviewLink.className = "nav-link" + (isReviewPage ? " active" : "");
+    reviewLink.href = "/review";
+    reviewLink.setAttribute("data-id", "Review");
+    reviewLink.setAttribute("data-en", "Reviews");
+    reviewLink.textContent = currentLang === "en" ? "Reviews" : "Review";
+
+    // Sisipkan setelah menu Galeri (atau sebelum Pengiriman)
+    const pengirimanLink = Array.from(navLinksContainer.querySelectorAll("a")).find(
+      (a) => (a.getAttribute("href") || "").includes("pengiriman")
+    );
+    if (pengirimanLink) {
+      navLinksContainer.insertBefore(reviewLink, pengirimanLink);
+    } else {
+      navLinksContainer.appendChild(reviewLink);
+    }
+  }
+  injectReviewNavMenu();
+
+  // =========================================================
+  // CUSTOM MODERN POPUP: LOGIN GUARD
+  // =========================================================
+  function showLoginPromptModal(actionLabel = "melakukan pemesanan") {
+    if (!document.getElementById("afsryLoginPromptStyle")) {
+      const style = document.createElement("style");
+      style.id = "afsryLoginPromptStyle";
+      style.textContent = `
+        .afsry-auth-backdrop {
+          position: fixed;
+          inset: 0;
+          background: rgba(10, 12, 18, 0.6);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 20px;
+          z-index: 9999;
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .afsry-auth-backdrop.open {
+          opacity: 1;
+          visibility: visible;
+        }
+        .afsry-auth-card {
+          width: 100%;
+          max-width: 390px;
+          background: var(--bg-white, #ffffff);
+          color: var(--text-main, #111827);
+          border: 1px solid rgba(128, 128, 128, 0.18);
+          border-radius: 24px;
+          padding: 28px 24px 24px;
+          text-align: center;
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+          transform: scale(0.92) translateY(12px);
+          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+          font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        [data-theme="dark"] .afsry-auth-card {
+          background: #18191f;
+          color: #f9fafb;
+          border-color: rgba(255, 255, 255, 0.1);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+        .afsry-auth-backdrop.open .afsry-auth-card {
+          transform: scale(1) translateY(0);
+        }
+        .afsry-auth-icon-wrap {
+          width: 60px;
+          height: 60px;
+          margin: 0 auto 16px;
+          border-radius: 18px;
+          background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(99, 102, 241, 0.22));
+          color: #2563eb;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        [data-theme="dark"] .afsry-auth-icon-wrap {
+          background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(99, 102, 241, 0.28));
+          color: #60a5fa;
+        }
+        .afsry-auth-title {
+          margin: 0 0 8px;
+          font-size: 1.18rem;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+        }
+        .afsry-auth-desc {
+          margin: 0 0 22px;
+          font-size: 0.86rem;
+          line-height: 1.55;
+          opacity: 0.78;
+        }
+        .afsry-auth-actions {
+          display: flex;
+          gap: 10px;
+        }
+        .afsry-auth-btn-cancel {
+          flex: 1;
+          padding: 11px 14px;
+          border-radius: 12px;
+          border: 1px solid rgba(128, 128, 128, 0.25);
+          background: transparent;
+          color: inherit;
+          font-family: inherit;
+          font-size: 0.85rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background 0.18s ease;
+        }
+        .afsry-auth-btn-cancel:hover {
+          background: rgba(128, 128, 128, 0.1);
+        }
+        .afsry-auth-btn-go {
+          flex: 1.35;
+          padding: 11px 16px;
+          border-radius: 12px;
+          border: none;
+          background: #111827;
+          color: #ffffff;
+          font-family: inherit;
+          font-size: 0.85rem;
+          font-weight: 700;
+          cursor: pointer;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          transition: transform 0.15s ease, opacity 0.18s ease;
+        }
+        [data-theme="dark"] .afsry-auth-btn-go {
+          background: #ffffff;
+          color: #111827;
+        }
+        .afsry-auth-btn-go:hover {
+          opacity: 0.9;
+          transform: translateY(-1px);
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    let backdrop = document.getElementById("afsryAuthPromptBackdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "afsryAuthPromptBackdrop";
+      backdrop.className = "afsry-auth-backdrop";
+      backdrop.innerHTML = `
+        <div class="afsry-auth-card" role="dialog" aria-modal="true">
+          <div class="afsry-auth-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3 class="afsry-auth-title">Login Diperlukan</h3>
+          <p class="afsry-auth-desc" id="afsryAuthPromptText">
+            Silakan masuk ke akun AFSRY 3D terlebih dahulu untuk melanjutkan.
+          </p>
+          <div class="afsry-auth-actions">
+            <button type="button" class="afsry-auth-btn-cancel" id="afsryAuthCancelBtn">Nanti Dulu</button>
+            <a href="/login" class="afsry-auth-btn-go" id="afsryAuthGoBtn">Login Sekarang &rarr;</a>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      const closePrompt = () => backdrop.classList.remove("open");
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closePrompt();
+      });
+      document.getElementById("afsryAuthCancelBtn").addEventListener("click", closePrompt);
+    }
+
+    const descEl = document.getElementById("afsryAuthPromptText");
+    if (descEl) {
+      descEl.innerHTML = `Kamu perlu masuk ke akun <strong>AFSRY 3D</strong> terlebih dahulu untuk <strong>${actionLabel}</strong>.`;
+    }
+
+    requestAnimationFrame(() => {
+      backdrop.classList.add("open");
+    });
+  }
+
+  window.requireAfsryLogin = function (actionLabel = "melakukan pemesanan") {
+    const activeUser = JSON.parse(localStorage.getItem("afsry_user") || "null");
+    if (!activeUser || !activeUser.name) {
+      showLoginPromptModal(actionLabel);
+      return false;
+    }
+    return true;
+  };
+
   const currencySelect = document.getElementById("currencySelect");
   const cartBadge = document.getElementById("cartBadge");
   const cartBackdrop = document.getElementById("cartBackdrop");
@@ -21,7 +233,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const checkoutWaBtn = document.getElementById("checkoutWaBtn");
   const checkoutCustomerName = document.getElementById("checkoutCustomerName");
 
-  // Modal Tambah ke Keranjang (khusus halaman produk)
   const orderModal = document.getElementById("orderModal");
   const closeOrderModal = document.getElementById("closeOrderModal");
   const addToCartForm = document.getElementById("addToCartForm");
@@ -32,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const estPriceText = document.getElementById("estPriceText");
 
   // =========================================================
-  // DROPDOWN PROFIL & MODAL CEK STATUS PESANAN PEMBELI
+  // DROPDOWN PROFIL & MODAL CEK STATUS PESANAN + RESI PEMBELI
   // =========================================================
   function injectProfileDropdownStyles() {
     if (document.getElementById("afsryProfileDropdownStyle")) return;
@@ -126,7 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
         background: rgba(239, 68, 68, 0.12);
       }
 
-      /* Modal Cek Status Pesanan */
+      /* Modal Cek Status Pesanan & Resi */
       .my-orders-backdrop {
         position: fixed;
         inset: 0;
@@ -143,8 +354,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       .my-orders-modal {
         width: 100%;
-        max-width: 520px;
-        max-height: 82vh;
+        max-width: 540px;
+        max-height: 84vh;
         overflow-y: auto;
         background: var(--bg-white, #ffffff);
         color: var(--text-main, #111111);
@@ -163,27 +374,74 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       .my-order-card {
         border: 1px solid rgba(128, 128, 128, 0.22);
-        border-radius: 14px;
-        padding: 14px;
-        margin-bottom: 10px;
+        border-radius: 16px;
+        padding: 15px;
+        margin-bottom: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .my-order-top {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
         gap: 12px;
       }
       .order-status-badge {
-        padding: 4px 10px;
+        padding: 5px 11px;
         border-radius: 999px;
         font-size: 0.72rem;
         font-weight: 700;
         white-space: nowrap;
       }
       .st-wait { background: #fef3c7; color: #92400e; }
-      .st-print { background: #dbeafe; color: #1e40af; }
+      .st-process { background: #dbeafe; color: #1e40af; }
+      .st-ship { background: #f3e8ff; color: #6b21a8; }
       .st-done { background: #dcfce7; color: #166534; }
+
+      .resi-box {
+        background: rgba(128, 128, 128, 0.08);
+        border: 1px dashed rgba(128, 128, 128, 0.3);
+        border-radius: 10px;
+        padding: 9px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.8rem;
+      }
+      .btn-copy-resi {
+        padding: 4px 10px;
+        border-radius: 7px;
+        border: 1px solid rgba(128, 128, 128, 0.3);
+        background: var(--bg-white, #fff);
+        color: inherit;
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      [data-theme="dark"] .btn-copy-resi {
+        background: #282932;
+      }
+      .btn-copy-resi:hover {
+        opacity: 0.85;
+      }
     `;
     document.head.appendChild(style);
   }
+
+  window.copyTrackingNumber = function (resi, btnEl) {
+    if (!resi) return;
+    navigator.clipboard.writeText(resi).then(() => {
+      const orig = btnEl.textContent;
+      btnEl.textContent = "✓ Tersalin";
+      setTimeout(() => {
+        btnEl.textContent = orig;
+      }, 1800);
+    });
+  };
 
   async function openMyOrdersModal(userName) {
     let backdrop = document.getElementById("myOrdersModalBackdrop");
@@ -195,8 +453,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="my-orders-modal">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
             <div>
-              <h3 style="margin:0; font-size:1.1rem;">📦 Pesanan Saya</h3>
-              <p style="margin:2px 0 0; font-size:0.78rem; opacity:0.7;">Pantau status pengerjaan model 3D kamu</p>
+              <h3 style="margin:0; font-size:1.1rem;">📦 Pesanan &amp; Lacak Resi</h3>
+              <p style="margin:2px 0 0; font-size:0.78rem; opacity:0.7;">Pantau status pengerjaan &amp; pengiriman model 3D kamu</p>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
               <button id="refreshCustomerOrdersModalBtn" class="btn-outline" style="padding:6px 12px; font-size:0.76rem; width:auto;" type="button">↻ Refresh</button>
@@ -235,7 +493,14 @@ document.addEventListener("DOMContentLoaded", () => {
         .select("*")
         .ilike("customer_name", userName)
         .order("created_at", { ascending: false });
-      if (!error && data) allOrders = data;
+      if (!error && data) {
+        allOrders = data;
+      } else {
+        const localOrders = JSON.parse(localStorage.getItem("afsry_orders") || "[]");
+        allOrders = localOrders.filter(
+          (o) => (o.customer_name || "").trim().toLowerCase() === userName.trim().toLowerCase()
+        );
+      }
     } else {
       const localOrders = JSON.parse(localStorage.getItem("afsry_orders") || "[]");
       allOrders = localOrders.filter(
@@ -259,21 +524,53 @@ document.addEventListener("DOMContentLoaded", () => {
         month: "short",
         year: "numeric",
       });
-      const statusText = o.status || "Menunggu Konfirmasi";
+
+      const judulPesanan = (o.file_name || "Pesanan 3D").replace(/\s*\([^)]*\)$/, "").trim();
+
+      const rawStatus = o.status || "Menunggu Konfirmasi";
+      let statusLabel = rawStatus;
       let badgeClass = "st-wait";
-      if (statusText === "Sedang Dicetak") badgeClass = "st-print";
-      if (statusText === "Selesai") badgeClass = "st-done";
+
+      if (rawStatus === "Sedang Dicetak" || rawStatus === "Sedang Diproses") {
+        statusLabel = "🖨️ Sedang Diproses";
+        badgeClass = "st-process";
+      } else if (rawStatus === "Dalam Perjalanan") {
+        statusLabel = "🚚 Dalam Perjalanan";
+        badgeClass = "st-ship";
+      } else if (rawStatus === "Selesai" || rawStatus === "Sampai Tujuan") {
+        statusLabel = "✅ Sampai Tujuan";
+        badgeClass = "st-done";
+      } else {
+        statusLabel = "⏳ Menunggu Konfirmasi";
+      }
+
+      const resi = (o.tracking_number || o.resi || "").trim();
 
       return `
         <div class="my-order-card">
-          <div>
-            <div style="font-weight:700; font-size:0.9rem;">${o.file_name}</div>
-            <div style="font-size:0.78rem; opacity:0.72; margin-top:3px;">
-              ${tgl} • ${o.material} (${o.qty || 1} pcs) • Rp ${Number(o.est_price || 0).toLocaleString("id-ID")}
+          <div class="my-order-top">
+            <div>
+              <div style="font-weight:700; font-size:0.92rem;">${judulPesanan}</div>
+              <div style="font-size:0.78rem; opacity:0.72; margin-top:4px;">
+                📅 ${tgl}
+              </div>
             </div>
-            ${o.notes && o.notes !== "-" ? `<div style="font-size:0.75rem; opacity:0.65; margin-top:3px;">Catatan: ${o.notes}</div>` : ""}
+            <span class="order-status-badge ${badgeClass}">${statusLabel}</span>
           </div>
-          <span class="order-status-badge ${badgeClass}">${statusText}</span>
+
+          <div class="resi-box">
+            <div>
+              <span style="opacity:0.65; font-size:0.74rem; display:block;">Nomor Resi Pengiriman:</span>
+              <strong style="font-size:0.84rem; letter-spacing:0.03em;">
+                ${resi ? resi : "<span style='opacity:0.55; font-weight:500;'>Belum tersedia (menunggu pengiriman)</span>"}
+              </strong>
+            </div>
+            ${
+              resi
+                ? `<button type="button" class="btn-copy-resi" onclick="copyTrackingNumber('${resi.replace(/'/g, "\\'")}', this)">Salin Resi</button>`
+                : ""
+            }
+          </div>
         </div>
       `;
     }).join("");
@@ -291,7 +588,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (navAuthBtn) {
         injectProfileDropdownStyles();
 
-        // Bungkus tombol profil ke dalam container dropdown
         const wrap = document.createElement("div");
         wrap.className = "profile-menu-wrap";
         navAuthBtn.parentNode.insertBefore(wrap, navAuthBtn);
@@ -314,28 +610,25 @@ document.addEventListener("DOMContentLoaded", () => {
           ${
             isAdmin
               ? `<a href="/admin.html" class="profile-dropdown-item">🛠️ Ruang Kelola Admin</a>`
-              : `<button type="button" class="profile-dropdown-item" id="dropdownMyOrdersBtn">📦 Pesanan Saya</button>`
+              : `<button type="button" class="profile-dropdown-item" id="dropdownMyOrdersBtn">📦 Pesanan &amp; Lacak Resi</button>`
           }
           <div class="profile-dropdown-divider"></div>
           <button type="button" class="profile-dropdown-item profile-dropdown-logout" id="dropdownLogoutBtn">🚪 Logout</button>
         `;
         wrap.appendChild(dropdown);
 
-        // Buka / tutup dropdown saat tombol profil diklik
         navAuthBtn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
           dropdown.classList.toggle("open");
         });
 
-        // Tutup dropdown jika klik di luar area menu
         document.addEventListener("click", (e) => {
           if (!wrap.contains(e.target)) {
             dropdown.classList.remove("open");
           }
         });
 
-        // Aksi menu "Pesanan Saya"
         const myOrdersBtn = dropdown.querySelector("#dropdownMyOrdersBtn");
         if (myOrdersBtn) {
           myOrdersBtn.addEventListener("click", () => {
@@ -344,7 +637,6 @@ document.addEventListener("DOMContentLoaded", () => {
           });
         }
 
-        // Aksi menu paling bawah: "Logout"
         const logoutBtn = dropdown.querySelector("#dropdownLogoutBtn");
         if (logoutBtn) {
           logoutBtn.addEventListener("click", async () => {
@@ -456,9 +748,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Buka / tutup modal order dari kartu produk
+  // Buka / tutup modal order dari kartu produk (WAJIB LOGIN)
   document.querySelectorAll(".open-order-modal").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (!window.requireAfsryLogin("menambahkan produk ke keranjang")) return;
+
       const mat = btn.dataset.material;
       if (materialSelect && mat) materialSelect.value = mat;
       updateModalEstimate();
@@ -476,10 +770,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (sizePreset) sizePreset.addEventListener("change", updateModalEstimate);
   if (orderQty) orderQty.addEventListener("input", updateModalEstimate);
 
-  // Submit form ke keranjang
+  // Submit form ke keranjang (WAJIB LOGIN)
   if (addToCartForm) {
     addToCartForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!window.requireAfsryLogin("memasukkan pesanan ke keranjang")) return;
+
       const modelName = document.getElementById("modelNameInput").value.trim();
       const fileInput = document.getElementById("modelFileInput");
       const fileName =
@@ -507,11 +803,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Buka / tutup drawer keranjang
+  // Buka / tutup drawer keranjang (WAJIB LOGIN)
   if (openCartBtn && cartBackdrop) {
-    openCartBtn.addEventListener("click", () =>
-      cartBackdrop.classList.add("open")
-    );
+    openCartBtn.addEventListener("click", () => {
+      if (!window.requireAfsryLogin("membuka keranjang belanja")) return;
+      cartBackdrop.classList.add("open");
+    });
   }
   if (closeCartBtn && cartBackdrop) {
     closeCartBtn.addEventListener("click", () =>
@@ -539,9 +836,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Checkout ke WhatsApp + Simpan Otomatis ke Data Admin
+  // Checkout ke WhatsApp + Simpan Otomatis ke Data Admin (WAJIB LOGIN)
   if (checkoutWaBtn) {
     checkoutWaBtn.addEventListener("click", async () => {
+      if (!window.requireAfsryLogin("melakukan checkout pesanan")) return;
+
       if (cart.length === 0) {
         alert("Keranjang belanja masih kosong!");
         return;
@@ -569,9 +868,9 @@ document.addEventListener("DOMContentLoaded", () => {
         est_price: item.unitPriceIdr * item.qty,
         notes: item.note || "-",
         status: "Menunggu Konfirmasi",
+        tracking_number: "",
       }));
 
-      // 1. Simpan ke Supabase (jika aktif)
       if (typeof supabaseClient !== "undefined" && supabaseClient) {
         const supabasePayload = newOrderRecords.map(({ id, ...rest }) => rest);
         const { error } = await supabaseClient
@@ -582,7 +881,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      // 2. Simpan ke localStorage ("afsry_orders") agar terbaca di admin.html & modal Pesanan Saya
       const existingOrders = JSON.parse(
         localStorage.getItem("afsry_orders") || "[]"
       );
@@ -591,7 +889,6 @@ document.addEventListener("DOMContentLoaded", () => {
         JSON.stringify([...newOrderRecords, ...existingOrders])
       );
 
-      // 3. Susun pesan & buka WhatsApp
       let totalIdr = 0;
       const lines = cart.map((item, i) => {
         const sub = item.unitPriceIdr * item.qty;
@@ -603,7 +900,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const msg = `Halo AFSRY 3D! Saya ingin memesan cetak 3D:\n\nNama: ${customerName}\nMata Uang: ${currentCurrency}\n\nDaftar Pesanan:\n${lines.join("\n")}\n\nTotal Estimasi: ${formatMoney(totalIdr)}`;
 
-      // Kosongkan keranjang setelah checkout tercatat
       cart = [];
       saveCart();
       if (cartBackdrop) cartBackdrop.classList.remove("open");

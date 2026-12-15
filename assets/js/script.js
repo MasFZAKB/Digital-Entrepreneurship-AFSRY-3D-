@@ -26,7 +26,7 @@ function formatRupiah(num) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. AMBIL DATA USER AKTIF (Tampilan dropdown navbar ditangani oleh cart-currency.js)
+  // 1. AMBIL DATA USER AKTIF
   const currentUser = JSON.parse(localStorage.getItem("afsry_user") || "null");
 
   // 2. NAVIGASI TAB & FILTER GALERI
@@ -104,8 +104,19 @@ document.addEventListener("DOMContentLoaded", () => {
   if (orderQty) orderQty.addEventListener("input", updateEstimate);
   updateEstimate();
 
+  // LOGIN GUARD: Wajib login sebelum buka modal upload
   document.querySelectorAll(".open-upload-modal").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (typeof window.requireAfsryLogin === "function") {
+        if (!window.requireAfsryLogin("mengunggah model 3D")) return;
+      } else {
+        const userCheck = JSON.parse(localStorage.getItem("afsry_user") || "null");
+        if (!userCheck || !userCheck.name) {
+          window.location.href = "/login";
+          return;
+        }
+      }
+
       if (btn.dataset.material && materialSelect) {
         materialSelect.value = btn.dataset.material;
       }
@@ -127,11 +138,22 @@ document.addEventListener("DOMContentLoaded", () => {
     uploadForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
+      // LOGIN GUARD: Wajib login sebelum submit upload
+      const userCheck = JSON.parse(localStorage.getItem("afsry_user") || "null");
+      if (!userCheck || !userCheck.name) {
+        if (typeof window.requireAfsryLogin === "function") {
+          window.requireAfsryLogin("mengunggah model 3D");
+        } else {
+          window.location.href = "/login";
+        }
+        return;
+      }
+
       const fileInput = document.getElementById("modelFile");
       const file = fileInput.files[0];
       const namaPemesan = customerNameInput
         ? customerNameInput.value.trim()
-        : "Pelanggan";
+        : userCheck.name;
       const material = materialSelect.value;
       const catatan = document.getElementById("customerNote").value.trim();
       const submitBtn = document.getElementById("submitOrderBtn");
@@ -157,7 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       try {
         if (supabaseClient) {
-          // 1. Upload file asli ke Supabase Storage bucket "models"
           const safeFileName = `${Date.now()}_${file.name.replace(/\s+/g, "_")}`;
           const { error: uploadError } = await supabaseClient.storage
             .from("models")
@@ -170,7 +191,6 @@ document.addEventListener("DOMContentLoaded", () => {
             filePublicUrl = urlData.publicUrl;
           }
 
-          // 2. Simpan record pesanan ke tabel "orders"
           await supabaseClient.from("orders").insert([
             {
               customer_name: namaPemesan,
@@ -185,7 +205,6 @@ document.addEventListener("DOMContentLoaded", () => {
             },
           ]);
         } else {
-          // Fallback simpan ke localStorage jika Supabase belum diisi
           const localOrders = JSON.parse(
             localStorage.getItem("afsry_orders") || "[]"
           );
@@ -208,7 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error("Gagal menyimpan ke database:", err);
       }
 
-      // Format pesan WhatsApp yang rapi (tanpa spasi kosong berlebih)
       const pesan = [
         `Halo *AFSRY 3D*! Saya ingin memesan jasa 3D Printing.`,
         ``,

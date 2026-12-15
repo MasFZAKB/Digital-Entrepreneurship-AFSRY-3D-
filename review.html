@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" href="assets/images/LOGO.png" type="image/png" />
+    <title>Review Pelanggan — AFSRY 3D</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="assets/css/style.css" rel="stylesheet" />
+    <link href="assets/css/mpa-tambahan.css" rel="stylesheet" />
+    <style>
+      .review-top-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 24px;
+        margin-bottom: 32px;
+        align-items: start;
+      }
+      @media (max-width: 820px) {
+        .review-top-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .review-summary-card,
+      .review-form-card,
+      .review-item-card {
+        background: var(--bg-white, #ffffff);
+        border: 1px solid rgba(128, 128, 128, 0.18);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      }
+      [data-theme="dark"] .review-summary-card,
+      [data-theme="dark"] .review-form-card,
+      [data-theme="dark"] .review-item-card {
+        background: #18191f;
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+      .big-rating-score {
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .star-row-display {
+        color: #f59e0b;
+        font-size: 1.25rem;
+        letter-spacing: 2px;
+        margin: 8px 0 4px;
+      }
+      .star-picker {
+        display: inline-flex;
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .star-pick-btn {
+        background: none;
+        border: none;
+        font-size: 1.75rem;
+        cursor: pointer;
+        color: #d1d5db;
+        padding: 0 2px;
+        transition: transform 0.15s ease, color 0.15s ease;
+      }
+      [data-theme="dark"] .star-pick-btn {
+        color: #4b5563;
+      }
+      .star-pick-btn.active {
+        color: #f59e0b;
+      }
+      .star-pick-btn:hover {
+        transform: scale(1.15);
+      }
+      .reviews-list-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .review-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .reviewer-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: rgba(37, 99, 235, 0.14);
+        color: #2563eb;
+        font-weight: 800;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      [data-theme="dark"] .reviewer-avatar {
+        background: rgba(96, 165, 250, 0.18);
+        color: #60a5fa;
+      }
+      .review-mat-tag {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        background: rgba(128, 128, 128, 0.12);
+        margin-bottom: 10px;
+      }
+      .review-comment-text {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        opacity: 0.88;
+        margin: 0;
+      }
+      .login-lock-banner {
+        background: rgba(37, 99, 235, 0.08);
+        border: 1px dashed rgba(37, 99, 235, 0.35);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.84rem;
+      }
+      .btn-del-review {
+        margin-top: 12px;
+        padding: 6px 12px;
+        border-radius: 9px;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        font-family: inherit;
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.15s ease;
+      }
+      .btn-del-review:hover {
+        background: rgba(239, 68, 68, 0.2);
+        transform: translateY(-1px);
+      }
+
+      /* Custom Modern Confirm Modal */
+      .confirm-del-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 12, 18, 0.65);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+      }
+      .confirm-del-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .confirm-del-card {
+        width: 100%;
+        max-width: 380px;
+        background: var(--bg-white, #ffffff);
+        color: var(--text-main, #111827);
+        border: 1px solid rgba(128, 128, 128, 0.18);
+        border-radius: 24px;
+        padding: 28px 24px 24px;
+        text-align: center;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+        transform: scale(0.92) translateY(12px);
+        transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      [data-theme="dark"] .confirm-del-card {
+        background: #18191f;
+        color: #f9fafb;
+        border-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      }
+      .confirm-del-backdrop.open .confirm-del-card {
+        transform: scale(1) translateY(0);
+      }
+      .confirm-del-icon {
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 16px;
+        border-radius: 18px;
+        background: rgba(239, 68, 68, 0.14);
+        color: #ef4444;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .confirm-del-title {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .confirm-del-desc {
+        margin: 0 0 22px;
+        font-size: 0.85rem;
+        line-height: 1.55;
+        opacity: 0.78;
+      }
+      .confirm-del-actions {
+        display: flex;
+        gap: 10px;
+      }
+      .confirm-btn-cancel {
+        flex: 1;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(128, 128, 128, 0.25);
+        background: transparent;
+        color: inherit;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      .confirm-btn-cancel:hover {
+        background: rgba(128, 128, 128, 0.12);
+      }
+      .confirm-btn-danger {
+        flex: 1.25;
+        padding: 11px 16px;
+        border-radius: 12px;
+        border: none;
+        background: #ef4444;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .confirm-btn-danger:hover {
+        background: #dc2626;
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a class="brand" href="/index">AFSRY 3D</a>
+        <nav class="nav-links" id="navLinks">
+          <a class="nav-link" data-en="Dashboard" data-id="Dashboard" href="/index">Dashboard</a>
+          <a class="nav-link" data-en="Products" data-id="Produk" href="/produk">Produk</a>
+          <a class="nav-link" data-en="Gallery" data-id="Galeri" href="/galeri">Galeri</a>
+          <a class="nav-link active" data-en="Reviews" data-id="Review" href="/review">Review</a>
+          <a class="nav-link" data-en="Shipping" data-id="Pengiriman" href="/pengiriman">Pengiriman</a>
+          <a class="nav-link" data-en="Contact Us" data-id="Hubungi Kami" href="/hubungi">Hubungi Kami</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            aria-label="Switch to dark mode"
+            class="theme-toggle"
+            id="themeToggle"
+            title="Switch theme"
+            type="button"
+          >
+            ☾
+          </button>
+          <div class="lang-switch" id="langSwitch">
+            <span class="lang-opt active" data-lang="id">ID</span>
+            <span class="sep">/</span>
+            <span class="lang-opt" data-lang="en">EN</span>
+          </div>
+
+          <button
+            aria-label="Keranjang Belanja"
+            class="cart-btn"
+            id="openCartBtn"
+            title="Keranjang"
+            type="button"
+          >
+            <svg
+              fill="none"
+              height="19"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="19"
+            >
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+              ></path>
+            </svg>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+
+          <a
+            class="btn-primary"
+            data-en="Login"
+            data-id="Login"
+            href="/login"
+            id="navAuthBtn"
+            >Login</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrapper">
+      <section class="tab-section active">
+        <div class="container">
+          <p class="eyebrow" data-en="CUSTOMER TESTIMONIALS" data-id="TESTIMONI PELANGGAN">
+            TESTIMONI PELANGGAN
+          </p>
+          <h1
+            class="page-title"
+            data-en="Customer Reviews & Ratings"
+            data-id="Ulasan &amp; Rating Pelanggan"
+          >
+            Ulasan &amp; Rating Pelanggan
+          </h1>
+          <p
+            class="page-subtitle"
+            data-en="See what makers, students, and clients say about AFSRY 3D print quality."
+            data-id="Lihat pengalaman mahasiswa, kreator, dan klien mengenai kualitas hasil cetak 3D di AFSRY 3D."
+          >
+            Lihat pengalaman mahasiswa, kreator, dan klien mengenai kualitas
+            hasil cetak 3D di AFSRY 3D.
+          </p>
+
+          <div class="review-top-grid">
+            <div class="review-summary-card">
+              <p class="eyebrow" style="margin-bottom: 10px">KEPUASAN PELANGGAN</p>
+              <div style="display: flex; align-items: baseline; gap: 10px">
+                <span class="big-rating-score" id="avgRatingScore">5.0</span>
+                <span style="opacity: 0.6; font-weight: 600">/ 5.0</span>
+              </div>
+              <div class="star-row-display" id="avgRatingStars">★★★★★</div>
+              <p style="font-size: 0.85rem; opacity: 0.75; margin: 6px 0 18px" id="totalReviewCountText">
+                Berdasarkan ulasan pelanggan terverifikasi
+              </p>
+              <hr style="border: none; border-top: 1px solid rgba(128,128,128,0.18); margin: 16px 0" />
+              <p style="font-size: 0.82rem; opacity: 0.72; line-height: 1.55; margin: 0">
+                Sudah pernah mencetak model 3D di <strong>AFSRY 3D</strong>?
+                Bagikan pengalamanmu tentang presisi lapisan, kekuatan bahan, dan kecepatan pengiriman!
+              </p>
+            </div>
+
+            <div class="review-form-card">
+              <h3 style="margin: 0 0 4px; font-size: 1.12rem">✍️ Tulis Ulasan Kamu</h3>
+              <p style="margin: 0 0 16px; font-size: 0.82rem; opacity: 0.72">
+                Hanya pengguna yang sudah login yang dapat mengirimkan review.
+              </p>
+
+              <div class="login-lock-banner" id="reviewLoginNotice" style="display: none">
+                <span>🔒 Kamu belum login. Masuk dulu untuk menulis review.</span>
+                <a href="/login" class="btn-primary" style="padding: 7px 14px; font-size: 0.78rem; width: auto">Login</a>
+              </div>
+
+              <form id="customerReviewForm">
+                <div class="form-group">
+                  <label>Nama Pengulas</label>
+                  <input
+                    id="reviewerNameInput"
+                    placeholder="Otomatis terisi setelah login"
+                    readonly
+                    type="text"
+                  />
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+                  <div class="form-group">
+                    <label>Rating Kualitas Cetak</label>
+                    <div class="star-picker" id="starPicker">
+                      <button type="button" class="star-pick-btn active" data-val="1">★</button>
+                      <button type="button" class="star-pick-btn active" data-val="2">★</button>
+                      <button type="button" class="star-pick-btn active" data-val="3">★</button>
+                      <button type="button" class="star-pick-btn active" data-val="4">★</button>
+                      <button type="button" class="star-pick-btn active" data-val="5">★</button>
+                    </div>
+                    <input type="hidden" id="ratingValueInput" value="5" />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Material yang Dipesan</label>
+                    <select id="reviewMaterialSelect">
+                      <option value="PLA">PLA</option>
+                      <option value="PETG">PETG</option>
+                      <option value="ABS">ABS</option>
+                      <option value="Resin">Resin</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Ulasan / Pengalaman Kamu</label>
+                  <textarea
+                    id="reviewCommentInput"
+                    placeholder="Ceritakan hasil cetaknya, kehalusan permukaan, atau pelayanan admin..."
+                    required
+                    rows="3"
+                    style="width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(128,128,128,0.3); background: transparent; color: inherit; font-family: inherit; font-size: 0.88rem; resize: vertical;"
+                  ></textarea>
+                </div>
+
+                <button class="btn-primary full-btn" id="submitReviewBtn" type="submit">
+                  Kirim Ulasan Sekarang
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="reviews-list-grid" id="reviewsListContainer">
+            <p style="opacity: 0.7">Memuat ulasan pelanggan...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- CUSTOM POPUP KONFIRMASI HAPUS -->
+    <div class="confirm-del-backdrop" id="confirmDeleteBackdrop">
+      <div class="confirm-del-card" role="dialog" aria-modal="true">
+        <div class="confirm-del-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+        </div>
+        <h3 class="confirm-del-title">Hapus Review Ini?</h3>
+        <p class="confirm-del-desc" id="confirmDeleteDesc">
+          Ulasan yang dihapus tidak dapat dikembalikan lagi. Yakin ingin melanjutkan?
+        </p>
+        <div class="confirm-del-actions">
+          <button type="button" class="confirm-btn-cancel" id="cancelDeleteModalBtn">Batal</button>
+          <button type="button" class="confirm-btn-danger" id="confirmDeleteModalBtn">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <p class="footer-copy">
+          &copy; 2026 <strong>AFSRY 3D</strong>.
+          <span
+            data-en="All rights reserved."
+            data-id="Hak cipta dilindungi undang-undang."
+            >Hak cipta dilindungi undang-undang.</span
+          >
+        </p>
+        <div class="currency-converter">
+          <label for="currencySelect" data-en="Currency:" data-id="Mata Uang:">Mata Uang:</label>
+          <select id="currencySelect" aria-label="Pilih Mata Uang">
+            <option value="IDR">IDR (Rp)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+        </div>
+      </div>
+    </footer>
+
+    <div class="cart-backdrop" id="cartBackdrop">
+      <aside class="cart-drawer" aria-label="Keranjang Belanja">
+        <div class="cart-header">
+          <h3 data-en="Shopping Cart" data-id="Keranjang Belanja">Keranjang Belanja</h3>
+          <button class="close-modal" id="closeCartBtn" type="button">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+        <div class="cart-footer">
+          <div class="cart-total-row">
+            <span data-en="Estimated Total:" data-id="Total Estimasi:">Total Estimasi:</span>
+            <strong id="cartTotalPrice">Rp 0</strong>
+          </div>
+          <div class="form-group" style="margin-bottom: 10px">
+            <input id="checkoutCustomerName" placeholder="Nama Pemesan (wajib diisi)" type="text" />
+          </div>
+          <button class="btn-primary full-btn" id="checkoutWaBtn" type="button">
+            Checkout via WhatsApp
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/cart-currency.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const activeUser = JSON.parse(localStorage.getItem("afsry_user") || "null");
+        const isAdmin = activeUser && activeUser.role === "admin";
+        const reviewerNameInput = document.getElementById("reviewerNameInput");
+        const reviewLoginNotice = document.getElementById("reviewLoginNotice");
+        const reviewForm = document.getElementById("customerReviewForm");
+        const ratingInput = document.getElementById("ratingValueInput");
+        const starBtns = document.querySelectorAll(".star-pick-btn");
+        const listContainer = document.getElementById("reviewsListContainer");
+
+        // Elemen Custom Confirm Modal
+        const confirmBackdrop = document.getElementById("confirmDeleteBackdrop");
+        const confirmDesc = document.getElementById("confirmDeleteDesc");
+        const cancelDelBtn = document.getElementById("cancelDeleteModalBtn");
+        const confirmDelBtn = document.getElementById("confirmDeleteModalBtn");
+        let pendingDeleteId = null;
+
+        function closeConfirmDeleteModal() {
+          pendingDeleteId = null;
+          confirmBackdrop.classList.remove("open");
+        }
+
+        cancelDelBtn.addEventListener("click", closeConfirmDeleteModal);
+        confirmBackdrop.addEventListener("click", (e) => {
+          if (e.target === confirmBackdrop) closeConfirmDeleteModal();
+        });
+
+        confirmDelBtn.addEventListener("click", async () => {
+          if (!pendingDeleteId || !isAdmin) return;
+          const reviewId = pendingDeleteId;
+          confirmDelBtn.disabled = true;
+          confirmDelBtn.textContent = "Menghapus...";
+
+          if (!String(reviewId).startsWith("seed-")) {
+            if (typeof supabaseClient !== "undefined" && supabaseClient) {
+              const { error } = await supabaseClient
+                .from("reviews")
+                .delete()
+                .eq("id", reviewId);
+              if (error) console.warn("Supabase delete review:", error.message);
+            }
+            const localRev = JSON.parse(localStorage.getItem("afsry_reviews") || "[]").filter(
+              (r) => String(r.id) !== String(reviewId)
+            );
+            localStorage.setItem("afsry_reviews", JSON.stringify(localRev));
+          } else {
+            const hiddenSeeds = JSON.parse(localStorage.getItem("afsry_hidden_seed_reviews") || "[]");
+            if (!hiddenSeeds.includes(String(reviewId))) {
+              hiddenSeeds.push(String(reviewId));
+              localStorage.setItem("afsry_hidden_seed_reviews", JSON.stringify(hiddenSeeds));
+            }
+          }
+
+          confirmDelBtn.disabled = false;
+          confirmDelBtn.textContent = "Ya, Hapus";
+          closeConfirmDeleteModal();
+          loadReviews();
+        });
+
+        // Buka Custom Modal saat tombol Hapus Review diklik
+        window.deleteReviewByAdmin = function (reviewId, reviewerName = "") {
+          if (!isAdmin) return;
+          pendingDeleteId = reviewId;
+          confirmDesc.innerHTML = reviewerName
+            ? `Ulasan dari <strong>${reviewerName}</strong> akan dihapus permanen dan tidak bisa dikembalikan.`
+            : `Ulasan yang dihapus tidak dapat dikembalikan lagi. Yakin ingin melanjutkan?`;
+          requestAnimationFrame(() => {
+            confirmBackdrop.classList.add("open");
+          });
+        };
+
+        if (activeUser && activeUser.name) {
+          reviewerNameInput.value = activeUser.name;
+        } else {
+          reviewLoginNotice.style.display = "flex";
+        }
+
+        document.getElementById("reviewCommentInput").addEventListener("focus", (e) => {
+          if (typeof window.requireAfsryLogin === "function") {
+            if (!window.requireAfsryLogin("menulis ulasan pelanggan")) {
+              e.target.blur();
+            }
+          }
+        });
+
+        starBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (typeof window.requireAfsryLogin === "function") {
+              if (!window.requireAfsryLogin("memberikan rating ulasan")) return;
+            }
+            const val = Number(btn.dataset.val);
+            ratingInput.value = val;
+            starBtns.forEach((b) => {
+              b.classList.toggle("active", Number(b.dataset.val) <= val);
+            });
+          });
+        });
+
+        const defaultSeedReviews = [
+          {
+            id: "seed-1",
+            created_at: "2026-12-01T10:00:00Z",
+            customer_name: "Rizky Pratama",
+            material: "Resin",
+            rating: 5,
+            comment: "Detail miniatur karakter pakai bahan Resin halus banget, layer hampir nggak kelihatan. Packing juga super aman!",
+          },
+          {
+            id: "seed-2",
+            created_at: "2026-12-05T14:30:00Z",
+            customer_name: "Nadia Putri",
+            material: "PLA",
+            rating: 5,
+            comment: "Cetak maket arsitektur tugas kuliah di sini cepat banget jadinya dan harganya ramah di kantong mahasiswa.",
+          },
+          {
+            id: "seed-3",
+            created_at: "2026-12-10T09:15:00Z",
+            customer_name: "Dimas Saputra",
+            material: "PETG",
+            rating: 5,
+            comment: "Casing sensor IoT bahan PETG presisi pas dipasang bautnya, kokoh dan tahan air. Mantap AFSRY 3D!",
+          },
+        ];
+
+        async function loadReviews() {
+          let reviews = [];
+          const hiddenSeeds = JSON.parse(localStorage.getItem("afsry_hidden_seed_reviews") || "[]");
+          const visibleSeeds = defaultSeedReviews.filter((s) => !hiddenSeeds.includes(String(s.id)));
+
+          if (typeof supabaseClient !== "undefined" && supabaseClient) {
+            const { data, error } = await supabaseClient
+              .from("reviews")
+              .select("*")
+              .order("created_at", { ascending: false });
+            if (!error && data && data.length > 0) {
+              reviews = data;
+            } else {
+              const localRev = JSON.parse(localStorage.getItem("afsry_reviews") || "[]");
+              reviews = [...localRev, ...visibleSeeds];
+            }
+          } else {
+            const localRev = JSON.parse(localStorage.getItem("afsry_reviews") || "[]");
+            reviews = [...localRev, ...visibleSeeds];
+          }
+
+          const total = reviews.length;
+          const sumRating = reviews.reduce((acc, r) => acc + Number(r.rating || 5), 0);
+          const avg = total > 0 ? (sumRating / total).toFixed(1) : "5.0";
+          const roundedStars = Math.round(Number(avg));
+
+          document.getElementById("avgRatingScore").textContent = avg;
+          document.getElementById("avgRatingStars").textContent =
+            "★".repeat(roundedStars) + "☆".repeat(5 - roundedStars);
+          document.getElementById("totalReviewCountText").textContent =
+            total > 0 ? `Berdasarkan ${total} ulasan pelanggan` : "Belum ada ulasan";
+
+          if (reviews.length === 0) {
+            listContainer.innerHTML = `<p style="opacity:0.7;">Belum ada ulasan pelanggan saat ini.</p>`;
+            return;
+          }
+
+          listContainer.innerHTML = reviews
+            .map((r) => {
+              const tgl = new Date(r.created_at).toLocaleDateString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              });
+              const stars = "★".repeat(Number(r.rating || 5)) + "☆".repeat(5 - Number(r.rating || 5));
+              const initial = (r.customer_name || "U").trim().charAt(0).toUpperCase();
+              const safeName = (r.customer_name || "").replace(/'/g, "\\'");
+
+              return `
+                <article class="review-item-card">
+                  <div class="review-item-header">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <div class="reviewer-avatar">${initial}</div>
+                      <div>
+                        <div style="font-weight:700; font-size:0.92rem;">${r.customer_name}</div>
+                        <div style="font-size:0.74rem; opacity:0.65;">${tgl}</div>
+                      </div>
+                    </div>
+                    <div style="color:#f59e0b; font-size:0.95rem; letter-spacing:1px;">${stars}</div>
+                  </div>
+                  <span class="review-mat-tag">Material: ${r.material || "PLA"}</span>
+                  <p class="review-comment-text">${r.comment}</p>
+                  ${
+                    isAdmin
+                      ? `<div><button type="button" class="btn-del-review" onclick="deleteReviewByAdmin('${r.id}', '${safeName}')">🗑️ Hapus Review</button></div>`
+                      : ""
+                  }
+                </article>
+              `;
+            })
+            .join("");
+        }
+
+        reviewForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          if (typeof window.requireAfsryLogin === "function") {
+            if (!window.requireAfsryLogin("mengirimkan ulasan pelanggan")) return;
+          }
+
+          const userNow = JSON.parse(localStorage.getItem("afsry_user") || "null");
+          if (!userNow || !userNow.name) return;
+
+          const rating = Number(ratingInput.value) || 5;
+          const material = document.getElementById("reviewMaterialSelect").value;
+          const comment = document.getElementById("reviewCommentInput").value.trim();
+          const submitBtn = document.getElementById("submitReviewBtn");
+
+          if (!comment) return;
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Mengirim Ulasan...";
+
+          const newRecord = {
+            customer_name: userNow.name,
+            material: material,
+            rating: rating,
+            comment: comment,
+          };
+
+          if (typeof supabaseClient !== "undefined" && supabaseClient) {
+            const { error } = await supabaseClient.from("reviews").insert([newRecord]);
+            if (error) console.warn("Supabase review insert:", error.message);
+          }
+
+          const localRev = JSON.parse(localStorage.getItem("afsry_reviews") || "[]");
+          localRev.unshift({
+            id: Date.now(),
+            created_at: new Date().toISOString(),
+            ...newRecord,
+          });
+          localStorage.setItem("afsry_reviews", JSON.stringify(localRev));
+
+          document.getElementById("reviewCommentInput").value = "";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Kirim Ulasan Sekarang";
+          loadReviews();
+        });
+
+        loadReviews();
+      });
+    </script>
+  </body>
+</html>
