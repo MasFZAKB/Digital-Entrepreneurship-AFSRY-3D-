@@ -1,1018 +1,243 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <link rel="icon" href="assets/images/LOGO.png" type="image/png" />
-    <title>AFSRY 3D — Pengiriman</title>
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link href="assets/css/style.css" rel="stylesheet" />
-    <link href="assets/css/mpa-tambahan.css" rel="stylesheet" />
-    <style>
-      /* CSS Khusus Halaman Pengiriman (Mendukung Light & Dark Mode) */
-      .ship-hero {
-        margin-bottom: 28px;
-      }
-
-      .ship-pill-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #eff6ff;
-        color: #2563eb;
-        border: 1px solid #bfdbfe;
-        font-size: 0.78rem;
-        font-weight: 700;
-        padding: 6px 14px;
-        border-radius: 999px;
-        margin-bottom: 14px;
-      }
-
-      html[data-theme="dark"] .ship-pill-badge {
-        background: #1d2b40;
-        color: #93c5fd;
-        border-color: #365b86;
-      }
-
-      .ship-hero h1 {
-        font-size: 2.3rem;
-        font-weight: 800;
-        letter-spacing: -0.7px;
-        line-height: 1.18;
-        margin-bottom: 10px;
-      }
-
-      .ship-hero p {
-        color: var(--text-muted);
-        font-size: 0.96rem;
-        max-width: 620px;
-      }
-
-      /* Banner Mitra Ekspedisi Full Width */
-      .courier-banner {
-        margin-bottom: 24px;
-        text-align: center;
-        border: 1px solid var(--border-light);
-      }
-
-      .courier-grid-cards {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 12px;
-        margin-top: 14px;
-      }
-
-      .courier-chip {
-        background: var(--theme-soft, #f8fafc);
-        border: 1px solid var(--border-light);
-        border-radius: 12px;
-        padding: 12px 10px;
-        font-size: 0.9rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-      }
-
-      .courier-chip.dhl-chip {
-        background: #fefce8;
-        border-color: #fde047;
-      }
-
-      html[data-theme="dark"] .courier-chip.dhl-chip {
-        background: #302a1b;
-        border-color: #80652b;
-      }
-
-      .logo-dhl {
-        color: #dc2626;
-        font-style: italic;
-        font-weight: 800;
-      }
-      .logo-dhl span {
-        color: #ca8a04;
-        font-style: normal;
-        font-weight: 700;
-      }
-
-      /* Layout 2 Kolom (Kiri: Zona Pengiriman, Kanan: Kalkulator Ongkir) */
-      .ship-main-grid {
-        display: grid;
-        grid-template-columns: 1.25fr 1fr;
-        gap: 24px;
-        align-items: start;
-        margin-bottom: 24px;
-      }
-
-      .ship-zones-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 22px;
-      }
-
-      .zone-box {
-        border: 1px solid var(--border-light);
-      }
-
-      .zone-badge {
-        display: inline-block;
-        font-size: 0.68rem;
-        font-weight: 800;
-        letter-spacing: 0.6px;
-        text-transform: uppercase;
-        padding: 4px 10px;
-        border-radius: 999px;
-        margin-bottom: 8px;
-      }
-
-      .badge-dom {
-        background: #eff6ff;
-        color: #2563eb;
-      }
-
-      .badge-int {
-        background: #f3e8ff;
-        color: #7e22ce;
-      }
-
-      html[data-theme="dark"] .badge-dom {
-        background: #1d2b40;
-        color: #93c5fd;
-      }
-
-      html[data-theme="dark"] .badge-int {
-        background: #312047;
-        color: #d8b4fe;
-      }
-
-      .zone-icon-box {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        background: var(--pill-bg);
-        border: 1px solid var(--border-light);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-      }
-
-      .rate-pill {
-        background: var(--pill-bg);
-        border: 1px solid var(--border-light);
-        padding: 5px 12px;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-
-      .zone-footer-note {
-        margin-top: 14px;
-        padding-top: 12px;
-        border-top: 1px solid var(--border-light);
-        font-size: 0.78rem;
-        color: var(--text-muted);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .check-icon {
-        color: #16a34a;
-        font-weight: 800;
-      }
-
-      /* Kalkulator Cek Estimasi Ongkir */
-      .calc-card {
-        border: 1px solid var(--border-light);
-        position: sticky;
-        top: 90px;
-      }
-
-      .calc-card h2 {
-        font-size: 1.25rem;
-        font-weight: 800;
-        margin-bottom: 4px;
-      }
-
-      .calc-sub {
-        font-size: 0.82rem;
-        color: var(--text-muted);
-        margin-bottom: 18px;
-      }
-
-      .calc-tabs {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        background: var(--pill-bg);
-        padding: 4px;
-        border-radius: 12px;
-        margin-bottom: 18px;
-        border: 1px solid var(--border-light);
-      }
-
-      .calc-tab-btn {
-        background: transparent;
-        border: none;
-        padding: 9px 12px;
-        border-radius: 9px;
-        font-family: inherit;
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: var(--text-muted);
-        cursor: pointer;
-        transition: all 0.2s ease;
-      }
-
-      .calc-tab-btn.active {
-        background: var(--bg-white);
-        color: var(--text-dark);
-        font-weight: 700;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      }
-
-      .calc-label-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 6px;
-      }
-
-      .calc-label-row label {
-        margin-bottom: 0;
-        font-size: 0.82rem;
-      }
-
-      .calc-hint {
-        font-size: 0.72rem;
-        color: var(--text-muted);
-      }
-
-      .calc-input {
-        width: 100%;
-        padding: 11px 14px;
-        border: 1.5px solid var(--border-light);
-        border-radius: 12px;
-        font-family: inherit;
-        font-size: 0.9rem;
-        font-weight: 600;
-        background: var(--theme-input);
-        color: var(--text-dark);
-      }
-
-      .calc-submit-btn {
-        width: 100%;
-        padding: 13px 20px;
-        border-radius: 12px;
-        font-size: 0.92rem;
-        margin-top: 6px;
-      }
-
-      html[data-theme="dark"] .calc-submit-btn {
-        background: #f3f4f6;
-        color: #111111;
-      }
-
-      html[data-theme="dark"] .calc-submit-btn:hover {
-        background: #ffffff;
-      }
-
-      /* Hasil Perhitungan Ongkir */
-      .calc-result {
-        margin-top: 18px;
-        padding: 16px;
-        border-radius: 14px;
-        background: var(--theme-soft, #f8fafc);
-        border: 1.5px solid var(--border-light);
-        display: none;
-        animation: fadeIn 0.25s ease;
-      }
-
-      .calc-result.show {
-        display: block;
-      }
-
-      .res-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 10px;
-        padding-bottom: 12px;
-        margin-bottom: 12px;
-        border-bottom: 1px dashed var(--border-light);
-      }
-
-      .res-route {
-        font-size: 0.78rem;
-        color: var(--text-muted);
-      }
-
-      .res-courier {
-        font-size: 0.92rem;
-        font-weight: 800;
-        margin-top: 2px;
-      }
-
-      .res-eta {
-        background: #dcfce7;
-        color: #166534;
-        font-size: 0.74rem;
-        font-weight: 700;
-        padding: 4px 10px;
-        border-radius: 999px;
-        white-space: nowrap;
-      }
-
-      html[data-theme="dark"] .res-eta {
-        background: #143622;
-        color: #86efac;
-      }
-
-      .res-price-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-      }
-
-      .res-price-label {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-      }
-
-      .res-price-val {
-        font-size: 1.35rem;
-        font-weight: 800;
-      }
-
-      .res-weight-note {
-        font-size: 0.74rem;
-        color: var(--text-muted);
-        margin-top: 6px;
-      }
-
-      /* 2 Kotak Info Paling Bawah Bersebelahan */
-      .bottom-alerts-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 22px;
-      }
-
-      .alert-flex {
-        display: flex;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .alert-flex .alert-badge {
-        flex-shrink: 0;
-        margin-bottom: 0;
-      }
-
-      @media (max-width: 960px) {
-        .courier-grid-cards {
-          grid-template-columns: repeat(3, 1fr);
-        }
-        .ship-main-grid {
-          grid-template-columns: 1fr;
-        }
-        .calc-card {
-          position: static;
-        }
-        .bottom-alerts-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 640px) {
-        .ship-hero h1 {
-          font-size: 1.75rem;
-        }
-        .courier-grid-cards {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — AFSRY 3D</title>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
   </head>
-
   <body>
+    <!-- Navbar -->
     <header class="navbar">
       <div class="nav-container">
-        <a class="brand" href="/index.html">AFSRY 3D</a>
-        <nav class="nav-links" id="navLinks">
-          <a class="nav-link" data-en="Dashboard" data-id="Dashboard" href="/index">Dashboard</a>
-          <a class="nav-link" data-en="Products" data-id="Produk" href="/produk">Produk</a>
-          <a class="nav-link" data-en="Gallery" data-id="Galeri" href="/galeri">Galeri</a>
-          <a class="nav-link active" data-en="Shipping" data-id="Pengiriman" href="/pengiriman">Pengiriman</a>
-          <a class="nav-link" data-en="Contact Us" data-id="Hubungi Kami" href="/hubungi">Hubungi Kami</a>
-        </nav>
-        <div class="nav-actions">
-          <button
-            aria-label="Switch to dark mode"
-            class="theme-toggle"
-            id="themeToggle"
-            title="Switch theme"
-            type="button"
+        <a class="brand" href="/index">
+          <img
+            src="assets/images/logo.png"
+            alt="AFSRY 3D Logo"
+            style="height: 30px; width: auto; object-fit: contain"
+          />
+          <span>AFSRY 3D</span>
+        </a>
+
+        <nav class="nav-links">
+          <a class="nav-link" href="/index" data-id="Dashboard" data-en="Dashboard">Dashboard</a>
+          <a class="nav-link" href="/produk" data-id="Produk" data-en="Products">Produk</a>
+          <a class="nav-link" href="/galeri" data-id="Galeri" data-en="Gallery">Galeri</a>
+          <a class="nav-link" href="/review" data-id="Review" data-en="Reviews">Review</a>
+          <a class="nav-link active" href="/pengiriman" data-id="Pengiriman" data-en="Shipping"
+            >Pengiriman</a
           >
-            ☾
-          </button>
-          <div class="lang-switch" id="langSwitch">
-            <span class="lang-opt active" data-lang="id">ID</span>
-            <span class="sep">/</span>
+          <a class="nav-link" href="/hubungi" data-id="Hubungi Kami" data-en="Contact Us">Hubungi Kami</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch">
+            <span class="lang-opt active" data-lang="id">ID</span> |
             <span class="lang-opt" data-lang="en">EN</span>
           </div>
 
-          <!-- Tombol Keranjang -->
-          <button
-            aria-label="Keranjang Belanja"
-            class="cart-btn"
-            id="openCartBtn"
-            title="Keranjang"
-            type="button"
-          >
-            <svg
-              fill="none"
-              height="19"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              width="19"
-            >
-              <circle cx="9" cy="21" r="1"></circle>
-              <circle cx="20" cy="21" r="1"></circle>
-              <path
-                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
-              ></path>
-            </svg>
+          <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" type="button">
+            <iconify-icon icon="mdi:weather-night" width="18"></iconify-icon>
+          </button>
+
+          <button class="cart-btn" id="openCartBtn" aria-label="Keranjang Belanja" type="button">
+            <iconify-icon icon="mdi:cart-outline" width="19"></iconify-icon>
             <span class="cart-badge" id="cartBadge">0</span>
           </button>
 
-          <!-- Tombol Login -->
-          <a
-            class="btn-primary"
-            data-en="Login"
-            data-id="Login"
-            href="/login.html"
-            id="navAuthBtn"
-            >Login</a
-          >
+          <a href="/login" id="navAuthBtn" class="btn-primary" data-id="Login" data-en="Login">Login</a>
         </div>
       </div>
     </header>
 
-    <main class="main-wrapper">
-      <section class="tab-section active" id="tab-pengiriman">
-        <div class="container">
-          <!-- Hero Header -->
-          <div class="ship-hero">
-            <div class="ship-pill-badge">
-              <span>🌐</span>
-              <span
-                data-en="Global & National Shipping Coverage"
-                data-id="Jangkauan Pengiriman Global & Nasional"
-                >Jangkauan Pengiriman Global &amp; Nasional</span
-              >
+    <!-- Main Content -->
+    <main class="container">
+      <section class="tab-section active">
+        <p class="eyebrow" data-id="LOGISTIK & EKSPEDISI" data-en="LOGISTICS & COURIERS">
+          LOGISTIK &amp; EKSPEDISI
+        </p>
+        <h1 class="page-title" data-id="Informasi Pengiriman" data-en="Shipping Information">
+          Informasi Pengiriman
+        </h1>
+        <p
+          class="page-subtitle"
+          data-id="Kami melayani pengiriman ke seluruh Indonesia dengan standar pengemasan berlapis untuk menjaga keamanan detail cetakan 3D Anda."
+          data-en="We ship across Indonesia with multi-layer packaging standards to protect the fine details of your 3D prints."
+        >
+          Kami melayani pengiriman ke seluruh Indonesia dengan standar pengemasan berlapis untuk menjaga
+          keamanan detail cetakan 3D Anda.
+        </p>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+          "
+        >
+          <!-- Zona Jabodetabek -->
+          <div class="white-box">
+            <div class="zone-header">
+              <div>
+                <h3>Zona Jabodetabek</h3>
+                <p class="zone-sub">Jakarta, Bogor, Depok, Tangerang, Bekasi</p>
+              </div>
+              <span class="mat-badge">1–2 Hari</span>
             </div>
-            <h1>
-              <span
-                data-en="Ship across Indonesia and worldwide"
-                data-id="Kirim ke seluruh Indonesia dan luar negeri"
-                >Kirim ke seluruh Indonesia dan luar negeri</span
-              >
-            </h1>
+
+            <div class="rate-item">
+              <div>
+                <strong>Instant / Same Day (GoSend / Grab)</strong>
+                <small>Tiba di hari yang sama setelah cetak selesai</small>
+              </div>
+              <strong class="price-display" data-idr="20000" data-suffix="">Rp 20.000</strong>
+            </div>
+
+            <div class="rate-item">
+              <div>
+                <strong>Reguler (JNE / J&amp;T / SiCepat)</strong>
+                <small>Estimasi 1–2 hari kerja</small>
+              </div>
+              <strong class="price-display" data-idr="10000" data-suffix="">Rp 10.000</strong>
+            </div>
+          </div>
+
+          <!-- Zona Luar Jabodetabek -->
+          <div class="white-box">
+            <div class="zone-header">
+              <div>
+                <h3>Luar Jabodetabek &amp; Nasional</h3>
+                <p class="zone-sub">Pulau Jawa, Sumatera, Kalimantan, Sulawesi &amp; Timur</p>
+              </div>
+              <span class="mat-badge">2–5 Hari</span>
+            </div>
+
+            <div class="rate-item">
+              <div>
+                <strong>Reguler Nasional</strong>
+                <small>Estimasi 2–4 hari kerja (Pulau Jawa)</small>
+              </div>
+              <strong class="price-display" data-idr="18000" data-suffix="">Rp 18.000</strong>
+            </div>
+
+            <div class="rate-item">
+              <div>
+                <strong>Kargo / Luar Pulau</strong>
+                <small>Estimasi 3–6 hari kerja (JNE JTR / SiCepat Gokil)</small>
+              </div>
+              <strong class="price-display" data-idr="35000" data-suffix="">Rp 35.000</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alur Pengiriman -->
+        <div class="white-box flow-box">
+          <p class="box-eyebrow">ALUR PENGERJAAN HINGGA PENGIRIMAN</p>
+          <div class="flow-grid">
+            <div class="flow-step">
+              <span class="step-circle">1</span>
+              <h4>Quality Check</h4>
+              <p>Pembersihan support, pemeriksaan ukuran, dan uji presisi part.</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-circle">2</span>
+              <h4>Foto Konfirmasi</h4>
+              <p>Dokumentasi foto hasil akhir dikirim via WhatsApp sebelum dikemas.</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-circle">3</span>
+              <h4>Packing Berlapis</h4>
+              <p>Bubble wrap tebal + kardus kokoh untuk mencegah benturan di jalan.</p>
+            </div>
+            <div class="flow-step">
+              <span class="step-circle">4</span>
+              <h4>Input Nomor Resi</h4>
+              <p>Nomor resi langsung muncul di menu Pesanan &amp; Lacak Resi akun Anda.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alert Box -->
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+          "
+        >
+          <div class="info-alert yellow-alert">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px">
+              <span class="alert-badge yellow-badge">!</span>
+              <h3 style="margin: 0">Garansi Kerusakan Pengiriman</h3>
+            </div>
             <p>
-              <span
-                data-en="3D printed parts are securely packed in shock-resistant packaging and ready to ship to 38 provinces and 200+ countries via trusted courier networks."
-                data-id="Hasil cetak 3D dikemas aman dalam kemasan anti-guncang dan siap dikirim ke 38 provinsi serta 200+ negara melalui jaringan ekspedisi terpercaya."
-                >Hasil cetak 3D dikemas aman dalam kemasan anti-guncang dan siap
-                dikirim ke 38 provinsi serta 200+ negara melalui jaringan
-                ekspedisi terpercaya.</span
-              >
+              Jika part patah akibat proses pengiriman ekspedisi, kami siap mencetak ulang secara
+              gratis (cukup sertakan video unboxing tanpa jeda).
             </p>
           </div>
 
-          <!-- Mitra Ekspedisi -->
-          <div class="white-box courier-banner">
-            <p class="box-eyebrow">
-              <span
-                data-en="OFFICIAL SHIPPING & COURIER PARTNERS"
-                data-id="MITRA EKSPEDISI & KURIR RESMI"
-                >MITRA EKSPEDISI &amp; KURIR RESMI</span
-              >
+          <div class="info-alert blue-alert">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px">
+              <span class="alert-badge blue-badge">
+                <iconify-icon icon="mdi:map-marker-radius-outline" width="20"></iconify-icon>
+              </span>
+              <h3 style="margin: 0">Ambil Langsung (Self-Pickup)</h3>
+            </div>
+            <p>
+              Tersedia opsi ambil langsung di workshop kami di area Jakarta Selatan tanpa biaya kirim
+              setelah konfirmasi jadwal dengan admin.
             </p>
-            <div class="courier-grid-cards">
-              <div class="courier-chip logo-jne">
-                <strong>JNE</strong> <span>EXPRESS</span>
-              </div>
-              <div class="courier-chip logo-jnt">
-                <strong>J&amp;T</strong> <span>CARGO</span>
-              </div>
-              <div class="courier-chip logo-pos">
-                <strong>POS INDONESIA</strong> <span>EMS</span>
-              </div>
-              <div class="courier-chip dhl-chip logo-dhl">
-                DHL <span>EXPRESS</span>
-              </div>
-              <div class="courier-chip logo-fedex">Fed<span>Ex</span></div>
-              <div class="courier-chip logo-aramex">aramex</div>
-            </div>
-          </div>
-
-          <!-- Grid Utama: Zona Pengiriman (Kiri) + Cek Estimasi Ongkir (Kanan) -->
-          <div class="ship-main-grid">
-            <!-- Kolom Kiri -->
-            <div class="ship-zones-stack">
-              <!-- Kartu Dalam Negeri -->
-              <div class="white-box zone-box">
-                <div class="zone-header">
-                  <div>
-                    <span
-                      class="zone-badge badge-dom"
-                      data-en="DOMESTIC"
-                      data-id="DOMESTIK"
-                      >DOMESTIK</span
-                    >
-                    <h3>
-                      <span data-en="Domestic" data-id="Dalam Negeri"
-                        >Dalam Negeri</span
-                      >
-                    </h3>
-                    <p class="zone-sub">
-                      <span
-                        data-en="Covers 38 Provinces & Cities/Regencies in Indonesia"
-                        data-id="Jangkauan 38 Provinsi & Kota/Kabupaten Indonesia"
-                        >Jangkauan 38 Provinsi &amp; Kota/Kabupaten
-                        Indonesia</span
-                      >
-                    </p>
-                  </div>
-                  <div class="zone-icon-box">📍</div>
-                </div>
-                <div class="rate-list">
-                  <div class="rate-item">
-                    <div>
-                      <strong
-                        ><span
-                          data-en="Same Day / Instant"
-                          data-id="Same Day / Instant"
-                          >Same Day / Instant</span
-                        ></strong
-                      >
-                      <small
-                        ><span
-                          data-en="Greater Jakarta only (Gojek / Grab / Lalamove)"
-                          data-id="Khusus Jabodetabek (Gojek / Grab / Lalamove)"
-                          >Khusus Jabodetabek (Gojek / Grab / Lalamove)</span
-                        ></small
-                      >
-                    </div>
-                    <span class="rate-pill"
-                      ><span data-en="3 - 6 Hours" data-id="3 - 6 Jam"
-                        >3 - 6 Jam</span
-                      ></span
-                    >
-                  </div>
-                  <div class="rate-item">
-                    <div>
-                      <strong
-                        ><span data-en="Regular" data-id="Reguler"
-                          >Reguler</span
-                        ></strong
-                      >
-                      <small
-                        ><span
-                          data-en="JNE OKE/REG, J&T EZ, SiCepat Gokil"
-                          data-id="JNE OKE/REG, J&T EZ, SiCepat Gokil"
-                          >JNE OKE/REG, J&amp;T EZ, SiCepat Gokil</span
-                        ></small
-                      >
-                    </div>
-                    <span class="rate-pill"
-                      ><span data-en="2 - 4 Days" data-id="2 - 4 Hari"
-                        >2 - 4 Hari</span
-                      ></span
-                    >
-                  </div>
-                  <div class="rate-item">
-                    <div>
-                      <strong
-                        ><span
-                          data-en="Express / NEXT DAY"
-                          data-id="Express / NEXT DAY"
-                          >Express / NEXT DAY</span
-                        ></strong
-                      >
-                      <small
-                        ><span
-                          data-en="JNE YES, Pos NextDay, J&T Super"
-                          data-id="JNE YES, Pos NextDay, J&T Super"
-                          >JNE YES, Pos NextDay, J&amp;T Super</span
-                        ></small
-                      >
-                    </div>
-                    <span class="rate-pill"
-                      ><span
-                        data-en="1 Day (Next Day)"
-                        data-id="1 Hari (Besok Sampai)"
-                        >1 Hari (Besok Sampai)</span
-                      ></span
-                    >
-                  </div>
-                </div>
-              </div>
-
-              <!-- Kartu Luar Negeri -->
-              <div class="white-box zone-box">
-                <div class="zone-header">
-                  <div>
-                    <span
-                      class="zone-badge badge-int"
-                      data-en="INTERNATIONAL"
-                      data-id="INTERNASIONAL"
-                      >INTERNASIONAL</span
-                    >
-                    <h3>
-                      <span
-                        data-en="International (Export)"
-                        data-id="Luar Negeri (Export)"
-                        >Luar Negeri (Export)</span
-                      >
-                    </h3>
-                    <p class="zone-sub">
-                      <span
-                        data-en="Ship to Singapore, Malaysia, US, Europe, Australia & 200+ Countries"
-                        data-id="Kirim ke Singapura, Malaysia, AS, Eropa, Australia & 200+ Negara"
-                        >Kirim ke Singapura, Malaysia, AS, Eropa, Australia
-                        &amp; 200+ Negara</span
-                      >
-                    </p>
-                  </div>
-                  <div class="zone-icon-box">✈️</div>
-                </div>
-                <div class="rate-list">
-                  <div class="rate-item">
-                    <div>
-                      <strong
-                        ><span
-                          data-en="International Express (Priority)"
-                          data-id="International Express (Priority)"
-                          >International Express (Priority)</span
-                        ></strong
-                      >
-                      <small
-                        ><span
-                          data-en="DHL Worldwide Express / FedEx International Priority"
-                          data-id="DHL Worldwide Express / FedEx International Priority"
-                          >DHL Worldwide Express / FedEx International
-                          Priority</span
-                        ></small
-                      >
-                    </div>
-                    <span class="rate-pill"
-                      ><span data-en="2 - 5 Days" data-id="2 - 5 Hari"
-                        >2 - 5 Hari</span
-                      ></span
-                    >
-                  </div>
-                  <div class="rate-item">
-                    <div>
-                      <strong
-                        ><span
-                          data-en="International Economy"
-                          data-id="International Economy"
-                          >International Economy</span
-                        ></strong
-                      >
-                      <small
-                        ><span
-                          data-en="Pos Indonesia EMS / RaySpeed / Aramex Economy"
-                          data-id="Pos Indonesia EMS / RaySpeed / Aramex Economy"
-                          >Pos Indonesia EMS / RaySpeed / Aramex Economy</span
-                        ></small
-                      >
-                    </div>
-                    <span class="rate-pill"
-                      ><span data-en="5 - 10 Days" data-id="5 - 10 Hari"
-                        >5 - 10 Hari</span
-                      ></span
-                    >
-                  </div>
-                </div>
-                <div class="zone-footer-note">
-                  <span class="check-icon">✓</span>
-                  <span
-                    data-en="Includes Commercial Invoice & HS Code documentation for 3D printed parts."
-                    data-id="Termasuk kelengkapan Commercial Invoice & Kode HS (Harmonized System) barang cetak 3D."
-                    >Termasuk kelengkapan <strong>Commercial Invoice</strong> &amp;
-                    Kode HS (Harmonized System) barang cetak 3D.</span
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- Kolom Kanan: Kalkulator Cek Estimasi Ongkir -->
-            <div class="white-box calc-card">
-              <h2>
-                <span
-                  data-en="Shipping Cost Estimator"
-                  data-id="Cek Estimasi Ongkir"
-                  >Cek Estimasi Ongkir</span
-                >
-              </h2>
-              <p class="calc-sub">
-                <span
-                  data-en="Calculate estimated shipping costs based on weight & destination."
-                  data-id="Hitung perkiraan biaya pengiriman berdasarkan berat & tujuan."
-                  >Hitung perkiraan biaya pengiriman berdasarkan berat &amp;
-                  tujuan.</span
-                >
-              </p>
-
-              <!-- Switch Tab Dalam Negeri / Luar Negeri -->
-              <div class="calc-tabs" role="tablist">
-                <button
-                  class="calc-tab-btn active"
-                  data-zone="domestic"
-                  id="tabDomestic"
-                  type="button"
-                >
-                  <span data-en="Domestic" data-id="Dalam Negeri"
-                    >Dalam Negeri</span
-                  >
-                </button>
-                <button
-                  class="calc-tab-btn"
-                  data-zone="international"
-                  id="tabInternational"
-                  type="button"
-                >
-                  <span data-en="International" data-id="Luar Negeri"
-                    >Luar Negeri</span
-                  >
-                </button>
-              </div>
-
-              <form id="shippingCalcForm">
-                <!-- Tujuan -->
-                <div class="form-group">
-                  <div class="calc-label-row">
-                    <label for="destSelect" id="destLabel"
-                      ><span
-                        data-en="Destination Area"
-                        data-id="Wilayah Tujuan"
-                        >Wilayah Tujuan</span
-                      ></label
-                    >
-                  </div>
-                  <select class="calc-input" id="destSelect"></select>
-                </div>
-
-                <!-- Ekspedisi -->
-                <div class="form-group">
-                  <div class="calc-label-row">
-                    <label for="courierSelect"
-                      ><span
-                        data-en="Courier Service"
-                        data-id="Pilihan Ekspedisi"
-                        >Pilihan Ekspedisi</span
-                      ></label
-                    >
-                  </div>
-                  <select class="calc-input" id="courierSelect"></select>
-                </div>
-
-                <!-- Berat Paket -->
-                <div class="form-group">
-                  <div class="calc-label-row">
-                    <label for="weightInput"
-                      ><span
-                        data-en="Package Weight (kg)"
-                        data-id="Berat Paket (kg)"
-                        >Berat Paket (kg)</span
-                      ></label
-                    >
-                    <span
-                      class="calc-hint"
-                      data-en="Includes Box & Bubble Wrap"
-                      data-id="Termasuk Dus & Bubble Wrap"
-                      >Termasuk Dus &amp; Bubble Wrap</span
-                    >
-                  </div>
-                  <input
-                    class="calc-input"
-                    id="weightInput"
-                    min="0.1"
-                    required
-                    step="0.1"
-                    type="number"
-                    value="0.5"
-                  />
-                </div>
-
-                <button
-                  class="btn-primary calc-submit-btn"
-                  id="btnHitungOngkir"
-                  type="submit"
-                >
-                  <span
-                    data-en="Calculate Shipping"
-                    data-id="Hitung Ongkir"
-                    >Hitung Ongkir</span
-                  >
-                </button>
-              </form>
-
-              <!-- Kotak Hasil Estimasi -->
-              <div class="calc-result" id="calcResultBox">
-                <div class="res-top">
-                  <div>
-                    <div class="res-route" id="resRouteText">
-                      Workshop AFSRY 3D → Jabodetabek
-                    </div>
-                    <div class="res-courier" id="resCourierText">
-                      JNE Express (Reguler)
-                    </div>
-                  </div>
-                  <span class="res-eta" id="resEtaText">1 - 2 Hari</span>
-                </div>
-                <div class="res-price-row">
-                  <span
-                    class="res-price-label"
-                    data-en="Estimated Cost"
-                    data-id="Estimasi Biaya"
-                    >Estimasi Biaya</span
-                  >
-                  <span class="res-price-val" id="resPriceText">Rp 10.000</span>
-                </div>
-                <div class="res-weight-note" id="resWeightNote">
-                  Berat terhitung: 1 kg (dari input 0.5 kg + kemasan aman)
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ALUR PENGIRIMAN -->
-          <div class="white-box flow-box">
-            <p class="eyebrow">
-              <span data-en="SHIPPING PROCESS" data-id="ALUR PENGIRIMAN"
-                >ALUR PENGIRIMAN</span
-              >
-            </p>
-            <div class="flow-grid">
-              <div class="flow-step">
-                <span class="step-circle">1</span>
-                <h4>
-                  <span
-                    data-en="Upload &amp; Confirmation"
-                    data-id="Upload dan Konfirmasi"
-                    >Upload dan Konfirmasi</span
-                  >
-                </h4>
-                <p>
-                  <span
-                    data-en="Send your STL/OBJ file. We will confirm the weight, material, and shipping options."
-                    data-id="Kirim file STL/OBJ. Kami mengonfirmasi berat, material &amp; pilihan ongkir."
-                    >Kirim file STL/OBJ. Kami mengonfirmasi berat, material
-                    &amp; pilihan ongkir.</span
-                  >
-                </p>
-              </div>
-              <div class="flow-step">
-                <span class="step-circle">2</span>
-                <h4>
-                  <span
-                    data-en="Printing &amp; Quality Control"
-                    data-id="Cetak dan Kontrol Mutu"
-                    >Cetak dan Kontrol Mutu</span
-                  >
-                </h4>
-                <p>
-                  <span
-                    data-en="The 3D model is printed, post-processed, and strength-tested before packaging."
-                    data-id="Model 3D dicetak, dipost-processing, dan diuji kekuatan sebelum dikemas."
-                    >Model 3D dicetak, dipost-processing, dan diuji kekuatan
-                    sebelum dikemas.</span
-                  >
-                </p>
-              </div>
-              <div class="flow-step">
-                <span class="step-circle">3</span>
-                <h4>
-                  <span
-                    data-en="Pack in a Safe-3D Box"
-                    data-id="Kemas Safe-3D Box"
-                    >Kemas Safe-3D Box</span
-                  >
-                </h4>
-                <p>
-                  <span
-                    data-en="Wrapped in multiple layers of bubble wrap and a thick, shock-resistant rigid box."
-                    data-id="Dilapisi bubble wrap berlapis &amp; kotak rigid tebal anti-guncang."
-                    >Dilapisi bubble wrap berlapis &amp; kotak rigid tebal
-                    anti-guncang.</span
-                  >
-                </p>
-              </div>
-              <div class="flow-step">
-                <span class="step-circle">4</span>
-                <h4>
-                  <span data-en="Ship &amp; Track" data-id="Kirim dan Lacak"
-                    >Kirim dan Lacak</span
-                  >
-                </h4>
-                <p>
-                  <span
-                    data-en="The tracking number is sent automatically via WhatsApp/email for 24/7 tracking."
-                    data-id="Nomor resi otomatis dikirim via WhatsApp/Email untuk dipantau 24/7."
-                    >Nomor resi otomatis dikirim via WhatsApp/Email untuk
-                    dipantau 24/7.</span
-                  >
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2 Kotak Info Paling Bawah -->
-          <div class="bottom-alerts-grid">
-            <div class="info-alert yellow-alert alert-flex">
-              <div class="alert-badge yellow-badge">i</div>
-              <div>
-                <h3>
-                  <span
-                    data-en="Customs & Import Tax Notes"
-                    data-id="Catatan Bea Cukai (Customs & Import Tax)"
-                    >Catatan Bea Cukai (Customs &amp; Import Tax)</span
-                  >
-                </h3>
-                <p>
-                  <span
-                    data-en="International shipments (exports) may be subject to import duties and taxes according to destination country regulations. We provide official HS code certification to simplify customs clearance at no extra charge."
-                    data-id="Pengiriman antarnegara (ekspor) dapat dikenakan bea masuk dan pajak impor sesuai regulasi negara tujuan. Kami menyediakan sertifikasi kode HS resmi untuk mempermudah clearance bea cukai tanpa hambatan."
-                    >Pengiriman antarnegara (ekspor) dapat dikenakan bea masuk
-                    dan pajak impor sesuai regulasi negara tujuan. Kami
-                    menyediakan sertifikasi kode HS resmi untuk mempermudah
-                    clearance bea cukai tanpa hambatan.</span
-                  >
-                </p>
-              </div>
-            </div>
-
-            <div class="info-alert blue-alert alert-flex">
-              <div class="alert-badge blue-badge">🛡️</div>
-              <div>
-                <h3>
-                  <span
-                    data-en="100% Shipping Guarantee & Insurance"
-                    data-id="Garansi & Asuransi Pengiriman 100%"
-                    >Garansi &amp; Asuransi Pengiriman 100%</span
-                  >
-                </h3>
-                <p>
-                  <span
-                    data-en="All valuable items or fragile 3D models are fully insured. If an item breaks or is damaged in transit due to courier error, we will reprint it"
-                    data-id="Semua barang berharga atau model 3D yang rentan rusak dijamin asuransi penuh. Jika barang patah/rusak dalam perjalanan karena kesalahan kurir, kami cetak ulang secara"
-                    >Semua barang berharga atau model 3D yang rentan rusak
-                    dijamin asuransi penuh. Jika barang patah/rusak dalam
-                    perjalanan karena kesalahan kurir, kami cetak ulang
-                    secara</span
-                  >
-                  <strong
-                    ><span data-en="FREE" data-id="GRATIS">GRATIS</span></strong
-                  >.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER: KONVERSI MATA UANG & COPYRIGHT -->
+    <!-- Keranjang Belanja Drawer -->
+    <div class="cart-backdrop" id="cartBackdrop">
+      <div class="cart-drawer">
+        <div class="cart-header">
+          <h3 data-id="Keranjang Belanja" data-en="Shopping Cart">Keranjang Belanja</h3>
+          <button class="close-modal" id="closeCartBtn" type="button">
+            <iconify-icon icon="mdi:close"></iconify-icon>
+          </button>
+        </div>
+
+        <div class="cart-items" id="cartItemsContainer"></div>
+
+        <div class="cart-footer">
+          <div class="form-group">
+            <label for="checkoutCustomerName" data-id="Nama Pemesan" data-en="Customer Name"
+              >Nama Pemesan</label
+            >
+            <input type="text" id="checkoutCustomerName" placeholder="Masukkan nama Anda" />
+          </div>
+          <div class="cart-total-row">
+            <span data-id="Total Estimasi:" data-en="Estimated Total:">Total Estimasi:</span>
+            <strong id="cartTotalPrice">Rp 0</strong>
+          </div>
+          <button
+            type="button"
+            class="btn-primary full-btn"
+            id="checkoutWaBtn"
+            data-id="Checkout via WhatsApp"
+            data-en="Checkout via WhatsApp"
+          >
+            Checkout via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-container">
-        <p class="footer-copy">
-          &copy; 2026 <strong>AFSRY 3D</strong>.
-          <span
-            data-en="All rights reserved."
-            data-id="Hak cipta dilindungi undang-undang."
-            >Hak cipta dilindungi undang-undang.</span
-          >
-        </p>
+        <p class="footer-copy">&copy; 2026 AFSRY 3D — Jasa 3D Printing &amp; Modeling.</p>
         <div class="currency-converter">
-          <label
-            for="currencySelect"
-            data-en="Currency:"
-            data-id="Mata Uang:"
-            >Mata Uang:</label
-          >
-          <select id="currencySelect" aria-label="Pilih Mata Uang">
+          <label for="currencySelect" data-id="Mata Uang:" data-en="Currency:">Mata Uang:</label>
+          <select id="currencySelect">
             <option value="IDR">IDR (Rp)</option>
             <option value="USD">USD ($)</option>
           </select>
@@ -1020,190 +245,8 @@
       </div>
     </footer>
 
-    <!-- DRAWER KERANJANG BELANJA -->
-    <div class="cart-backdrop" id="cartBackdrop">
-      <aside class="cart-drawer" aria-label="Keranjang Belanja">
-        <div class="cart-header">
-          <h3 data-en="Shopping Cart" data-id="Keranjang Belanja">
-            Keranjang Belanja
-          </h3>
-          <button class="close-modal" id="closeCartBtn" type="button">
-            &times;
-          </button>
-        </div>
-
-        <div class="cart-items" id="cartItemsContainer"></div>
-
-        <div class="cart-footer">
-          <div class="cart-total-row">
-            <span data-en="Estimated Total:" data-id="Total Estimasi:"
-              >Total Estimasi:</span
-            >
-            <strong id="cartTotalPrice">Rp 0</strong>
-          </div>
-          <div class="form-group" style="margin-bottom: 10px">
-            <input
-              id="checkoutCustomerName"
-              placeholder="Nama Pemesan (wajib diisi)"
-              type="text"
-            />
-          </div>
-          <button
-            class="btn-primary full-btn"
-            id="checkoutWaBtn"
-            type="button"
-          >
-            Checkout via WhatsApp
-          </button>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Supabase SDK & Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/js/script.js"></script>
-    <script src="assets/js/cart-currency.js"></script>
-    <script>
-      (function () {
-        const USD_RATE = 16000;
-        const shippingData = {
-          domestic: {
-            labelId: "Wilayah Tujuan",
-            labelEn: "Destination Area",
-            destinations: [
-              { id: "jabodetabek", name: "Jabodetabek", baseRate: 10000, etaBase: "1 - 2 Hari" },
-              { id: "jawa", name: "Pulau Jawa", baseRate: 18000, etaBase: "2 - 3 Hari" },
-              { id: "kalimantan", name: "Kalimantan", baseRate: 42000, etaBase: "3 - 5 Hari" },
-              { id: "sulawesi", name: "Sulawesi", baseRate: 44000, etaBase: "3 - 6 Hari" },
-              { id: "papua", name: "Papua", baseRate: 78000, etaBase: "5 - 8 Hari" }
-            ],
-            couriers: [
-              { id: "jne_reg", name: "JNE Express (Reguler)", multiplier: 1.0, etaOverride: null },
-              { id: "jne_yes", name: "JNE YES (Next Day)", multiplier: 1.8, etaOverride: "1 Hari (Besok Sampai)" },
-              { id: "jnt_ez", name: "J&T Express / Cargo", multiplier: 0.95, etaOverride: null },
-              { id: "sicepat", name: "SiCepat BEST / Gokil", multiplier: 1.05, etaOverride: null },
-              { id: "pos_next", name: "Pos Indonesia NextDay", multiplier: 1.4, etaOverride: "1 - 2 Hari" },
-              { id: "instant", name: "Gojek / Grab / Lalamove (Jabodetabek)", multiplier: 2.5, etaOverride: "3 - 6 Jam" }
-            ]
-          },
-          international: {
-            labelId: "Negara / Wilayah Tujuan",
-            labelEn: "Destination Country / Region",
-            destinations: [
-              { id: "my", name: "Malaysia", baseRate: 210000, etaBase: "2 - 5 Hari" },
-              { id: "sg", name: "Singapura", baseRate: 195000, etaBase: "2 - 4 Hari" },
-              { id: "us", name: "Amerika Serikat", baseRate: 530000, etaBase: "4 - 8 Hari" },
-              { id: "au", name: "Australia", baseRate: 410000, etaBase: "4 - 7 Hari" },
-              { id: "eu", name: "Eropa", baseRate: 495000, etaBase: "4 - 8 Hari" }
-            ],
-            couriers: [
-              { id: "dhl", name: "DHL Worldwide Express (Priority)", multiplier: 1.25, etaOverride: "2 - 5 Hari" },
-              { id: "fedex", name: "FedEx International Priority", multiplier: 1.2, etaOverride: "2 - 5 Hari" },
-              { id: "pos_ems", name: "Pos Indonesia EMS", multiplier: 0.85, etaOverride: "5 - 10 Hari" },
-              { id: "aramex", name: "Aramex Economy / RaySpeed", multiplier: 0.9, etaOverride: "5 - 9 Hari" }
-            ]
-          }
-        };
-
-        let currentZone = "domestic";
-        let lastCalculatedIdr = null;
-
-        const tabDomestic = document.getElementById("tabDomestic");
-        const tabInternational = document.getElementById("tabInternational");
-        const destLabel = document.getElementById("destLabel");
-        const destSelect = document.getElementById("destSelect");
-        const courierSelect = document.getElementById("courierSelect");
-        const weightInput = document.getElementById("weightInput");
-        const calcForm = document.getElementById("shippingCalcForm");
-        const calcResultBox = document.getElementById("calcResultBox");
-        const currencySelect = document.getElementById("currencySelect");
-
-        const resRouteText = document.getElementById("resRouteText");
-        const resCourierText = document.getElementById("resCourierText");
-        const resEtaText = document.getElementById("resEtaText");
-        const resPriceText = document.getElementById("resPriceText");
-        const resWeightNote = document.getElementById("resWeightNote");
-
-        function getActiveLang() {
-          const activeOpt = document.querySelector(".lang-opt.active");
-          return activeOpt ? activeOpt.getAttribute("data-lang") : "id";
-        }
-
-        function formatShippingMoney(angkaIdr) {
-          const curr = localStorage.getItem("afsry_currency") || "IDR";
-          if (curr === "USD") {
-            return "$" + (angkaIdr / USD_RATE).toFixed(2);
-          }
-          return "Rp " + Math.round(angkaIdr).toLocaleString("id-ID");
-        }
-
-        function populateDropdowns(zone) {
-          const data = shippingData[zone];
-          const lang = getActiveLang();
-
-          destLabel.innerHTML = `<span data-en="${data.labelEn}" data-id="${data.labelId}">${
-            lang === "en" ? data.labelEn : data.labelId
-          }</span>`;
-
-          destSelect.innerHTML = data.destinations
-            .map((d) => `<option value="${d.id}">${d.name}</option>`)
-            .join("");
-
-          courierSelect.innerHTML = data.couriers
-            .map((c) => `<option value="${c.id}">${c.name}</option>`)
-            .join("");
-
-          calcResultBox.classList.remove("show");
-          lastCalculatedIdr = null;
-        }
-
-        function switchZone(zone) {
-          currentZone = zone;
-          tabDomestic.classList.toggle("active", zone === "domestic");
-          tabInternational.classList.toggle("active", zone === "international");
-          populateDropdowns(zone);
-        }
-
-        tabDomestic.addEventListener("click", () => switchZone("domestic"));
-        tabInternational.addEventListener("click", () => switchZone("international"));
-
-        if (currencySelect) {
-          currencySelect.addEventListener("change", () => {
-            if (lastCalculatedIdr !== null) {
-              resPriceText.textContent = formatShippingMoney(lastCalculatedIdr);
-            }
-          });
-        }
-
-        calcForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-
-          const data = shippingData[currentZone];
-          const destObj = data.destinations.find((d) => d.id === destSelect.value);
-          const courierObj = data.couriers.find((c) => c.id === courierSelect.value);
-
-          let rawWeight = parseFloat(weightInput.value);
-          if (isNaN(rawWeight) || rawWeight <= 0) {
-            rawWeight = 0.5;
-            weightInput.value = "0.5";
-          }
-
-          const billedWeight = Math.max(1, Math.ceil(rawWeight));
-          const totalCost = destObj.baseRate * courierObj.multiplier * billedWeight;
-          const eta = courierObj.etaOverride || destObj.etaBase;
-
-          lastCalculatedIdr = totalCost;
-          resRouteText.textContent = `Workshop AFSRY 3D → ${destObj.name}`;
-          resCourierText.textContent = courierObj.name;
-          resEtaText.textContent = eta;
-          resPriceText.textContent = formatShippingMoney(totalCost);
-          resWeightNote.textContent = `Berat terhitung: ${billedWeight} kg (dari input ${rawWeight} kg + kemasan aman)`;
-
-          calcResultBox.classList.add("show");
-        });
-
-        populateDropdowns("domestic");
-      })();
-    </script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/cart-auth.js"></script>
   </body>
 </html>

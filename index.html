@@ -1,473 +1,362 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <link rel="icon" href="assets/images/LOGO.png" type="image/png" />
-    <title>AFSRY 3D — Jasa 3D Printing &amp; Modeling</title>
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link href="assets/css/style.css" rel="stylesheet" />
-    <link href="assets/css/mpa-tambahan.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — AFSRY 3D</title>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
   </head>
-
   <body>
-    <!-- LOGO INTRO SPLASH SCREEN -->
+    <!-- Logo Intro Splash -->
     <div id="logoIntroScreen" aria-hidden="true">
       <div class="logo-intro-box">
-        <img src="assets/images/LOGO.png" alt="Logo AFSRY 3D" class="logo-intro-img" />
-        <div class="logo-intro-text">AFSRY 3D</div>
+        <img src="assets/images/logo.png" alt="AFSRY 3D" class="logo-intro-img" />
+        <span class="logo-intro-text">AFSRY 3D</span>
         <div class="logo-intro-line"></div>
       </div>
     </div>
+
+    <!-- Navbar -->
     <header class="navbar">
       <div class="nav-container">
-        <a class="brand" href="/index">AFSRY 3D</a>
-        <nav class="nav-links" id="navLinks">
-          <a
-            class="nav-link active"
-            data-en="Dashboard"
-            data-id="Dashboard"
-            href="/index"
-            >Dashboard</a
-          >
-          <a
-            class="nav-link"
-            data-en="Products"
-            data-id="Produk"
-            href="/produk"
-            >Produk</a
-          >
-          <a
-            class="nav-link"
-            data-en="Gallery"
-            data-id="Galeri"
-            href="/galeri"
-            >Galeri</a
-          >
-          <a
-            class="nav-link"
-            data-en="Shipping"
-            data-id="Pengiriman"
-            href="/pengiriman"
-            >Pengiriman</a
-          >
-          <a
-            class="nav-link"
-            data-en="Contact Us"
-            data-id="Hubungi Kami"
-            href="/hubungi"
-            >Hubungi Kami</a
-          >
+        <a class="brand" href="/index">
+          <img
+            src="assets/images/logo.png"
+            alt="AFSRY 3D Logo"
+            style="height: 30px; width: auto; object-fit: contain"
+          />
+          <span>AFSRY 3D</span>
+        </a>
+
+        <nav class="nav-links">
+          <a class="nav-link active" href="/index" data-id="Dashboard" data-en="Dashboard">Dashboard</a>
+          <a class="nav-link" href="/produk" data-id="Produk" data-en="Products">Produk</a>
+          <a class="nav-link" href="/galeri" data-id="Galeri" data-en="Gallery">Galeri</a>
+          <a class="nav-link" href="/review" data-id="Review" data-en="Reviews">Review</a>
+          <a class="nav-link" href="/pengiriman" data-id="Pengiriman" data-en="Shipping">Pengiriman</a>
+          <a class="nav-link" href="/hubungi" data-id="Hubungi Kami" data-en="Contact Us">Hubungi Kami</a>
         </nav>
+
         <div class="nav-actions">
-          <button
-            aria-label="Switch to dark mode"
-            class="theme-toggle"
-            id="themeToggle"
-            title="Switch theme"
-            type="button"
-          >
-            ☾
-          </button>
-          <div class="lang-switch" id="langSwitch">
-            <span class="lang-opt active" data-lang="id">ID</span>
-            <span class="sep">/</span>
+          <div class="lang-switch">
+            <span class="lang-opt active" data-lang="id">ID</span> |
             <span class="lang-opt" data-lang="en">EN</span>
           </div>
 
-          <!-- Tombol Keranjang -->
-          <button
-            aria-label="Keranjang Belanja"
-            class="cart-btn"
-            id="openCartBtn"
-            title="Keranjang"
-            type="button"
-          >
-            <svg
-              fill="none"
-              height="19"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              width="19"
-            >
-              <circle cx="9" cy="21" r="1"></circle>
-              <circle cx="20" cy="21" r="1"></circle>
-              <path
-                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
-              ></path>
-            </svg>
+          <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" type="button">
+            <iconify-icon icon="mdi:weather-night" width="18"></iconify-icon>
+          </button>
+
+          <button class="cart-btn" id="openCartBtn" aria-label="Keranjang Belanja" type="button">
+            <iconify-icon icon="mdi:cart-outline" width="19"></iconify-icon>
             <span class="cart-badge" id="cartBadge">0</span>
           </button>
 
-          <a
-            class="btn-primary"
-            data-en="Login"
-            data-id="Login"
-            href="/login"
-            id="navAuthBtn"
-            >Login</a
-          >
+          <a href="/login" id="navAuthBtn" class="btn-primary" data-id="Login" data-en="Login">Login</a>
         </div>
       </div>
     </header>
 
-    <main class="main-wrapper">
-      <!-- 1. HERO SECTION PENGENALAN WEBSITE -->
+    <!-- Main Content -->
+    <main class="container">
       <section class="home-hero">
-        <div class="container home-hero-grid">
+        <div class="home-hero-grid">
           <div class="home-hero-text">
             <span
               class="hero-pill"
-              data-en="3D PRINTING &amp; MODELING PLATFORM"
-              data-id="PLATFORM JASA 3D PRINTING &amp; MODELING"
-              >PLATFORM JASA 3D PRINTING &amp; MODELING</span
+              data-id="JASA 3D PRINTING & MODELING CUSTOM"
+              data-en="CUSTOM 3D PRINTING & MODELING SERVICE"
+              >JASA 3D PRINTING & MODELING CUSTOM</span
             >
             <h1
               class="home-hero-title"
-              data-en="Turn your 3D designs into real, high-precision objects."
-              data-id="Wujudkan desain 3D kamu jadi produk nyata yang presisi."
+              data-id="Wujudkan Desain 3D Jadi Nyata & Presisi"
+              data-en="Turn Your 3D Designs Into Reality & Precision"
             >
-              Wujudkan desain 3D kamu jadi produk nyata yang presisi.
+              Wujudkan Desain 3D Jadi Nyata & Presisi
             </h1>
             <p
               class="home-hero-desc"
-              data-en="AFSRY 3D is a digital 3D printing service platform built for students, makers, engineers, and collectors. Calculate costs per gram, upload your 3D files, and monitor print progress online."
-              data-id="AFSRY 3D adalah platform layanan cetak 3D custom untuk mahasiswa, engineer, desainer, hingga kolektor. Hitung estimasi biaya per gram, unggah file desain 3D, dan pantau progres cetak secara online."
+              data-id="Dari prototipe teknik, suku cadang pengganti, hingga figur miniatur detail tinggi. Unggah file STL/OBJ kamu dan dapatkan estimasi biaya instan hanya dalam hitungan detik."
+              data-en="From engineering prototypes and replacement spare parts to high-detail miniature figures. Upload your STL/OBJ file and get an instant cost estimate in seconds."
             >
-              AFSRY 3D adalah platform layanan cetak 3D custom untuk mahasiswa,
-              engineer, desainer, hingga kolektor. Hitung estimasi biaya per
-              gram, unggah file desain 3D, dan pantau progres cetak secara
-              online.
+              Dari prototipe teknik, suku cadang pengganti, hingga figur miniatur detail tinggi. Unggah file
+              STL/OBJ kamu dan dapatkan estimasi biaya instan hanya dalam hitungan detik.
             </p>
             <div class="home-hero-btns">
               <a
-                class="btn-primary home-cta-main"
-                data-en="Explore Products &amp; Order"
-                data-id="Lihat Produk &amp; Mulai Pesan"
                 href="/produk"
-                >Lihat Produk &amp; Mulai Pesan &rarr;</a
+                class="btn-primary home-cta-main"
+                data-id="Lihat Katalog Material & Harga"
+                data-en="View Material & Price Catalog"
               >
+                Lihat Katalog Material & Harga
+              </a>
               <a
-                class="btn-outline home-cta-sec"
-                data-en="View Print Gallery"
-                data-id="Lihat Galeri Hasil Cetak"
                 href="/galeri"
-                >Lihat Galeri Hasil Cetak</a
+                class="btn-outline home-cta-sec"
+                data-id="Jelajahi Galeri Karya"
+                data-en="Explore Portfolio Gallery"
               >
+                Jelajahi Galeri Karya
+              </a>
             </div>
           </div>
 
-          <!-- RINGKASAN KAPABILITAS STUDIO -->
           <div class="home-stats-card">
             <div class="stat-item">
-              <span class="stat-number">4 Bahan</span>
-              <span
-                class="stat-label"
-                data-en="PLA, PETG, ABS &amp; Photopolymer Resin"
-                data-id="PLA, PETG, ABS &amp; Resin Fotopolimer"
-                >PLA, PETG, ABS &amp; Resin Fotopolimer</span
+              <span class="stat-number">4 Material</span>
+              <span class="stat-label" data-id="PLA, PETG, ABS & Resin" data-en="PLA, PETG, ABS & Resin"
+                >PLA, PETG, ABS & Resin</span
               >
             </div>
             <div class="stat-item">
-              <span class="stat-number">0.05mm</span>
-              <span
-                class="stat-label"
-                data-en="High-precision layer resolution"
-                data-id="Resolusi lapisan presisi tinggi"
-                >Resolusi lapisan presisi tinggi</span
+              <span class="stat-number">0.05 mm</span>
+              <span class="stat-label" data-id="Akurasi Detail Layer Tinggi" data-en="High Layer Detail Accuracy"
+                >Akurasi Detail Layer Tinggi</span
               >
             </div>
             <div class="stat-item">
-              <span class="stat-number">Rp 1.500</span>
-              <span
-                class="stat-label"
-                data-en="Transparent pricing starting per gram"
-                data-id="Tarif transparan mulai per gram"
-                >Tarif transparan mulai per gram</span
+              <span class="stat-number">2–4 Hari</span>
+              <span class="stat-label" data-id="Rata-Rata Pengerjaan Cepat" data-en="Fast Average Turnaround"
+                >Rata-Rata Pengerjaan Cepat</span
               >
             </div>
             <div class="stat-item">
-              <span class="stat-number">STL / OBJ</span>
+              <span class="stat-number">100%</span>
               <span
                 class="stat-label"
-                data-en="Direct 3D model file attachment"
-                data-id="Mendukung file model .STL / .OBJ / .STEP"
-                >Mendukung file model .STL / .OBJ / .STEP</span
+                data-id="Konsultasi Gratis Sebelum Cetak"
+                data-en="Free Pre-Print Consultation"
+                >Konsultasi Gratis Sebelum Cetak</span
               >
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. PENGENALAN SELURUH FITUR WEBSITE -->
       <section class="home-features-section">
-        <div class="container">
-          <p class="eyebrow" data-en="WEBSITE FEATURES" data-id="FITUR WEBSITE">
-            FITUR WEBSITE
-          </p>
-          <h2
-            class="section-heading-md"
-            data-en="Complete features to simplify your 3D printing order"
-            data-id="Fitur lengkap untuk mempermudah pesanan cetak 3D kamu"
-          >
-            Fitur lengkap untuk mempermudah pesanan cetak 3D kamu
-          </h2>
+        <p class="eyebrow" data-id="KENAPA MEMILIH KAMI" data-en="WHY CHOOSE US">KENAPA MEMILIH KAMI</p>
+        <h2
+          class="section-heading-md"
+          data-id="Solusi Cetak 3D Lengkap untuk Setiap Kebutuhan"
+          data-en="Complete 3D Printing Solutions for Every Need"
+        >
+          Solusi Cetak 3D Lengkap untuk Setiap Kebutuhan
+        </h2>
 
-          <div class="features-grid">
-            <div class="feature-card">
-              <div class="feature-icon">🧱</div>
-              <h3
-                data-en="Detailed Material Catalog"
-                data-id="Katalog Spesifikasi Material Lengkap"
-              >
-                Katalog Spesifikasi Material Lengkap
-              </h3>
-              <p
-                data-en="Compare descriptions, pros, cons, and recommended uses for PLA, PETG, ABS, and Resin before ordering."
-                data-id="Pelajari deskripsi, keunggulan, kekurangan, dan rekomendasi penggunaan bahan PLA, PETG, ABS, serta Resin sebelum memesan."
-              >
-                Pelajari deskripsi, keunggulan, kekurangan, dan rekomendasi
-                penggunaan bahan PLA, PETG, ABS, serta Resin sebelum memesan.
-              </p>
-            </div>
-
-            <div class="feature-card">
-              <div class="feature-icon">🧮</div>
-              <h3
-                data-en="Automatic Cost &amp; Weight Estimator"
-                data-id="Kalkulator Estimasi Berat &amp; Harga"
-              >
-                Kalkulator Estimasi Berat &amp; Harga
-              </h3>
-              <p
-                data-en="Get instant weight and price calculations based on material rate, object size preset, and order quantity."
-                data-id="Hitung perkiraan total berat gram dan biaya cetak secara otomatis sesuai pilihan bahan, ukuran, dan jumlah pcs."
-              >
-                Hitung perkiraan total berat gram dan biaya cetak secara
-                otomatis sesuai pilihan bahan, ukuran, dan jumlah pcs.
-              </p>
-            </div>
-
-            <div class="feature-card">
-              <div class="feature-icon">🛒</div>
-              <h3
-                data-en="Multi-Item Cart &amp; WhatsApp Checkout"
-                data-id="Keranjang Multi-Item &amp; Checkout WA"
-              >
-                Keranjang Multi-Item &amp; Checkout WA
-              </h3>
-              <p
-                data-en="Add multiple 3D models with different materials and notes into one cart, then send a structured order directly to Admin WhatsApp."
-                data-id="Gabungkan beberapa model 3D dengan bahan dan catatan berbeda dalam satu keranjang lalu kirim rincian otomatis ke WhatsApp Admin."
-              >
-                Gabungkan beberapa model 3D dengan bahan dan catatan berbeda
-                dalam satu keranjang lalu kirim rincian otomatis ke WhatsApp
-                Admin.
-              </p>
-            </div>
-
-            <div class="feature-card">
-              <div class="feature-icon">📦</div>
-              <h3
-                data-en="Account &amp; Real-Time Order Tracking"
-                data-id="Akun Pelanggan &amp; Pantau Status Live"
-              >
-                Akun Pelanggan &amp; Pantau Status Live
-              </h3>
-              <p
-                data-en="Register and log in to track your order status in real time—from Waiting Confirmation, Printing, to Completed."
-                data-id="Daftar dan login untuk memantau status pesananmu secara real-time mulai dari Menunggu Konfirmasi, Sedang Dicetak, hingga Selesai."
-              >
-                Daftar dan login untuk memantau status pesananmu secara
-                real-time mulai dari Menunggu Konfirmasi, Sedang Dicetak, hingga
-                Selesai.
-              </p>
-            </div>
-
-            <div class="feature-card">
-              <div class="feature-icon">💱</div>
-              <h3
-                data-en="IDR &amp; USD Currency Converter"
-                data-id="Konversi Mata Uang IDR &amp; USD"
-              >
-                Konversi Mata Uang IDR &amp; USD
-              </h3>
-              <p
-                data-en="Switch prices across the entire website seamlessly between Indonesian Rupiah (IDR) and US Dollar (USD)."
-                data-id="Ubah seluruh tampilan harga di katalog, kalkulator, dan keranjang antara Rupiah (IDR) dan Dolar (USD) kapan saja."
-              >
-                Ubah seluruh tampilan harga di katalog, kalkulator, dan
-                keranjang antara Rupiah (IDR) dan Dolar (USD) kapan saja.
-              </p>
-            </div>
-
-            <div class="feature-card">
-              <div class="feature-icon">🌗</div>
-              <h3
-                data-en="Bilingual ID/EN &amp; Dark Mode"
-                data-id="Dwi-Bahasa (ID/EN) &amp; Mode Gelap"
-              >
-                Dwi-Bahasa (ID/EN) &amp; Mode Gelap
-              </h3>
-              <p
-                data-en="Enjoy comfortable browsing with instant Indonesian/English language switching and Light/Dark theme support."
-                data-id="Nyaman digunakan siang maupun malam dengan pilihan bahasa Indonesia/Inggris serta tema Terang dan Gelap."
-              >
-                Nyaman digunakan siang maupun malam dengan pilihan bahasa
-                Indonesia/Inggris serta tema Terang dan Gelap.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. ALUR CARA PEMESANAN -->
-      <section class="home-steps-section">
-        <div class="container">
-          <p class="eyebrow" data-en="HOW IT WORKS" data-id="ALUR PEMESANAN">
-            ALUR PEMESANAN
-          </p>
-          <h2
-            class="section-heading-md"
-            data-en="4 simple steps from 3D file to finished print"
-            data-id="4 langkah mudah mulai dari file 3D hingga barang jadi"
-          >
-            4 langkah mudah mulai dari file 3D hingga barang jadi
-          </h2>
-
-          <div class="steps-grid">
-            <div class="step-card">
-              <div class="step-num">01</div>
-              <h3
-                data-en="Compare &amp; Pick Material"
-                data-id="Pilih Material di Produk"
-              >
-                Pilih Material di Produk
-              </h3>
-              <p
-                data-en="Open the Products page to read full specifications and select the best material for your project."
-                data-id="Buka halaman Produk, cek detail karakter tiap bahan, lalu klik + Tambah ke Keranjang."
-              >
-                Buka halaman Produk, cek detail karakter tiap bahan, lalu klik
-                + Tambah ke Keranjang.
-              </p>
-            </div>
-
-            <div class="step-card">
-              <div class="step-num">02</div>
-              <h3
-                data-en="Configure Size &amp; Attach File"
-                data-id="Atur Ukuran &amp; Lampirkan File"
-              >
-                Atur Ukuran &amp; Lampirkan File
-              </h3>
-              <p
-                data-en="Input your model name, attach .STL/.OBJ/.STEP file, choose size preset, and add color/infill notes."
-                data-id="Isi nama proyek, unggah file .STL/.OBJ/.STEP (opsional), pilih perkiraan ukuran, dan tulis catatan warna/infill."
-              >
-                Isi nama proyek, unggah file .STL/.OBJ/.STEP (opsional), pilih
-                perkiraan ukuran, dan tulis catatan warna/infill.
-              </p>
-            </div>
-
-            <div class="step-card">
-              <div class="step-num">03</div>
-              <h3
-                data-en="Checkout via WhatsApp"
-                data-id="Checkout via WhatsApp"
-              >
-                Checkout via WhatsApp
-              </h3>
-              <p
-                data-en="Review your cart total, enter your name, and submit your order automatically to Admin WhatsApp and our database."
-                data-id="Periksa total estimasi di keranjang, isi nama pemesan, lalu klik Checkout via WhatsApp untuk konfirmasi."
-              >
-                Periksa total estimasi di keranjang, isi nama pemesan, lalu klik
-                Checkout via WhatsApp untuk konfirmasi.
-              </p>
-            </div>
-
-            <div class="step-card">
-              <div class="step-num">04</div>
-              <h3
-                data-en="Track &amp; Receive Your Print"
-                data-id="Pantau Cetak &amp; Pengiriman"
-              >
-                Pantau Cetak &amp; Pengiriman
-              </h3>
-              <p
-                data-en="Monitor live print status from your profile menu until your object is safely packed and shipped."
-                data-id="Pantau progres pencetakan dari menu Pesanan Saya hingga objek selesai dicetak dan dikirim ke alamatmu."
-              >
-                Pantau progres pencetakan dari menu Pesanan Saya hingga objek
-                selesai dicetak dan dikirim ke alamatmu.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. CTA BANNER MENUJU HALAMAN PRODUK -->
-      <section class="home-cta-section">
-        <div class="container">
-          <div class="cta-banner">
-            <div>
-              <h3
-                data-en="Ready to explore materials and calculate your print?"
-                data-id="Siap melihat katalog material &amp; menghitung estimasi cetak?"
-                style="margin-bottom: 4px"
-              >
-                Siap melihat katalog material &amp; menghitung estimasi cetak?
-              </h3>
-              <p
-                data-en="All 4 materials with complete specifications and order forms are ready on the Products page."
-                data-id="Semua pilihan bahan beserta detail lengkap dan form pemesanan tersedia di halaman Produk."
-                style="font-size: 0.88rem; opacity: 0.85; margin: 0"
-              >
-                Semua pilihan bahan beserta detail lengkap dan form pemesanan
-                tersedia di halaman Produk.
-              </p>
-            </div>
-            <a
-              class="btn-white"
-              data-en="Go to Products"
-              data-id="Buka Halaman Produk"
-              href="/produk"
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><iconify-icon icon="mdi:calculator-variant"></iconify-icon></div>
+            <h3 data-id="Estimasi Biaya Transparan" data-en="Transparent Cost Estimation">
+              Estimasi Biaya Transparan
+            </h3>
+            <p
+              data-id="Hitung perkiraan berat dan biaya cetak berdasarkan gramasi dan jenis material sebelum checkout."
+              data-en="Calculate estimated weight and printing cost based on gram weight and material type before checkout."
             >
-              <span>Buka Halaman Produk &rarr;</span>
-            </a>
+              Hitung perkiraan berat dan biaya cetak berdasarkan gramasi dan jenis material sebelum checkout.
+            </p>
           </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><iconify-icon icon="mdi:layers-triple"></iconify-icon></div>
+            <h3 data-id="Pilihan Filamen & Resin Lengkap" data-en="Complete Filament & Resin Options">
+              Pilihan Filamen & Resin Lengkap
+            </h3>
+            <p
+              data-id="Mulai dari PLA ekonomis, PETG tahan air, ABS kuat mekanis, hingga Resin UV super halus."
+              data-en="From economical PLA, water-resistant PETG, mechanically strong ABS, to ultra-smooth UV Resin."
+            >
+              Mulai dari PLA ekonomis, PETG tahan air, ABS kuat mekanis, hingga Resin UV super halus.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><iconify-icon icon="mdi:cube-scan"></iconify-icon></div>
+            <h3 data-id="Jasa Custom 3D Modeling" data-en="Custom 3D Modeling Service">
+              Jasa Custom 3D Modeling
+            </h3>
+            <p
+              data-id="Belum punya file STL? Kirim sketsa, foto referensi, atau ukuran teknik, tim kami siap buatkan."
+              data-en="Don't have an STL file yet? Send sketches, reference photos, or technical dimensions—our team will model it."
+            >
+              Belum punya file STL? Kirim sketsa, foto referensi, atau ukuran teknik, tim kami siap buatkan.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><iconify-icon icon="mdi:shield-check"></iconify-icon></div>
+            <h3 data-id="Quality Control & Finishing" data-en="Quality Control & Finishing">
+              Quality Control & Finishing
+            </h3>
+            <p
+              data-id="Setiap cetakan dibersihkan dari support, diamplas rapi, dan dicek dimensinya sebelum dikemas."
+              data-en="Every print is cleaned of supports, neatly sanded, and dimensionally checked before packing."
+            >
+              Setiap cetakan dibersihkan dari support, diamplas rapi, dan dicek dimensinya sebelum dikemas.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><iconify-icon icon="mdi:package-variant-closed"></iconify-icon></div>
+            <h3 data-id="Packing Aman Berlapis" data-en="Multi-Layer Safe Packaging">
+              Packing Aman Berlapis
+            </h3>
+            <p
+              data-id="Dilengkapi bubble wrap tebal dan kardus kokoh agar part sensitif aman dikirim ke seluruh Indonesia."
+              data-en="Packed with thick bubble wrap and sturdy boxes so delicate parts arrive safely across Indonesia."
+            >
+              Dilengkapi bubble wrap tebal dan kardus kokoh agar part sensitif aman dikirim ke seluruh
+              Indonesia.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon"><iconify-icon icon="mdi:whatsapp"></iconify-icon></div>
+            <h3 data-id="Update Progres Real-Time" data-en="Real-Time Progress Updates">
+              Update Progres Real-Time
+            </h3>
+            <p
+              data-id="Pantau foto proses cetak langsung lewat WhatsApp serta status pesanan di akun pelanggan."
+              data-en="Monitor live printing photos via WhatsApp and track order status directly from your customer account."
+            >
+              Pantau foto proses cetak langsung lewat WhatsApp serta status pesanan di akun pelanggan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-steps-section">
+        <p class="eyebrow" data-id="CARA PEMESANAN" data-en="HOW TO ORDER">CARA PEMESANAN</p>
+        <h2
+          class="section-heading-md"
+          data-id="4 Langkah Mudah Mulai Cetak 3D"
+          data-en="4 Easy Steps to Start 3D Printing"
+        >
+          4 Langkah Mudah Mulai Cetak 3D
+        </h2>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3 data-id="Pilih Material" data-en="Choose Material">Pilih Material</h3>
+            <p
+              data-id="Buka halaman Produk dan bandingkan spesifikasi PLA, PETG, ABS, atau Resin sesuai proyekmu."
+              data-en="Open the Products page and compare PLA, PETG, ABS, or Resin specs for your project."
+            >
+              Buka halaman Produk dan bandingkan spesifikasi PLA, PETG, ABS, atau Resin sesuai proyekmu.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3 data-id="Masukkan Keranjang" data-en="Add to Cart">Masukkan Keranjang</h3>
+            <p
+              data-id="Isi nama model, lampirkan file STL/OBJ/STEP, pilih perkiraan ukuran dan jumlah unit."
+              data-en="Enter your model name, attach the STL/OBJ/STEP file, and select estimated size and quantity."
+            >
+              Isi nama model, lampirkan file STL/OBJ/STEP, pilih perkiraan ukuran dan jumlah unit.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3 data-id="Checkout & Konfirmasi" data-en="Checkout & Confirm">Checkout & Konfirmasi</h3>
+            <p
+              data-id="Kirim rincian keranjang langsung ke WhatsApp admin untuk pengecekan slicing & ongkos kirim."
+              data-en="Send your cart details directly to our WhatsApp admin for slicing verification and shipping rates."
+            >
+              Kirim rincian keranjang langsung ke WhatsApp admin untuk pengecekan slicing & ongkos kirim.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3 data-id="Cetak & Kirim" data-en="Print & Deliver">Cetak & Kirim</h3>
+            <p
+              data-id="Model dicetak dengan presisi, difoto hasil akhirnya, dan dikirim ke alamat tujuanmu."
+              data-en="Your model is printed with precision, photographed upon completion, and shipped to your address."
+            >
+              Model dicetak dengan presisi, difoto hasil akhirnya, dan dikirim ke alamat tujuanmu.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-cta-section">
+        <div class="cta-banner">
+          <div>
+            <h3
+              data-id="Siap mencetak proyek 3D pertamamu hari ini?"
+              data-en="Ready to print your first 3D project today?"
+            >
+              Siap mencetak proyek 3D pertamamu hari ini?
+            </h3>
+            <p
+              style="margin: 6px 0 0; opacity: 0.85; font-size: 0.9rem"
+              data-id="Cek daftar material lengkap atau hubungi kami untuk konsultasi gratis."
+              data-en="Check our full material list or contact us for a free consultation."
+            >
+              Cek daftar material lengkap atau hubungi kami untuk konsultasi gratis.
+            </p>
+          </div>
+          <a
+            href="/produk"
+            class="btn-white"
+            data-id="Mulai Pesan Sekarang →"
+            data-en="Start Ordering Now →"
+            >Mulai Pesan Sekarang →</a
+          >
         </div>
       </section>
     </main>
 
-    <!-- FOOTER: KONVERSI MATA UANG & COPYRIGHT -->
+    <!-- Keranjang Belanja Drawer -->
+    <div class="cart-backdrop" id="cartBackdrop">
+      <div class="cart-drawer">
+        <div class="cart-header">
+          <h3 data-id="Keranjang Belanja" data-en="Shopping Cart">Keranjang Belanja</h3>
+          <button class="close-modal" id="closeCartBtn" type="button">
+            <iconify-icon icon="mdi:close"></iconify-icon>
+          </button>
+        </div>
+
+        <div class="cart-items" id="cartItemsContainer"></div>
+
+        <div class="cart-footer">
+          <div class="form-group">
+            <label for="checkoutCustomerName" data-id="Nama Pemesan" data-en="Customer Name"
+              >Nama Pemesan</label
+            >
+            <input type="text" id="checkoutCustomerName" placeholder="Masukkan nama Anda" />
+          </div>
+          <div class="cart-total-row">
+            <span data-id="Total Estimasi:" data-en="Estimated Total:">Total Estimasi:</span>
+            <strong id="cartTotalPrice">Rp 0</strong>
+          </div>
+          <button
+            type="button"
+            class="btn-primary full-btn"
+            id="checkoutWaBtn"
+            data-id="Checkout via WhatsApp"
+            data-en="Checkout via WhatsApp"
+          >
+            Checkout via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-container">
-        <p class="footer-copy">
-          &copy; 2026 <strong>AFSRY 3D</strong>.
-          <span
-            data-en="All rights reserved."
-            data-id="Hak cipta dilindungi undang-undang."
-            >Hak cipta dilindungi undang-undang.</span
-          >
-        </p>
+        <p class="footer-copy">&copy; 2026 AFSRY 3D — Jasa 3D Printing &amp; Modeling.</p>
         <div class="currency-converter">
-          <label
-            for="currencySelect"
-            data-en="Currency:"
-            data-id="Mata Uang:"
-            >Mata Uang:</label
-          >
-          <select id="currencySelect" aria-label="Pilih Mata Uang">
+          <label for="currencySelect" data-id="Mata Uang:" data-en="Currency:">Mata Uang:</label>
+          <select id="currencySelect">
             <option value="IDR">IDR (Rp)</option>
             <option value="USD">USD ($)</option>
           </select>
@@ -475,48 +364,8 @@
       </div>
     </footer>
 
-    <!-- DRAWER KERANJANG BELANJA -->
-    <div class="cart-backdrop" id="cartBackdrop">
-      <aside class="cart-drawer" aria-label="Keranjang Belanja">
-        <div class="cart-header">
-          <h3 data-en="Shopping Cart" data-id="Keranjang Belanja">
-            Keranjang Belanja
-          </h3>
-          <button class="close-modal" id="closeCartBtn" type="button">
-            &times;
-          </button>
-        </div>
-
-        <div class="cart-items" id="cartItemsContainer"></div>
-
-        <div class="cart-footer">
-          <div class="cart-total-row">
-            <span data-en="Estimated Total:" data-id="Total Estimasi:"
-              >Total Estimasi:</span
-            >
-            <strong id="cartTotalPrice">Rp 0</strong>
-          </div>
-          <div class="form-group" style="margin-bottom: 10px">
-            <input
-              id="checkoutCustomerName"
-              placeholder="Nama Pemesan (wajib diisi)"
-              type="text"
-            />
-          </div>
-          <button
-            class="btn-primary full-btn"
-            id="checkoutWaBtn"
-            type="button"
-          >
-            Checkout via WhatsApp
-          </button>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/js/script.js"></script>
-    <script src="assets/js/cart-currency.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/cart-auth.js"></script>
   </body>
 </html>

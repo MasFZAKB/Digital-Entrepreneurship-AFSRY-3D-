@@ -1,403 +1,188 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <link rel="icon" href="assets/images/LOGO.png" type="image/png" />
-  <title>Login &amp; Daftar — AFSRY 3D</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link href="assets/css/mpa-tambahan.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <style>
-    .auth-wrap { max-width: 430px; margin: 60px auto; padding: 0 20px; }
-    .auth-card { background: var(--bg-white, #fff); padding: 32px; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-    [data-theme="dark"] .auth-card { background: #1a1a1a; }
-    .role-tabs { display: flex; gap: 6px; margin-bottom: 20px; background: rgba(0,0,0,0.05); padding: 4px; border-radius: 999px; }
-    [data-theme="dark"] .role-tabs { background: rgba(255,255,255,0.08); }
-    .role-btn { flex: 1; border: none; background: none; padding: 9px 8px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit; color: inherit; transition: 0.2s; }
-    .role-btn.active { background: #111; color: #fff; }
-    [data-theme="dark"] .role-btn.active { background: #fff; color: #111; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel — AFSRY 3D</title>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <a class="brand" href="/index">
+          <img
+            src="assets/images/logo.png"
+            alt="AFSRY 3D Logo"
+            style="height: 30px; width: auto; object-fit: contain"
+          />
+          <span>AFSRY 3D — ADMIN</span>
+        </a>
 
-    /* Animasi Getar saat Password / Email Salah */
-    @keyframes shakeCard {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
-    }
-    .shake-error { animation: shakeCard 0.4s ease; }
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" type="button">
+            <iconify-icon icon="mdi:weather-night" width="18"></iconify-icon>
+          </button>
+          <a href="/index" class="btn-outline-pill">Lihat Website</a>
+          <button type="button" id="adminLogoutBtn" class="btn-primary">Logout</button>
+        </div>
+      </div>
+    </header>
 
-    /* Penyesuaian Font & Sudut Pop-up SweetAlert2 */
-    .swal2-popup {
-      font-family: 'Plus Jakarta Sans', sans-serif !important;
-      border-radius: 22px !important;
-      padding: 24px !important;
-    }
-    [data-theme="dark"] .swal2-confirm { color: #111111 !important; }
-
-    /* Styling Validasi Form Clean & Aesthetic */
-    .form-group input { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-    .form-group.has-error input {
-      border-color: #ef4444 !important;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
-    }
-    .field-error-msg {
-      display: none;
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: #ef4444;
-      margin-top: 6px;
-      align-items: center;
-      gap: 5px;
-      animation: fadeDown 0.2s ease;
-    }
-    .form-group.has-error .field-error-msg { display: flex; }
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
-</head>
-<body>
-  <header class="navbar">
-    <div class="nav-container">
-      <a class="brand" href="/index.html">AFSRY 3D</a>
-      <a class="nav-link" href="/index.html">← Kembali ke Beranda</a>
-    </div>
-  </header>
-
-  <main class="auth-wrap">
-    <div class="auth-card" id="loginCard">
-      <h2 id="authTitle" style="margin-bottom:6px;">Masuk ke AFSRY 3D</h2>
-      <p id="authDesc" style="font-size:0.84rem; opacity:0.7; margin-bottom:20px;">
-        Masuk untuk memantau pesanan 3D Anda dengan lebih mudah.
-      </p>
-
-      <!-- Hanya 2 Tab: Masuk & Daftar Akun -->
-      <div class="role-tabs">
-        <button class="role-btn active" data-mode="login" type="button">Masuk</button>
-        <button class="role-btn" data-mode="register" type="button">Daftar Akun</button>
+    <main class="container">
+      <div class="admin-header-bar">
+        <div>
+          <p class="eyebrow">MANAJEMEN PESANAN</p>
+          <h1 class="page-title">Daftar Pesanan Masuk</h1>
+        </div>
+        <button type="button" id="reloadAdminOrdersBtn" class="btn-outline-pill">
+          <iconify-icon icon="mdi:refresh" width="17"></iconify-icon>
+          <span>Muat Ulang Data</span>
+        </button>
       </div>
 
-      <form id="authForm" novalidate>
-        <div class="form-group" id="nameFieldGroup" style="display:none;">
-          <label>Nama Lengkap</label>
-          <input id="regName" placeholder="Nama lengkap Anda" type="text"/>
-          <span class="field-error-msg">Nama lengkap wajib diisi</span>
-        </div>
-
-        <div class="form-group" id="waFieldGroup" style="display:none;">
-          <label>Nomor WhatsApp</label>
-          <input id="regWa" placeholder="Contoh: 081234567890" type="tel"/>
-          <span class="field-error-msg">Nomor WhatsApp tidak valid</span>
-        </div>
-
-        <div class="form-group">
-          <label>Email</label>
-          <input id="authEmail" placeholder="nama@email.com" type="email"/>
-          <span class="field-error-msg">Masukkan alamat email yang valid</span>
-        </div>
-
-        <div class="form-group">
-          <label>Password</label>
-          <input id="authPass" minlength="6" placeholder="Minimal 6 karakter" type="password"/>
-          <span class="field-error-msg">Password minimal 6 karakter</span>
-        </div>
-
-        <button class="btn-primary full-btn" id="authSubmitBtn" type="submit">Masuk Sekarang</button>
-      </form>
-
-      <div style="text-align:center; margin-top:16px;">
-        <a href="/index.html" style="font-size:0.82rem; opacity:0.75;">Lanjut order tanpa login (Guest) →</a>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Pelanggan</th>
+              <th>Model / File</th>
+              <th>Material &amp; Qty</th>
+              <th>Estimasi</th>
+              <th>Status</th>
+              <th>Nomor Resi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersTbody">
+            <tr>
+              <td colspan="8" class="admin-table-empty">Memuat data pesanan...</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </div>
+    </main>
 
-    <!-- Tampilan Jika Sudah Login -->
-    <div class="auth-card" id="loggedInCard" style="display:none; text-align:center;">
-      <h3 id="welcomeUser" style="margin-bottom:8px;">Halo!</h3>
-      <p id="roleInfo" style="font-size:0.85rem; opacity:0.75; margin-bottom:20px;"></p>
-      <div style="display:flex; gap:10px; justify-content:center;">
-        <a class="btn-primary" href="/admin.html" id="goAdminBtn" style="display:none;">Buka Ruang Admin</a>
-        <a class="btn-primary" href="/index.html" id="goHomeBtn" style="display:none;">Mulai Order 3D</a>
-        <button class="btn-outline" id="logoutBtn" style="width:auto;" type="button">Logout</button>
-      </div>
-    </div>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="assets/js/script.js"></script>
-  <script>
-    // Daftar Akun Admin (Bisa ditambah jika tim admin lebih dari 1 orang)
-    const ADMIN_ACCOUNTS = [
-      { email: "admin@afsry3d.com", pass: "afsry2026", name: "Admin AFSRY" }
-    ];
-
-    let currentMode = "login"; // "login" | "register"
-    const loginCard = document.getElementById("loginCard");
-    const modeBtns = document.querySelectorAll(".role-btn");
-    const nameGroup = document.getElementById("nameFieldGroup");
-    const waGroup = document.getElementById("waFieldGroup");
-    const authTitle = document.getElementById("authTitle");
-    const authDesc = document.getElementById("authDesc");
-    const authSubmitBtn = document.getElementById("authSubmitBtn");
-
-    function setFieldError(inputEl, message) {
-      const group = inputEl.closest(".form-group");
-      if (!group) return;
-      const msgEl = group.querySelector(".field-error-msg");
-      if (message) {
-        group.classList.add("has-error");
-        if (msgEl) msgEl.textContent = message;
-      } else {
-        group.classList.remove("has-error");
-      }
-    }
-
-    function clearAllFieldErrors() {
-      document.querySelectorAll(".form-group").forEach((g) => g.classList.remove("has-error"));
-    }
-
-    ["regName", "regWa", "authEmail", "authPass"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("input", () => setFieldError(el, ""));
-    });
-
-    function validateAuthForm() {
-      let isValid = true;
-      const emailInput = document.getElementById("authEmail");
-      const passInput = document.getElementById("authPass");
-      const nameInput = document.getElementById("regName");
-
-      if (currentMode === "register" && !nameInput.value.trim()) {
-        setFieldError(nameInput, "Nama lengkap wajib diisi");
-        isValid = false;
-      }
-
-      const emailVal = emailInput.value.trim();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailVal) {
-        setFieldError(emailInput, "Alamat email wajib diisi");
-        isValid = false;
-      } else if (!emailRegex.test(emailVal)) {
-        setFieldError(emailInput, "Format email tidak valid (contoh: nama@email.com)");
-        isValid = false;
-      }
-
-      if (!passInput.value) {
-        setFieldError(passInput, "Password wajib diisi");
-        isValid = false;
-      } else if (passInput.value.length < 6) {
-        setFieldError(passInput, "Password minimal 6 karakter");
-        isValid = false;
-      }
-
-      return isValid;
-    }
-
-    function showModernPopup({ icon, title, text, redirectUrl = null }) {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (icon === "error" && loginCard) {
-        loginCard.classList.remove("shake-error");
-        void loginCard.offsetWidth;
-        loginCard.classList.add("shake-error");
-      }
-
-      return Swal.fire({
-        icon: icon,
-        title: title,
-        text: text,
-        background: isDark ? "#1e1f24" : "#ffffff",
-        color: isDark ? "#f3f4f6" : "#111111",
-        confirmButtonColor: isDark ? "#ffffff" : "#111111",
-        confirmButtonText: redirectUrl ? "Lanjutkan" : "Coba Lagi",
-        timer: redirectUrl ? 1800 : undefined,
-        timerProgressBar: !!redirectUrl
-      }).then(() => {
-        if (redirectUrl) window.location.href = redirectUrl;
-      });
-    }
-
-    modeBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        clearAllFieldErrors();
-        modeBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentMode = btn.dataset.mode;
-
-        if (currentMode === "register") {
-          nameGroup.style.display = "block";
-          waGroup.style.display = "block";
-          authTitle.textContent = "Buat Akun Pelanggan";
-          authDesc.textContent = "Simpan data nama dan nomor WA agar order berikutnya lebih cepat.";
-          authSubmitBtn.textContent = "Daftar & Masuk";
-        } else {
-          nameGroup.style.display = "none";
-          waGroup.style.display = "none";
-          authTitle.textContent = "Masuk ke AFSRY 3D";
-          authDesc.textContent = "Masuk untuk memantau pesanan 3D Anda dengan lebih mudah.";
-          authSubmitBtn.textContent = "Masuk Sekarang";
-        }
-      });
-    });
-
-    // Cek sesi yang sedang aktif
-    const activeUser = JSON.parse(localStorage.getItem("afsry_user") || "null");
-    if (activeUser) {
-      loginCard.style.display = "none";
-      document.getElementById("loggedInCard").style.display = "block";
-      document.getElementById("welcomeUser").textContent = `Halo, ${activeUser.name}!`;
-      document.getElementById("roleInfo").textContent = `Status akun: ${activeUser.role.toUpperCase()} (${activeUser.email})`;
-      if (activeUser.role === "admin") {
-        document.getElementById("goAdminBtn").style.display = "inline-flex";
-      } else {
-        document.getElementById("goHomeBtn").style.display = "inline-flex";
-      }
-    }
-
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!validateAuthForm()) return;
-
-      const email = document.getElementById("authEmail").value.trim().toLowerCase();
-      const password = document.getElementById("authPass").value;
-
-      // 1. MODE DAFTAR AKUN (Khusus Pelanggan — Mencegah Pendaftaran Memakai Email Admin)
-      if (currentMode === "register") {
-        const name = document.getElementById("regName").value.trim();
-        const wa = document.getElementById("regWa").value.trim();
-
-        if (ADMIN_ACCOUNTS.some(acc => acc.email === email)) {
-          showModernPopup({
-            icon: "error",
-            title: "Email Tidak Tersedia",
-            text: "Email ini tidak dapat digunakan untuk pendaftaran publik."
-          });
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const activeUser = JSON.parse(localStorage.getItem("afsry_user") || "null");
+        if (!activeUser || activeUser.role !== "admin") {
+          window.location.href = "/login";
           return;
         }
 
-        if (typeof supabaseClient !== "undefined" && supabaseClient) {
-          const { error } = await supabaseClient.auth.signUp({
-            email: email,
-            password: password,
-            options: { data: { full_name: name, whatsapp: wa } }
-          });
-          if (error) {
-            showModernPopup({ icon: "error", title: "Pendaftaran Gagal", text: error.message });
+        const tbody = document.getElementById("adminOrdersTbody");
+        const STATUS_OPTIONS = [
+          "Menunggu Konfirmasi",
+          "Sedang Diproses",
+          "Dalam Perjalanan",
+          "Sampai Tujuan",
+        ];
+
+        async function loadOrders() {
+          tbody.innerHTML = `<tr><td colspan="8" class="admin-table-empty">Memuat data...</td></tr>`;
+          let orders = [];
+
+          if (typeof supabaseClient !== "undefined" && supabaseClient) {
+            const { data, error } = await supabaseClient
+              .from("orders")
+              .select("*")
+              .order("created_at", { ascending: false });
+            if (!error && data) orders = data;
+          }
+
+          if (orders.length === 0) {
+            orders = JSON.parse(localStorage.getItem("afsry_orders") || "[]");
+          }
+
+          if (orders.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" class="admin-table-empty">Belum ada pesanan masuk.</td></tr>`;
             return;
           }
-        } else {
-          const users = JSON.parse(localStorage.getItem("afsry_registered_users") || "[]");
-          if (users.some(u => u.email === email)) {
-            showModernPopup({
-              icon: "warning",
-              title: "Email Sudah Terdaftar",
-              text: "Email ini sudah digunakan. Silakan pindah ke tab Masuk."
-            });
-            return;
-          }
-          users.push({ name, wa, email, password });
-          localStorage.setItem("afsry_registered_users", JSON.stringify(users));
+
+          tbody.innerHTML = orders
+            .map((o) => {
+              const tgl = new Date(o.created_at).toLocaleDateString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              });
+              const resi = o.tracking_number || o.resi || "";
+              const optionsHtml = STATUS_OPTIONS.map(
+                (st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+              ).join("");
+
+              return `
+                <tr data-order-id="${o.id}">
+                  <td>${tgl}</td>
+                  <td><strong>${o.customer_name || "-"}</strong></td>
+                  <td>${o.file_name || "-"}</td>
+                  <td>${o.material || "-"} (${o.qty || 1} pcs)</td>
+                  <td>Rp ${Number(o.est_price || 0).toLocaleString("id-ID")}</td>
+                  <td>
+                    <select class="admin-select row-status">${optionsHtml}</select>
+                  </td>
+                  <td>
+                    <input type="text" class="admin-input row-resi" value="${resi}" placeholder="Input no. resi" />
+                  </td>
+                  <td>
+                    <button type="button" class="btn-save-row">Simpan</button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
         }
 
-        localStorage.setItem("afsry_user", JSON.stringify({ name, wa, email, role: "customer" }));
-        showModernPopup({
-          icon: "success",
-          title: "Akun Berhasil Dibuat!",
-          text: `Selamat datang di AFSRY 3D, ${name}!`,
-          redirectUrl: "/index.html"
+        tbody.addEventListener("click", async (e) => {
+          const btn = e.target.closest(".btn-save-row");
+          if (!btn) return;
+
+          const row = btn.closest("tr");
+          const orderId = row.dataset.orderId;
+          const newStatus = row.querySelector(".row-status").value;
+          const newResi = row.querySelector(".row-resi").value.trim();
+
+          btn.textContent = "Menyimpan...";
+          btn.disabled = true;
+
+          if (typeof supabaseClient !== "undefined" && supabaseClient) {
+            await supabaseClient
+              .from("orders")
+              .update({ status: newStatus, tracking_number: newResi })
+              .eq("id", orderId);
+          }
+
+          const localOrders = JSON.parse(localStorage.getItem("afsry_orders") || "[]");
+          const idx = localOrders.findIndex((item) => String(item.id) === String(orderId));
+          if (idx !== -1) {
+            localOrders[idx].status = newStatus;
+            localOrders[idx].tracking_number = newResi;
+            localStorage.setItem("afsry_orders", JSON.stringify(localOrders));
+          }
+
+          btn.textContent = "Tersimpan";
+          setTimeout(() => {
+            btn.textContent = "Simpan";
+            btn.disabled = false;
+          }, 1500);
         });
-        return;
-      }
 
-      // 2. MODE MASUK (Otomatis Deteksi Admin vs Pembeli)
-      if (currentMode === "login") {
-        // Cek apakah email terdaftar sebagai Admin
-        const adminAccount = ADMIN_ACCOUNTS.find(acc => acc.email === email);
-        if (adminAccount) {
-          if (password === adminAccount.pass) {
-            localStorage.setItem("afsry_user", JSON.stringify({
-              name: adminAccount.name,
-              email: adminAccount.email,
-              role: "admin"
-            }));
-            showModernPopup({
-              icon: "success",
-              title: "Selamat Datang, Admin!",
-              text: "Mengarahkan ke Ruang Kelola Admin...",
-              redirectUrl: "/admin.html"
-            });
-          } else {
-            showModernPopup({
-              icon: "error",
-              title: "Login Gagal",
-              text: "Email atau password yang kamu masukkan salah."
-            });
+        document.getElementById("reloadAdminOrdersBtn").addEventListener("click", loadOrders);
+        document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+          if (typeof supabaseClient !== "undefined" && supabaseClient) {
+            await supabaseClient.auth.signOut();
           }
-          return;
-        }
+          localStorage.removeItem("afsry_user");
+          window.location.href = "/index";
+        });
 
-        // Jika bukan email Admin, proses sebagai Pembeli (Customer)
-        if (typeof supabaseClient !== "undefined" && supabaseClient) {
-          const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-          });
-          if (error) {
-            showModernPopup({
-              icon: "error",
-              title: "Login Gagal",
-              text: "Email atau password salah, atau akun belum terdaftar."
-            });
-            return;
-          }
-          const meta = data.user.user_metadata || {};
-          const userName = meta.full_name || email.split("@")[0];
-          localStorage.setItem("afsry_user", JSON.stringify({
-            name: userName,
-            wa: meta.whatsapp || "",
-            email: email,
-            role: "customer"
-          }));
-          showModernPopup({
-            icon: "success",
-            title: "Berhasil Masuk!",
-            text: `Halo kembali, ${userName}!`,
-            redirectUrl: "/index.html"
-          });
-        } else {
-          const users = JSON.parse(localStorage.getItem("afsry_registered_users") || "[]");
-          const found = users.find(u => u.email === email && u.password === password);
-          if (!found) {
-            showModernPopup({
-              icon: "error",
-              title: "Login Gagal",
-              text: "Akun tidak ditemukan atau password salah! Silakan klik 'Daftar Akun' terlebih dahulu."
-            });
-            return;
-          }
-          localStorage.setItem("afsry_user", JSON.stringify({
-            name: found.name,
-            wa: found.wa || "",
-            email: found.email,
-            role: "customer"
-          }));
-          showModernPopup({
-            icon: "success",
-            title: "Berhasil Masuk!",
-            text: `Halo kembali, ${found.name}!`,
-            redirectUrl: "/index.html"
-          });
-        }
-      }
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      if (typeof supabaseClient !== "undefined" && supabaseClient) {
-        await supabaseClient.auth.signOut();
-      }
-      localStorage.removeItem("afsry_user");
-      window.location.href = "/index.html";
-    });
-  </script>
-</body>
+        loadOrders();
+      });
+    </script>
+  </body>
 </html>

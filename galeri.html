@@ -1,345 +1,216 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <link rel="icon" href="assets/images/LOGO.png" type="image/png" />
-    <title>AFSRY 3D — Galeri</title>
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link href="assets/css/style.css" rel="stylesheet" />
-    <link href="assets/css/mpa-tambahan.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — AFSRY 3D</title>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
   </head>
-
   <body>
-    <!-- NAVBAR -->
+    <!-- Navbar -->
     <header class="navbar">
       <div class="nav-container">
-        <a class="brand" href="/index.html">AFSRY 3D</a>
-        <nav class="nav-links" id="navLinks">
-          <a class="nav-link" data-en="Dashboard" data-id="Dashboard" href="/index">Dashboard</a>
-          <a class="nav-link" data-en="Products" data-id="Produk" href="/produk">Produk</a>
-          <a class="nav-link active" data-en="Gallery" data-id="Galeri" href="/galeri">Galeri</a>
-          <a class="nav-link" data-en="Shipping" data-id="Pengiriman" href="/pengiriman">Pengiriman</a>
-          <a class="nav-link" data-en="Contact Us" data-id="Hubungi Kami" href="/hubungi">Hubungi Kami</a>
+        <a class="brand" href="/index">
+          <img
+            src="assets/images/logo.png"
+            alt="AFSRY 3D Logo"
+            style="height: 30px; width: auto; object-fit: contain"
+          />
+          <span>AFSRY 3D</span>
+        </a>
+
+        <nav class="nav-links">
+          <a class="nav-link" href="/index" data-id="Dashboard" data-en="Dashboard">Dashboard</a>
+          <a class="nav-link" href="/produk" data-id="Produk" data-en="Products">Produk</a>
+          <a class="nav-link active" href="/galeri" data-id="Galeri" data-en="Gallery">Galeri</a>
+          <a class="nav-link" href="/review" data-id="Review" data-en="Reviews">Review</a>
+          <a class="nav-link" href="/pengiriman" data-id="Pengiriman" data-en="Shipping">Pengiriman</a>
+          <a class="nav-link" href="/hubungi" data-id="Hubungi Kami" data-en="Contact Us">Hubungi Kami</a>
         </nav>
+
         <div class="nav-actions">
-          <button
-            aria-label="Switch to dark mode"
-            class="theme-toggle"
-            id="themeToggle"
-            title="Switch theme"
-            type="button"
-          >
-            ☾
-          </button>
-          <div class="lang-switch" id="langSwitch">
-            <span class="lang-opt active" data-lang="id">ID</span>
-            <span class="sep">/</span>
+          <div class="lang-switch">
+            <span class="lang-opt active" data-lang="id">ID</span> |
             <span class="lang-opt" data-lang="en">EN</span>
           </div>
 
-          <!-- Tombol Keranjang -->
-          <button
-            aria-label="Keranjang Belanja"
-            class="cart-btn"
-            id="openCartBtn"
-            title="Keranjang"
-            type="button"
-          >
-            <svg
-              fill="none"
-              height="19"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              width="19"
-            >
-              <circle cx="9" cy="21" r="1"></circle>
-              <circle cx="20" cy="21" r="1"></circle>
-              <path
-                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
-              ></path>
-            </svg>
+          <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" type="button">
+            <iconify-icon icon="mdi:weather-night" width="18"></iconify-icon>
+          </button>
+
+          <button class="cart-btn" id="openCartBtn" aria-label="Keranjang Belanja" type="button">
+            <iconify-icon icon="mdi:cart-outline" width="19"></iconify-icon>
             <span class="cart-badge" id="cartBadge">0</span>
           </button>
 
-          <!-- Tombol Login -->
-          <a
-            class="btn-primary"
-            data-en="Login"
-            data-id="Login"
-            href="/login.html"
-            id="navAuthBtn"
-            >Login</a
-          >
+          <a href="/login" id="navAuthBtn" class="btn-primary" data-id="Login" data-en="Login">Login</a>
         </div>
       </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-wrapper">
-      <section class="tab-section active" id="tab-galeri">
-        <div class="container">
-          <!-- Filter Pills -->
-          <div class="filter-bar">
-            <button class="filter-btn active" data-filter="all" type="button">
-              <span data-en="All" data-id="Semua">Semua</span>
-            </button>
-            <button class="filter-btn" data-filter="Miniatur" type="button">
-              <span data-en="Miniatures" data-id="Miniatur">Miniatur</span>
-            </button>
-            <button class="filter-btn" data-filter="Prototipe" type="button">
-              <span data-en="Prototypes" data-id="Prototipe">Prototipe</span>
-            </button>
-            <button class="filter-btn" data-filter="Suku Cadang" type="button">
-              <span data-en="Spare Parts" data-id="Suku Cadang"
-                >Suku Cadang</span
-              >
-            </button>
-            <button class="filter-btn" data-filter="Dekorasi" type="button">
-              <span data-en="Decorations" data-id="Dekorasi">Dekorasi</span>
-            </button>
-          </div>
+    <!-- Main Content -->
+    <main class="container">
+      <section class="tab-section active">
+        <p class="eyebrow" data-id="PORTOFOLIO KARYA" data-en="PORTFOLIO">PORTOFOLIO KARYA</p>
+        <h1 class="page-title" data-id="Galeri Hasil Cetak 3D" data-en="3D Print Gallery">
+          Galeri Hasil Cetak 3D
+        </h1>
+        <p
+          class="page-subtitle"
+          data-id="Dokumentasi berbagai proyek cetak 3D yang telah kami kerjakan mulai dari miniatur, prototipe, suku cadang, hingga dekorasi."
+          data-en="Documentation of various 3D printing projects we have completed ranging from miniatures, prototypes, spare parts, to decorations."
+        >
+          Dokumentasi berbagai proyek cetak 3D yang telah kami kerjakan mulai dari miniatur, prototipe,
+          suku cadang, hingga dekorasi.
+        </p>
 
-          <!-- Gallery Grid -->
-          <div class="gallery-grid" id="galleryGrid">
-            <div class="gallery-card" data-category="Miniatur">
-              <div class="gallery-img">
-                <img
-                  alt="Miniatur Karakter"
-                  data-alt-en="Character Miniature"
-                  data-alt-id="Miniatur Karakter"
-                  src="assets/images/miniatur.jpg"
-                />
-              </div>
-              <div class="gallery-info">
-                <div>
-                  <h4>
-                    <span
-                      data-en="Character Miniature"
-                      data-id="Miniatur Karakter"
-                      >Miniatur Karakter</span
-                    >
-                  </h4>
-                  <p>
-                    <span
-                      data-en="Made for a client"
-                      data-id="Dikerjakan untuk klien"
-                      >Dikerjakan untuk klien</span
-                    >
-                  </p>
-                </div>
-                <span class="mat-badge">Resin</span>
-              </div>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+          <button type="button" class="filter-btn" data-filter="miniatur">Miniatur</button>
+          <button type="button" class="filter-btn" data-filter="prototipe">Prototipe</button>
+          <button type="button" class="filter-btn" data-filter="sukucadang">Suku Cadang</button>
+          <button type="button" class="filter-btn" data-filter="dekorasi">Dekorasi</button>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card" data-category="miniatur">
+            <div class="gallery-img">
+              <img src="assets/images/galeri-miniatur.png" alt="Miniatur Karakter" />
             </div>
-
-            <div class="gallery-card" data-category="Prototipe">
-              <div class="gallery-img">
-                <img
-                  alt="Prototipe Casing"
-                  data-alt-en="Enclosure Prototype"
-                  data-alt-id="Prototipe Casing"
-                  src="assets/images/casing.jpg"
-                />
+            <div class="gallery-info">
+              <div>
+                <h4>Action Figure Custom</h4>
+                <p>Skala 1:12 • Detail Tinggi</p>
               </div>
-              <div class="gallery-info">
-                <div>
-                  <h4>
-                    <span
-                      data-en="Enclosure Prototype"
-                      data-id="Prototipe Casing"
-                      >Prototipe Casing</span
-                    >
-                  </h4>
-                  <p>
-                    <span
-                      data-en="Made for a client"
-                      data-id="Dikerjakan untuk klien"
-                      >Dikerjakan untuk klien</span
-                    >
-                  </p>
-                </div>
-                <span class="mat-badge">PETG</span>
-              </div>
-            </div>
-
-            <div class="gallery-card" data-category="Suku Cadang">
-              <div class="gallery-img">
-                <img
-                  alt="Suku Cadang Alat"
-                  data-alt-en="Tool Spare Part"
-                  data-alt-id="Suku Cadang Alat"
-                  src="assets/images/sukucadang.jpg"
-                />
-              </div>
-              <div class="gallery-info">
-                <div>
-                  <h4>
-                    <span data-en="Tool Spare Part" data-id="Suku Cadang Alat"
-                      >Suku Cadang Alat</span
-                    >
-                  </h4>
-                  <p>
-                    <span
-                      data-en="Made for a client"
-                      data-id="Dikerjakan untuk klien"
-                      >Dikerjakan untuk klien</span
-                    >
-                  </p>
-                </div>
-                <span class="mat-badge">Resin</span>
-              </div>
-            </div>
-
-            <div class="gallery-card" data-category="Dekorasi">
-              <div class="gallery-img">
-                <img
-                  alt="Dekorasi Meja"
-                  data-alt-en="Desk Decoration"
-                  data-alt-id="Dekorasi Meja"
-                  src="assets/images/dekorasimeja.jpg"
-                />
-              </div>
-              <div class="gallery-info">
-                <div>
-                  <h4>
-                    <span data-en="Desk Decoration" data-id="Dekorasi Meja"
-                      >Dekorasi Meja</span
-                    >
-                  </h4>
-                  <p>
-                    <span
-                      data-en="Made for a client"
-                      data-id="Dikerjakan untuk klien"
-                      >Dikerjakan untuk klien</span
-                    >
-                  </p>
-                </div>
-                <span class="mat-badge">PLA</span>
-              </div>
-            </div>
-
-            <div class="gallery-card" data-category="Prototipe">
-              <div class="gallery-img">
-                <img
-                  alt="Model Arsitektur"
-                  data-alt-en="Architectural Model"
-                  data-alt-id="Model Arsitektur"
-                  src="assets/images/modelarsitektur.jpg"
-                />
-              </div>
-              <div class="gallery-info">
-                <div>
-                  <h4>
-                    <span
-                      data-en="Architectural Model"
-                      data-id="Model Arsitektur"
-                      >Model Arsitektur</span
-                    >
-                  </h4>
-                  <p>
-                    <span
-                      data-en="Made for a client"
-                      data-id="Dikerjakan untuk klien"
-                      >Dikerjakan untuk klien</span
-                    >
-                  </p>
-                </div>
-                <span class="mat-badge">PLA</span>
-              </div>
-            </div>
-
-            <div class="gallery-card" data-category="Miniatur">
-              <div class="gallery-img">
-                <img
-                  alt="Figure Koleksi"
-                  data-alt-en="Collectible Figure"
-                  data-alt-id="Figure Koleksi"
-                  src="assets/images/figur.png"
-                />
-              </div>
-              <div class="gallery-info">
-                <div>
-                  <h4>
-                    <span data-en="Collectible Figure" data-id="Figure Koleksi"
-                      >Figure Koleksi</span
-                    >
-                  </h4>
-                  <p>
-                    <span
-                      data-en="Made for a client"
-                      data-id="Dikerjakan untuk klien"
-                      >Dikerjakan untuk klien</span
-                    >
-                  </p>
-                </div>
-                <span class="mat-badge">Resin</span>
-              </div>
+              <span class="mat-badge">UV Resin</span>
             </div>
           </div>
 
-          <!-- Bottom CTA Banner -->
-          <div class="cta-banner">
-            <h3
-              data-en="Want to print your own design?"
-              data-id="Ingin mencetak desain Anda sendiri?"
-            >
-              Ingin mencetak desain Anda sendiri?
-            </h3>
-            <a class="btn-white" href="/index.html">
-              <svg
-                fill="none"
-                height="18"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-                width="18"
-              >
-                <circle cx="9" cy="21" r="1"></circle>
-                <circle cx="20" cy="21" r="1"></circle>
-                <path
-                  d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
-                ></path>
-              </svg>
-              <span
-                data-en="Choose Material & Order"
-                data-id="Pilih Material & Pesan"
-                >Pilih Material &amp; Pesan</span
-              >
-            </a>
+          <div class="gallery-card" data-category="prototipe">
+            <div class="gallery-img">
+              <img src="assets/images/galeri-prototipe.png" alt="Prototipe Casing" />
+            </div>
+            <div class="gallery-info">
+              <div>
+                <h4>Enclosure IoT &amp; Sensor</h4>
+                <p>Akurasi ±0.1 mm</p>
+              </div>
+              <span class="mat-badge">ABS</span>
+            </div>
           </div>
+
+          <div class="gallery-card" data-category="sukucadang">
+            <div class="gallery-img">
+              <img src="assets/images/galeri-sukucadang.png" alt="Suku Cadang Gear" />
+            </div>
+            <div class="gallery-info">
+              <div>
+                <h4>Helical Gear Pengganti</h4>
+                <p>Infill 80% • Tahan Beban</p>
+              </div>
+              <span class="mat-badge">PETG</span>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-category="dekorasi">
+            <div class="gallery-img">
+              <img src="assets/images/galeri-dekorasi.png" alt="Lampu Meja Geometris" />
+            </div>
+            <div class="gallery-info">
+              <div>
+                <h4>Vas &amp; Kap Lampu Voronoi</h4>
+                <p>Finish Putih Matte</p>
+              </div>
+              <span class="mat-badge">PLA</span>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-category="miniatur">
+            <div class="gallery-img">
+              <img src="assets/images/galeri-arsitektur.png" alt="Maket Arsitektur" />
+            </div>
+            <div class="gallery-info">
+              <div>
+                <h4>Maket Gedung Komersial</h4>
+                <p>Skala 1:100</p>
+              </div>
+              <span class="mat-badge">PLA</span>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-category="sukucadang">
+            <div class="gallery-img">
+              <img src="assets/images/galeri-bracket.png" alt="Bracket Kamera" />
+            </div>
+            <div class="gallery-info">
+              <div>
+                <h4>Custom Mounting Bracket</h4>
+                <p>Tahan Cuaca Outdoor</p>
+              </div>
+              <span class="mat-badge">PETG</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <h3
+            data-id="Ingin hasil cetak presisi seperti portofolio di atas?"
+            data-en="Want precision prints like the portfolio above?"
+          >
+            Ingin hasil cetak presisi seperti portofolio di atas?
+          </h3>
+          <a href="/produk" class="btn-white" data-id="Pesan Sekarang →" data-en="Order Now →"
+            >Pesan Sekarang →</a
+          >
         </div>
       </section>
     </main>
 
-    <!-- FOOTER: KONVERSI MATA UANG & COPYRIGHT -->
+    <!-- Keranjang Belanja Drawer -->
+    <div class="cart-backdrop" id="cartBackdrop">
+      <div class="cart-drawer">
+        <div class="cart-header">
+          <h3 data-id="Keranjang Belanja" data-en="Shopping Cart">Keranjang Belanja</h3>
+          <button class="close-modal" id="closeCartBtn" type="button">
+            <iconify-icon icon="mdi:close"></iconify-icon>
+          </button>
+        </div>
+
+        <div class="cart-items" id="cartItemsContainer"></div>
+
+        <div class="cart-footer">
+          <div class="form-group">
+            <label for="checkoutCustomerName" data-id="Nama Pemesan" data-en="Customer Name"
+              >Nama Pemesan</label
+            >
+            <input type="text" id="checkoutCustomerName" placeholder="Masukkan nama Anda" />
+          </div>
+          <div class="cart-total-row">
+            <span data-id="Total Estimasi:" data-en="Estimated Total:">Total Estimasi:</span>
+            <strong id="cartTotalPrice">Rp 0</strong>
+          </div>
+          <button
+            type="button"
+            class="btn-primary full-btn"
+            id="checkoutWaBtn"
+            data-id="Checkout via WhatsApp"
+            data-en="Checkout via WhatsApp"
+          >
+            Checkout via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-container">
-        <p class="footer-copy">
-          &copy; 2026 <strong>AFSRY 3D</strong>.
-          <span
-            data-en="All rights reserved."
-            data-id="Hak cipta dilindungi undang-undang."
-            >Hak cipta dilindungi undang-undang.</span
-          >
-        </p>
+        <p class="footer-copy">&copy; 2026 AFSRY 3D — Jasa 3D Printing &amp; Modeling.</p>
         <div class="currency-converter">
-          <label
-            for="currencySelect"
-            data-en="Currency:"
-            data-id="Mata Uang:"
-            >Mata Uang:</label
-          >
-          <select id="currencySelect" aria-label="Pilih Mata Uang">
+          <label for="currencySelect" data-id="Mata Uang:" data-en="Currency:">Mata Uang:</label>
+          <select id="currencySelect">
             <option value="IDR">IDR (Rp)</option>
             <option value="USD">USD ($)</option>
           </select>
@@ -347,48 +218,8 @@
       </div>
     </footer>
 
-    <!-- DRAWER KERANJANG BELANJA -->
-    <div class="cart-backdrop" id="cartBackdrop">
-      <aside class="cart-drawer" aria-label="Keranjang Belanja">
-        <div class="cart-header">
-          <h3 data-en="Shopping Cart" data-id="Keranjang Belanja">
-            Keranjang Belanja
-          </h3>
-          <button class="close-modal" id="closeCartBtn" type="button">
-            &times;
-          </button>
-        </div>
-
-        <div class="cart-items" id="cartItemsContainer"></div>
-
-        <div class="cart-footer">
-          <div class="cart-total-row">
-            <span data-en="Estimated Total:" data-id="Total Estimasi:"
-              >Total Estimasi:</span
-            >
-            <strong id="cartTotalPrice">Rp 0</strong>
-          </div>
-          <div class="form-group" style="margin-bottom: 10px">
-            <input
-              id="checkoutCustomerName"
-              placeholder="Nama Pemesan (wajib diisi)"
-              type="text"
-            />
-          </div>
-          <button
-            class="btn-primary full-btn"
-            id="checkoutWaBtn"
-            type="button"
-          >
-            Checkout via WhatsApp
-          </button>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Supabase SDK & Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/js/script.js"></script>
-    <script src="assets/js/cart-currency.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/cart-auth.js"></script>
   </body>
 </html>

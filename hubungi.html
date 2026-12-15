@@ -1,345 +1,220 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <link rel="icon" href="assets/images/LOGO.png" type="image/png" />
-    <title>AFSRY 3D — Hubungi Kami</title>
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link href="assets/css/style.css" rel="stylesheet" />
-    <link href="assets/css/mpa-tambahan.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — AFSRY 3D</title>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
   </head>
-
   <body>
-    <!-- NAVBAR -->
+    <!-- Navbar -->
     <header class="navbar">
       <div class="nav-container">
-        <a class="brand" href="/index.html">AFSRY 3D</a>
-        <nav class="nav-links" id="navLinks">
-          <a class="nav-link" data-en="Dashboard" data-id="Dashboard" href="/index">Dashboard</a>
-          <a class="nav-link" data-en="Products" data-id="Produk" href="/produk">Produk</a>
-          <a class="nav-link" data-en="Gallery" data-id="Galeri" href="/galeri">Galeri</a>
-          <a class="nav-link" data-en="Shipping" data-id="Pengiriman" href="/pengiriman">Pengiriman</a>
-          <a class="nav-link active" data-en="Contact Us" data-id="Hubungi Kami" href="/hubungi">Hubungi Kami</a>
-        </nav>
-        <div class="nav-actions">
-          <button
-            aria-label="Switch to dark mode"
-            class="theme-toggle"
-            id="themeToggle"
-            title="Switch theme"
-            type="button"
+        <a class="brand" href="/index">
+          <img
+            src="assets/images/logo.png"
+            alt="AFSRY 3D Logo"
+            style="height: 30px; width: auto; object-fit: contain"
+          />
+          <span>AFSRY 3D</span>
+        </a>
+
+        <nav class="nav-links">
+          <a class="nav-link" href="/index" data-id="Dashboard" data-en="Dashboard">Dashboard</a>
+          <a class="nav-link" href="/produk" data-id="Produk" data-en="Products">Produk</a>
+          <a class="nav-link" href="/galeri" data-id="Galeri" data-en="Gallery">Galeri</a>
+          <a class="nav-link" href="/review" data-id="Review" data-en="Reviews">Review</a>
+          <a class="nav-link" href="/pengiriman" data-id="Pengiriman" data-en="Shipping">Pengiriman</a>
+          <a class="nav-link active" href="/hubungi" data-id="Hubungi Kami" data-en="Contact Us"
+            >Hubungi Kami</a
           >
-            ☾
-          </button>
-          <div class="lang-switch" id="langSwitch">
-            <span class="lang-opt active" data-lang="id">ID</span>
-            <span class="sep">/</span>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch">
+            <span class="lang-opt active" data-lang="id">ID</span> |
             <span class="lang-opt" data-lang="en">EN</span>
           </div>
 
-          <!-- Tombol Keranjang -->
-          <button
-            aria-label="Keranjang Belanja"
-            class="cart-btn"
-            id="openCartBtn"
-            title="Keranjang"
-            type="button"
-          >
-            <svg
-              fill="none"
-              height="19"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              width="19"
-            >
-              <circle cx="9" cy="21" r="1"></circle>
-              <circle cx="20" cy="21" r="1"></circle>
-              <path
-                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
-              ></path>
-            </svg>
+          <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" type="button">
+            <iconify-icon icon="mdi:weather-night" width="18"></iconify-icon>
+          </button>
+
+          <button class="cart-btn" id="openCartBtn" aria-label="Keranjang Belanja" type="button">
+            <iconify-icon icon="mdi:cart-outline" width="19"></iconify-icon>
             <span class="cart-badge" id="cartBadge">0</span>
           </button>
 
-          <!-- Tombol Login -->
-          <a
-            class="btn-primary"
-            data-en="Login"
-            data-id="Login"
-            href="/login.html"
-            id="navAuthBtn"
-            >Login</a
-          >
+          <a href="/login" id="navAuthBtn" class="btn-primary" data-id="Login" data-en="Login">Login</a>
         </div>
       </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-wrapper">
-      <section class="tab-section active" id="tab-hubungi">
-        <div class="container">
-          <div class="contact-grid">
-            <!-- Kiri -->
-            <div class="contact-left">
-              <p class="eyebrow">
-                <span data-en="3D MODELING SERVICES" data-id="JASA 3D MODELING"
-                  >JASA 3D MODELING</span
-                >
-              </p>
-              <h1 class="page-title">
-                <span data-en="Contact Us Through" data-id="Hubungi Kami Lewat"
-                  >Hubungi Kami Lewat</span
-                ><br /><span
-                  data-en="Your Favorite Platform"
-                  data-id="Platform Favoritmu"
-                  >Platform Favoritmu</span
-                >
-              </h1>
-              <p class="page-subtitle">
-                <span
-                  data-en="Customer support in Indonesian and English. Service hours: [Monday - Saturday, 9:00 AM - 5:00 PM]"
-                  data-id="Layanan pelanggan dalam Bahasa Indonesia dan English. Jam layanan: [Senin - Sabtu, 09.00 - 17.00]"
-                  >Layanan pelanggan dalam Bahasa Indonesia dan English. Jam
-                  layanan: [Senin - Sabtu, 09.00 - 17.00]</span
-                >
-              </p>
-              <div class="contact-steps">
-                <div class="c-step">
-                  <span class="c-num">01</span>
-                  <div>
-                    <h4>
-                      <span data-en="Contact Us" data-id="Hubungi Kami"
-                        >Hubungi Kami</span
-                      >
-                    </h4>
-                    <p>
-                      <span
-                        data-en="Via WhatsApp, Telegram, Instagram, or Gmail"
-                        data-id="Lewat WhatsApp, Telegram, Instagram, atau Gmail"
-                        >Lewat WhatsApp, Telegram, Instagram, atau Gmail</span
-                      >
-                    </p>
-                  </div>
+    <!-- Main Content -->
+    <main class="container">
+      <section class="tab-section active">
+        <div class="contact-grid">
+          <div>
+            <p class="eyebrow" data-id="KONSULTASI & DUKUNGAN" data-en="CONSULTATION & SUPPORT">
+              KONSULTASI &amp; DUKUNGAN
+            </p>
+            <h1 class="page-title" data-id="Hubungi Tim AFSRY 3D" data-en="Contact AFSRY 3D Team">
+              Hubungi Tim AFSRY 3D
+            </h1>
+            <p
+              class="page-subtitle"
+              data-id="Punya pertanyaan soal pemilihan material, ukuran, atau jasa pembuatan desain 3D dari nol? Tim kami siap membantu setiap hari."
+              data-en="Have questions about material selection, dimensions, or custom 3D modeling from scratch? Our team is ready to help daily."
+            >
+              Punya pertanyaan soal pemilihan material, ukuran, atau jasa pembuatan desain 3D dari nol?
+              Tim kami siap membantu setiap hari.
+            </p>
+
+            <div class="contact-steps">
+              <div class="c-step">
+                <span class="c-num">01</span>
+                <div>
+                  <h4>Kirim File atau Sketsa</h4>
+                  <p>Format STL, OBJ, STEP, atau foto referensi dengan ukuran yang diinginkan.</p>
                 </div>
-                <div class="c-step">
-                  <span class="c-num">02</span>
-                  <div>
-                    <h4>
-                      <span
-                        data-en="Send a Sketch, Photo, or Idea"
-                        data-id="Kirim Sketsa, Foto, atau Ide"
-                        >Kirim Sketsa, Foto, atau Ide</span
-                      >
-                    </h4>
-                    <p>
-                      <span
-                        data-en="Describe the dimensions, function, and material you need"
-                        data-id="Jelaskan ukuran, fungsi, serta material yang diinginkan"
-                        >Jelaskan ukuran, fungsi, serta material yang
-                        diinginkan</span
-                      >
-                    </p>
-                  </div>
+              </div>
+              <div class="c-step">
+                <span class="c-num">02</span>
+                <div>
+                  <h4>Diskusi Material &amp; Infill</h4>
+                  <p>Kami bantu rekomendasikan pengaturan kekuatan &amp; biaya paling efisien.</p>
                 </div>
-                <div class="c-step">
-                  <span class="c-num">03</span>
-                  <div>
-                    <h4>
-                      <span
-                        data-en="Discussion & Revisions"
-                        data-id="Diskusi dan Revisi"
-                        >Diskusi dan Revisi</span
-                      >
-                    </h4>
-                    <p>
-                      <span
-                        data-en="Our team creates the 3D model and confirms the estimated cost"
-                        data-id="Tim kami membuatkan 3D modeling & konfirmasi estimasi biaya"
-                        >Tim kami membuatkan 3D modeling &amp; konfirmasi
-                        estimasi biaya</span
-                      >
-                    </p>
-                  </div>
-                </div>
-                <div class="c-step">
-                  <span class="c-num">04</span>
-                  <div>
-                    <h4>
-                      <span
-                        data-en="Print-Ready Model"
-                        data-id="Model Siap Cetak"
-                        >Model Siap Cetak</span
-                      >
-                    </h4>
-                    <p>
-                      <span
-                        data-en="The file is delivered or sent directly for printing"
-                        data-id="File diserahkan atau langsung dicetak"
-                        >File diserahkan atau langsung dicetak</span
-                      >
-                    </p>
-                  </div>
+              </div>
+              <div class="c-step">
+                <span class="c-num">03</span>
+                <div>
+                  <h4>Jam Operasional</h4>
+                  <p>Senin – Minggu, pukul 09.00 – 21.00 WIB (Respon cepat via WhatsApp).</p>
                 </div>
               </div>
             </div>
+          </div>
 
-            <!-- Kanan -->
-            <div class="contact-right">
-              <!-- WhatsApp -->
-              <div class="social-card">
-                <div class="social-left">
-                  <img
-                    src="assets/images/wa.png"
-                    alt="WhatsApp"
-                    width="40"
-                    height="40"
-                  />
-                  <div>
-                    <h4>WhatsApp</h4>
-                    <p>
-                      <span
-                        data-en="[ +62 856-5425-8588 ] · fastest response"
-                        data-id="[ +62 856-5425-8588 ] · respons tercepat"
-                        >[ +62 856-5425-8588 ] · respons tercepat</span
-                      >
-                    </p>
-                  </div>
+          <div class="contact-right">
+            <div class="social-card">
+              <div class="social-left">
+                <div class="social-icon">
+                  <iconify-icon icon="mdi:whatsapp" width="26"></iconify-icon>
                 </div>
-                <a
-                  class="btn-primary"
-                  href="https://wa.me/6285654258588"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span data-en="Chat Now" data-id="Chat Sekarang"
-                    >Chat Sekarang</span
-                  ></a
-                >
+                <div>
+                  <h4>WhatsApp Admin</h4>
+                  <p>+62 856-5425-8588 • Fast Response</p>
+                </div>
               </div>
+              <a
+                href="https://wa.me/6285654258588?text=Halo%20AFSRY%203D%2C%20saya%20ingin%20konsultasi%20cetak%203D."
+                target="_blank"
+                rel="noopener"
+                class="btn-primary"
+                >Chat Sekarang</a
+              >
+            </div>
 
-              <!-- Telegram -->
-              <div class="social-card">
-                <div class="social-left">
-                  <img
-                    src="assets/images/telegram.png"
-                    alt="Telegram"
-                    width="40"
-                    height="40"
-                  />
-                  <div>
-                    <h4>Telegram</h4>
-                    <p>
-                      <span
-                        data-en="[ @afsry3d ] · send large 3D files easily"
-                        data-id="[ @afsry3d ] · kirim file 3D lebih mudah"
-                        >[ @afsry3d ] · kirim file 3D lebih mudah</span
-                      >
-                    </p>
-                  </div>
+            <div class="social-card">
+              <div class="social-left">
+                <div class="social-icon">
+                  <iconify-icon icon="mdi:instagram" width="26"></iconify-icon>
                 </div>
-                <a
-                  class="btn-outline-pill"
-                  href="https://t.me/afsry3d"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span data-en="Message Us" data-id="Kirim Pesan"
-                    >Kirim Pesan</span
-                  ></a
-                >
+                <div>
+                  <h4>Instagram</h4>
+                  <p>@afsry.3d • Update Karya &amp; Proses Cetak</p>
+                </div>
               </div>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener"
+                class="btn-outline-pill"
+                >Kunjungi</a
+              >
+            </div>
 
-              <!-- Instagram -->
-              <div class="social-card">
-                <div class="social-left">
-                  <img
-                    src="assets/images/instagram.png"
-                    alt="Instagram"
-                    width="40"
-                    height="40"
-                  />
-                  <div>
-                    <h4>Instagram</h4>
-                    <p>
-                      <span
-                        data-en="[ @afsry3d ] · send us a DM"
-                        data-id="[ @afsry3d ] · kirim dm"
-                        >[ @afsry3d ] · kirim dm</span
-                      >
-                    </p>
-                  </div>
+            <div class="social-card">
+              <div class="social-left">
+                <div class="social-icon">
+                  <iconify-icon icon="ic:baseline-tiktok" width="26"></iconify-icon>
                 </div>
-                <a
-                  class="btn-outline-pill"
-                  href="https://instagram.com/afsry3d"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span data-en="View Profile" data-id="Lihat Profil"
-                    >Lihat Profil</span
-                  ></a
-                >
+                <div>
+                  <h4>TikTok</h4>
+                  <p>@afsry.3d • Timelapse 3D Printing</p>
+                </div>
               </div>
+              <a
+                href="https://tiktok.com"
+                target="_blank"
+                rel="noopener"
+                class="btn-outline-pill"
+                >Tonton</a
+              >
+            </div>
 
-              <!-- Gmail -->
-              <div class="social-card">
-                <div class="social-left">
-                  <img
-                    src="assets/images/gmail.png"
-                    alt="Gmail"
-                    width="40"
-                    height="40"
-                  />
-                  <div>
-                    <h4>Gmail</h4>
-                    <p>
-                      <span
-                        data-en="[ afsry3d@gmail.com ] · formal inquiries & files"
-                        data-id="[ afsry3d@gmail.com ] · penawaran & kirim file"
-                        >[ afsry3d@gmail.com ] · penawaran &amp; kirim file</span
-                      >
-                    </p>
-                  </div>
+            <div class="social-card">
+              <div class="social-left">
+                <div class="social-icon">
+                  <iconify-icon icon="mdi:email-outline" width="26"></iconify-icon>
                 </div>
-                <a
-                  class="btn-outline-pill"
-                  href="mailto:afsry3d@gmail.com"
-                  ><span data-en="Send Email" data-id="Kirim Email"
-                    >Kirim Email</span
-                  ></a
-                >
+                <div>
+                  <h4>Email Bisnis</h4>
+                  <p>halo@afsry3d.id • Penawaran Perusahaan / Kampus</p>
+                </div>
               </div>
+              <a href="mailto:halo@afsry3d.id" class="btn-outline-pill">Kirim Email</a>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER: KONVERSI MATA UANG & COPYRIGHT -->
+    <!-- Keranjang Belanja Drawer -->
+    <div class="cart-backdrop" id="cartBackdrop">
+      <div class="cart-drawer">
+        <div class="cart-header">
+          <h3 data-id="Keranjang Belanja" data-en="Shopping Cart">Keranjang Belanja</h3>
+          <button class="close-modal" id="closeCartBtn" type="button">
+            <iconify-icon icon="mdi:close"></iconify-icon>
+          </button>
+        </div>
+
+        <div class="cart-items" id="cartItemsContainer"></div>
+
+        <div class="cart-footer">
+          <div class="form-group">
+            <label for="checkoutCustomerName" data-id="Nama Pemesan" data-en="Customer Name"
+              >Nama Pemesan</label
+            >
+            <input type="text" id="checkoutCustomerName" placeholder="Masukkan nama Anda" />
+          </div>
+          <div class="cart-total-row">
+            <span data-id="Total Estimasi:" data-en="Estimated Total:">Total Estimasi:</span>
+            <strong id="cartTotalPrice">Rp 0</strong>
+          </div>
+          <button
+            type="button"
+            class="btn-primary full-btn"
+            id="checkoutWaBtn"
+            data-id="Checkout via WhatsApp"
+            data-en="Checkout via WhatsApp"
+          >
+            Checkout via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-container">
-        <p class="footer-copy">
-          &copy; 2026 <strong>AFSRY 3D</strong>.
-          <span
-            data-en="All rights reserved."
-            data-id="Hak cipta dilindungi undang-undang."
-            >Hak cipta dilindungi undang-undang.</span
-          >
-        </p>
+        <p class="footer-copy">&copy; 2026 AFSRY 3D — Jasa 3D Printing &amp; Modeling.</p>
         <div class="currency-converter">
-          <label
-            for="currencySelect"
-            data-en="Currency:"
-            data-id="Mata Uang:"
-            >Mata Uang:</label
-          >
-          <select id="currencySelect" aria-label="Pilih Mata Uang">
+          <label for="currencySelect" data-id="Mata Uang:" data-en="Currency:">Mata Uang:</label>
+          <select id="currencySelect">
             <option value="IDR">IDR (Rp)</option>
             <option value="USD">USD ($)</option>
           </select>
@@ -347,48 +222,8 @@
       </div>
     </footer>
 
-    <!-- DRAWER KERANJANG BELANJA -->
-    <div class="cart-backdrop" id="cartBackdrop">
-      <aside class="cart-drawer" aria-label="Keranjang Belanja">
-        <div class="cart-header">
-          <h3 data-en="Shopping Cart" data-id="Keranjang Belanja">
-            Keranjang Belanja
-          </h3>
-          <button class="close-modal" id="closeCartBtn" type="button">
-            &times;
-          </button>
-        </div>
-
-        <div class="cart-items" id="cartItemsContainer"></div>
-
-        <div class="cart-footer">
-          <div class="cart-total-row">
-            <span data-en="Estimated Total:" data-id="Total Estimasi:"
-              >Total Estimasi:</span
-            >
-            <strong id="cartTotalPrice">Rp 0</strong>
-          </div>
-          <div class="form-group" style="margin-bottom: 10px">
-            <input
-              id="checkoutCustomerName"
-              placeholder="Nama Pemesan (wajib diisi)"
-              type="text"
-            />
-          </div>
-          <button
-            class="btn-primary full-btn"
-            id="checkoutWaBtn"
-            type="button"
-          >
-            Checkout via WhatsApp
-          </button>
-        </div>
-      </aside>
-    </div>
-
-    <!-- Supabase SDK & Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/js/script.js"></script>
-    <script src="assets/js/cart-currency.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/cart-auth.js"></script>
   </body>
 </html>
