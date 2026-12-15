@@ -88,7 +88,9 @@
     <script src="assets/js/app.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
-        const ADMIN_EMAILS = ["admin@afsry3d.id", "admin@afsry.com"];
+        const ADMIN_EMAIL = "admin@afsry3d.com";
+        const ADMIN_PASS = "afsry2026";
+
         const tabBtns = document.querySelectorAll(".auth-tab-btn");
         const forms = {
           login: document.getElementById("loginForm"),
@@ -114,7 +116,12 @@
 
         function saveUserSession(userObj) {
           localStorage.setItem("afsry_user", JSON.stringify(userObj));
-          window.location.href = userObj.role === "admin" ? "/admin" : "/index";
+          const isLocal =
+            window.location.protocol === "file:" ||
+            window.location.hostname === "127.0.0.1" ||
+            window.location.hostname === "localhost";
+          const targetPage = userObj.role === "admin" ? "admin" : "index";
+          window.location.href = isLocal ? `${targetPage}.html` : `/${targetPage}`;
         }
 
         forms.login.addEventListener("submit", async (e) => {
@@ -126,8 +133,22 @@
           btn.disabled = true;
           btn.textContent = "Memproses...";
 
-          const isAdmin = ADMIN_EMAILS.includes(email);
+          const isAdmin = email === ADMIN_EMAIL;
 
+          // 1. Cek kredensial admin langsung agar langsung tembus baik lokal maupun online
+          if (isAdmin && password === ADMIN_PASS) {
+            if (typeof supabaseClient !== "undefined" && supabaseClient) {
+              await supabaseClient.auth.signInWithPassword({ email, password }).catch(() => {});
+            }
+            saveUserSession({
+              name: "Admin AFSRY 3D",
+              email: ADMIN_EMAIL,
+              role: "admin",
+            });
+            return;
+          }
+
+          // 2. Login pelanggan via Supabase
           if (typeof supabaseClient !== "undefined" && supabaseClient) {
             const { data, error } = await supabaseClient.auth.signInWithPassword({
               email,
@@ -147,12 +168,13 @@
             }
           }
 
+          // 3. Fallback akun pelanggan lokal
           const users = JSON.parse(localStorage.getItem("afsry_registered_users") || "[]");
           const found = users.find((u) => u.email === email && u.password === password);
 
-          if (found || (isAdmin && password === "admin123")) {
+          if (found) {
             saveUserSession({
-              name: found ? found.name : "Admin AFSRY 3D",
+              name: found.name,
               email,
               role: isAdmin ? "admin" : "customer",
             });
@@ -170,6 +192,11 @@
           const password = document.getElementById("regPassword").value;
           const btn = document.getElementById("regSubmitBtn");
 
+          if (email === ADMIN_EMAIL) {
+            showFeedback("Email ini dikhususkan untuk Admin. Silakan langsung masuk.");
+            return;
+          }
+
           btn.disabled = true;
           btn.textContent = "Mendaftarkan...";
 
@@ -185,7 +212,7 @@
                 id: data.user.id,
                 name,
                 email,
-                role: ADMIN_EMAILS.includes(email) ? "admin" : "customer",
+                role: "customer",
               });
               return;
             }
@@ -205,7 +232,7 @@
           saveUserSession({
             name,
             email,
-            role: ADMIN_EMAILS.includes(email) ? "admin" : "customer",
+            role: "customer",
           });
         });
       });
